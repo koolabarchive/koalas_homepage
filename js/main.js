@@ -35,7 +35,9 @@
     });
   }
   function kickMenu() {
-    if (raf) return;
+    // 프레임이 0.3초 넘게 안 돌았으면(화면이 멈췄다 되살아난 경우 등) 루프를 새로 시작
+    if (raf && performance.now() - last < 300) return;
+    if (raf) cancelAnimationFrame(raf);
     last = performance.now();
     raf = requestAnimationFrame(function loop(now) {
       let dt = Math.min(1 / 30, (now - last) / 1000); last = now;
@@ -47,14 +49,22 @@
       const moving = timers.length || all.some((sp) => Math.abs(sp.x - sp.t) > 0.004 * Math.max(1, Math.abs(sp.t)) + 0.002 || Math.abs(sp.v) > 0.05);
       if (moving) { raf = requestAnimationFrame(loop); return; }
       raf = 0;
-      if (!isOpen) {            // 다 닫히면 패널을 치우고 스타일 원복
-        gnb.classList.remove("dm-show");
-        gnb.removeAttribute("style");
-        items.forEach((it) => { it.el.style.opacity = ""; it.el.style.transform = ""; });
-        items = [];
-      }
+      if (!isOpen) cleanupMenu();   // 다 닫히면 패널을 치우고 스타일 원복
     });
   }
+  // 닫힌 상태로 완전히 되돌림 (애니메이션이 중간에 끊겨도 이걸로 정리)
+  function cleanupMenu() {
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    timers = [];
+    gnb.classList.remove("dm-show");
+    gnb.removeAttribute("style");
+    items.forEach((it) => { it.el.style.opacity = ""; it.el.style.transform = ""; });
+    items = [];
+    W.x = W.t = CLOSED; H.x = H.t = CLOSED; X.x = X.t = 0; W.v = H.v = X.v = 0;
+    toggle.style.setProperty("--x", "0");
+    dim.classList.remove("on");
+  }
+  let closeGuard = 0;
 
   function setOpen(open) {
     if (open && header) {
@@ -106,8 +116,22 @@
     }
     paintMenu();
     kickMenu();
+    // 안전장치: 닫기 애니메이션이 어떤 이유로든 끝나지 못해도 1.2초 뒤엔 반드시 정리
+    clearTimeout(closeGuard);
+    if (!open) closeGuard = setTimeout(() => { if (!isOpen) cleanupMenu(); }, 1200);
   }
   dim.addEventListener("click", () => setOpen(false));
+  // 뒤로 가기 등으로 멈춰 있던 화면이 되살아나면 메뉴를 닫힌 상태로 초기화
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    isOpen = false;
+    gnb.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "메뉴 열기");
+    document.documentElement.classList.remove("nav-open");
+    cleanupMenu();
+  });
+  window.addEventListener("pagehide", () => { if (!isOpen) cleanupMenu(); });
 
   toggle.addEventListener("click", (e) => {
     e.stopPropagation();
