@@ -6298,3 +6298,13 @@ html.home-snap .home-research .rx-stage { flex: none; height: 320px; min-height:
 .rx-card.rx-end { padding: 22px; justify-content: center; gap: 10px; }
 .rx-end > .rx-end-ic { width: 52px; height: 52px; border-radius: 16px; margin: 0 0 4px; }
 .rx-end > .rx-body { flex: none; padding: 0; }
+
+/* 연구(휴대폰): 머리글을 위로 붙이고, 남는 높이만큼 카드를 키움
+   (높이는 툴바가 보일 때의 작은 화면 기준 svh로 계산 — 하단 바와 겹치지 않게) */
+@media (max-width: 640px) {
+  html.home-snap .home-research > .container { justify-content: flex-start; }
+  html.home-snap .home-research .rx-stage { height: clamp(236px, calc(100svh - var(--snap-top, 61px) - 270px), 500px); }
+}
+@media (max-width: 640px) and (max-height: 620px) {
+  html.home-snap .home-research .rx-stage { height: clamp(220px, calc(100svh - var(--snap-top, 61px) - 262px), 480px); }
+}
