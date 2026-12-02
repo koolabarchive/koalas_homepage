@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="home-snap">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
@@ -32,7 +32,7 @@
   </header>
 
   <!-- 히어로 -->
-  <section class="hero">
+  <section class="hero snap-panel">
     <svg class="breath" viewBox="0 0 560 560" aria-hidden="true">
       <circle cx="280" cy="280" r="120" stroke-width="1.4"/>
       <circle cx="280" cy="280" r="175" stroke-width="1.2"/>
@@ -54,7 +54,7 @@
   </section>
 
   <!-- 최신 소식 슬라이더 (슬라이더 노출 공지가 있을 때만 표시) -->
-  <section class="section" style="padding-top: 0; display: none;" id="news-section">
+  <section class="section snap-panel" style="padding-top: 0; display: none;" id="news-section">
     <div class="container">
       <div class="section-head" style="margin-bottom: 24px;">
         <span class="eyebrow">Lab News</span>
@@ -71,7 +71,7 @@
   </section>
 
   <!-- 연구분야 요약 -->
-  <section class="section alt" style="padding-top: 60px;">
+  <section class="section alt snap-panel home-research" style="padding-top: 60px;">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Research Areas</span>
@@ -100,7 +100,7 @@
   </section>
 
   <!-- 최근 성과 -->
-  <section class="section">
+  <section class="section snap-panel home-pubs">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Recent Publications</span>
@@ -114,7 +114,7 @@
   </section>
 
   <!-- 공지 -->
-  <section class="section alt">
+  <section class="section alt snap-panel home-notices">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Notice</span>
@@ -145,6 +145,7 @@
   <script src="js/content-store.js"></script>
   <script src="js/site-content.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/home-snap.js"></script>
   <script type="module" src="js/firebase-public.js"></script>
 </body>
 </html>

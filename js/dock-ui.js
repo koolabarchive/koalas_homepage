@@ -318,8 +318,7 @@ export function mountDock({ onLogout } = {}) {
   const G = { out: [230, 15], in: [520, 34], release: [300, 12], radius: 92, stagger: 0.045 };
   function setupGoo() {
     const acts = [];
-    // 로그아웃은 항상 사진 바로 위(북쪽, 이름표는 위로), 관리자는 왼쪽 위(이름표는 왼쪽)
-    // — 이름표가 서로 다른 쪽으로 나가 겹치지 않음
+    // 로그아웃은 항상 사진 바로 위(북쪽), 관리자는 왼쪽 위
     acts.push(["logout", "로그아웃", ICONS.logout]);
     if (user.role === "admin") acts.push(["admin", "관리자", ICONS.admin]);
     const angles = [-90, -165];
@@ -330,9 +329,9 @@ export function mountDock({ onLogout } = {}) {
         const blob = document.createElement("span"); blob.className = "goo-blob";
         layer.insertBefore(blob, layer.firstChild);
         const btn = document.createElement("button");
-        btn.type = "button"; btn.className = "goo-bub goo-" + key + (angles[i] === -90 ? " tip-up" : ""); btn.tabIndex = -1;
+        btn.type = "button"; btn.className = "goo-bub goo-" + key; btn.tabIndex = -1;
         btn.setAttribute("role", "menuitem"); btn.setAttribute("aria-label", label);
-        btn.innerHTML = `${icon}<span class="goo-tip">${label}</span>`;
+        btn.innerHTML = icon;
         ui.appendChild(btn);
         const r = angles[i] * Math.PI / 180;
         const b = { key, blob, btn, home: { x: Math.cos(r) * G.radius, y: Math.sin(r) * G.radius },
@@ -487,6 +486,21 @@ export function mountDock({ onLogout } = {}) {
   document.addEventListener("focusout", () => root.classList.remove("kb"));
 
   window.addEventListener("resize", () => kick(100));
+
+  // 화면에 실제로 보이는 영역(visualViewport)의 아래쪽에 붙임.
+  // iOS Safari에서 주소창·툴바가 접히고 펼쳐질 때 아래 고정 요소가 원래 자리보다
+  // 밑으로 밀려 남는 경우가 있어, 보이는 영역과 레이아웃 높이의 차이만큼 올려 줍니다.
+  const vv = window.visualViewport;
+  if (vv) {
+    const pin = () => {
+      const gap = vv.scale > 1.01 ? 0 : Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+      root.style.setProperty("--vv-gap", gap + "px");
+    };
+    vv.addEventListener("resize", pin);
+    vv.addEventListener("scroll", pin);
+    window.addEventListener("scroll", pin, { passive: true });
+    pin();
+  }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => kick(50));
 
   const api = {

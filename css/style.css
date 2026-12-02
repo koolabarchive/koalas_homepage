@@ -5219,7 +5219,7 @@ select:focus-visible, textarea:focus-visible,
     position: fixed;
     z-index: 80;
     right: calc(var(--dock-gap) + env(safe-area-inset-right, 0px));
-    bottom: calc(var(--dock-gap) + env(safe-area-inset-bottom, 0px));
+    bottom: calc(var(--dock-gap) + env(safe-area-inset-bottom, 0px) + var(--vv-gap, 0px));
     transition: opacity 0.2s ease, transform 0.2s ease;
   }
   .dock[hidden] { display: none; }
@@ -5260,6 +5260,8 @@ select:focus-visible, textarea:focus-visible,
     box-shadow: 0 8px 24px rgba(0, 113, 227, 0.32);
   }
   .dock[data-auth="guest"] .dock-fab:active { transform: scale(0.92); }
+  /* 로그인 전 버튼도 로그인 후 사진 원과 같은 자리(가장자리에서 4px 안쪽) — 바뀔 때 들썩이지 않게 */
+  .dock[data-auth="guest"] .dock-fab { margin: 0 4px 4px 0; }
   /* 로그인 버튼 옆 안내 말풍선 */
   .dock-hint {
     position: absolute;
@@ -5501,27 +5503,6 @@ select:focus-visible, textarea:focus-visible,
   .goo-bub svg { width: 22px; height: 22px; }
   .goo-logout svg { color: #ff6b6f; }
   .dock.goo-open .goo-bub { pointer-events: auto; }
-  .goo-tip {
-    position: absolute;
-    right: calc(100% + 8px);
-    top: 50%;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--ink);
-    font-size: 0.76rem;
-    font-weight: 600;
-    white-space: nowrap;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
-    opacity: 0;
-    transform: translate(4px, -50%) scale(0.9);
-    transition: opacity 0.15s, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    pointer-events: none;
-  }
-  .dock.goo-open .goo-tip { opacity: 1; transform: translate(0, -50%) scale(1); transition-delay: 0.18s; }
-  /* 맨 위 물방울은 이름을 위에 (옆 물방울과 겹치지 않게) */
-  .goo-bub.tip-up .goo-tip { right: auto; left: 50%; top: auto; bottom: calc(100% + 8px); transform: translate(-50%, 4px) scale(0.9); }
-  .dock.goo-open .goo-bub.tip-up .goo-tip { transform: translate(-50%, 0) scale(1); }
   .goo-bub:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   /* 아주 좁은 화면: 간격과 여백을 줄여 다섯 항목 + 이름이 사진 앞에 들어가게 */
   @media (max-width: 360px) {
@@ -5559,4 +5540,134 @@ select:focus-visible, textarea:focus-visible,
 ::view-transition-group(lab-dock) { animation-duration: 0.2s; }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
+}
+
+/* ================================================================
+   홈 화면: 섹션 한 장씩 넘기기 (index.html의 html.home-snap, js/home-snap.js)
+   각 섹션이 한 화면을 채우고, 조금만 내려도 다음 섹션에 딱 맞춰 멈춥니다.
+   빠르게 쓸어도 한 번에 한 섹션씩(scroll-snap-stop: always).
+   ================================================================ */
+html.home-snap {
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: var(--snap-top, 64px);
+}
+html.home-snap .snap-panel {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  box-sizing: border-box;
+  min-height: calc(100svh - var(--snap-top, 64px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 32px !important;
+  padding-bottom: 32px;
+}
+html.home-snap .snap-panel > .container { width: 100%; }
+html.home-snap .site-footer { scroll-snap-align: end; }
+
+/* 자리 잡을 때 살짝 튕기며 들어옴 */
+@keyframes snap-tingle {
+  0%   { opacity: 0.35; transform: translateY(22px) scale(0.985); }
+  55%  { opacity: 1;    transform: translateY(-5px) scale(1.004); }
+  78%  { transform: translateY(2px) scale(0.999); }
+  100% { opacity: 1;    transform: none; }
+}
+html.home-snap .snap-tingle { animation: snap-tingle 0.62s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+
+/* 한 화면에 오롯이 담기도록: 목록은 최근 3개만 (전체 보기 링크는 그대로) */
+html.home-snap .home-pubs .pub-item:nth-child(n + 4),
+html.home-snap .home-notices .notice-item:nth-child(n + 4) { display: none; }
+
+@media (max-width: 900px) {
+  /* 하단 독에 가리지 않게 아래 여백 */
+  html.home-snap.has-dock .snap-panel { padding-bottom: calc(var(--dock-h, 64px) + 36px + env(safe-area-inset-bottom, 0px)); }
+  html.home-snap.has-dock body { padding-bottom: 0; }
+}
+@media (max-width: 640px) {
+  /* 연구 분야 카드 세 장은 옆으로 넘겨 보기 */
+  html.home-snap .home-research .grid-3 {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    margin: 0 -20px;
+    padding: 4px 20px 12px;
+    scroll-padding: 0 20px;
+    scrollbar-width: none;
+  }
+  html.home-snap .home-research .grid-3::-webkit-scrollbar { display: none; }
+  html.home-snap .home-research .grid-3 > * { scroll-snap-align: start; }
+  html.home-snap .section-head { margin-bottom: 20px; }
+}
+/* 한 화면에 담기도록 줄임: 성과 제목 2줄 · 서지정보 1줄 */
+html.home-snap .home-pubs .pub-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+html.home-snap .home-pubs .pub-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.home-snap .home-pubs .pub-item > * { min-width: 0; }
+@media (max-width: 640px) {
+  html.home-snap .snap-panel { padding-top: 20px !important; }
+  html.home-snap.has-dock .snap-panel { padding-bottom: calc(var(--dock-h, 64px) + 26px + env(safe-area-inset-bottom, 0px)); }
+  html.home-snap .snap-panel .section-head p { display: none; }
+  html.home-snap .snap-panel .section-head { margin-bottom: 16px; }
+  html.home-snap .section-more { margin-top: 14px; }
+  html.home-snap .home-research .card p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+  }
+  html.home-snap .home-pubs .pub-item { padding-top: 12px; padding-bottom: 12px; }
+  /* 연도와 종류를 한 줄에 */
+  html.home-snap .home-pubs .pub-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 10px;
+    row-gap: 4px;
+    align-items: center;
+  }
+  html.home-snap .home-pubs .pub-item > div:nth-child(2) { display: contents; }
+  html.home-snap .home-pubs .pub-year { margin: 0; }
+  html.home-snap .home-pubs .pub-type { justify-self: start; margin: 0; }
+  html.home-snap .home-pubs .pub-title,
+  html.home-snap .home-pubs .pub-meta { grid-column: 1 / -1; }
+  html.home-snap .snap-panel .section-head h2 { font-size: 1.6rem; }
+  /* 휴대폰 홈에서는 서지정보 줄을 빼고 연도·종류·제목만 (자세한 건 성과 페이지에서) */
+  html.home-snap .home-pubs .pub-meta { display: none; }
+  html.home-snap .snap-panel .eyebrow { margin-bottom: 8px; }
+}
+/* 키가 작은 화면(아이폰 SE·가로 노트북): 글자·여백 한 단계 줄임 */
+@media (max-height: 700px) {
+  html.home-snap .hero h1 { font-size: clamp(1.5rem, 6.4vw, 2.3rem); margin-bottom: 14px; }
+  html.home-snap .hero p { font-size: 0.95rem; }
+  html.home-snap .hero .eyebrow { margin-bottom: 10px; }
+  html.home-snap .hero-actions { margin-top: 18px; }
+  html.home-snap .snap-panel .section-head { margin-bottom: 14px; }
+  html.home-snap .home-pubs .pub-item { padding-top: 12px; padding-bottom: 12px; }
+  html.home-snap .home-notices .notice-item { padding-top: 12px; padding-bottom: 12px; }
+  html.home-snap .home-notices .n-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  html.home-snap .home-research .card p { -webkit-line-clamp: 3; }
+  html.home-snap .snap-panel .section-head h2 { font-size: 1.45rem; }
+  html.home-snap .hero p { font-size: 0.9rem; line-height: 1.65; }
+}
+/* 아이폰 SE처럼 키가 아주 작은 휴대폰: 성과는 최근 2개, 소개 문장은 3줄까지 */
+@media (max-width: 640px) and (max-height: 700px) {
+  html.home-snap .home-pubs .pub-item:nth-child(n + 3) { display: none; }
+  html.home-snap .hero p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    margin-bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.home-snap .snap-tingle { animation: none; }
 }
