@@ -6266,3 +6266,35 @@ html.home-snap .home-research .rx-stage { flex: none; height: 320px; min-height:
 }
 .rx-bar .rx-chips { flex: 0 1 auto; }
 @media (max-width: 360px) { .rx-more-long { display: none; } }
+
+/* ---------- 연구 카드 (최종): 위쪽 그림이 아래로 흐려지며 제목 → 아바타 줄 ---------- */
+.rx-card.rx-pub { padding: 0; gap: 0; border-radius: 26px; display: flex; flex-direction: column; overflow: hidden; }
+.rx-art {
+  position: relative; flex: 1 1 auto; min-height: 90px;
+  padding: 16px 18px;
+  background: var(--bg-subtle) center 35% / cover no-repeat;
+}
+/* 그림은 제목 쪽으로 갈수록 카드 바탕색으로 */
+.rx-art::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 35%, color-mix(in srgb, var(--surface) 70%, transparent) 72%, var(--surface) 100%);
+}
+.rx-art .rx-top { position: relative; z-index: 1; }
+.rx-art .rx-type { background: rgba(0, 113, 227, 0.12); color: var(--accent); }
+.rx-art .rx-year { padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 82%, transparent); color: var(--ink-soft, var(--muted)); font-size: 0.86rem; }
+.rx-pub > .rx-title { flex: none; margin: -6px 18px 0; position: relative; z-index: 1; -webkit-line-clamp: 3; }
+.rx-pub > .rx-bottom { flex: none; margin: 12px 18px 16px; }
+@media (max-height: 700px) {
+  .rx-pub > .rx-title { -webkit-line-clamp: 2; font-size: 0.98rem; }
+  .rx-pub > .rx-bottom { margin: 8px 16px 12px; }
+  .rx-art { padding: 12px 14px; min-height: 64px; }
+}
+/* 그림은 별도 층(::before) — 다크 모드에서 대체 그림만 어둡게 반전 */
+.rx-art { background: none; }
+.rx-art::before { content: ""; position: absolute; inset: 0; background: var(--bg-subtle) var(--art) center 40% / cover no-repeat; }
+.rx-art::after { z-index: 0; }
+:root[data-theme="dark"] .rx-art:not(.is-thumb)::before { filter: invert(0.92) hue-rotate(180deg) brightness(0.9); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rx-art:not(.is-thumb)::before { filter: invert(0.92) hue-rotate(180deg) brightness(0.9); } }
+.rx-card.rx-end { padding: 22px; justify-content: center; gap: 10px; }
+.rx-end > .rx-end-ic { width: 52px; height: 52px; border-radius: 16px; margin: 0 0 4px; }
+.rx-end > .rx-body { flex: none; padding: 0; }
