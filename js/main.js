@@ -41,7 +41,7 @@
   });
 
   // 데스크톱 폭으로 넓어지면 열림 상태를 초기화합니다.
-  window.matchMedia("(min-width: 641px)").addEventListener("change", (ev) => {
+  window.matchMedia("(min-width: 901px)").addEventListener("change", (ev) => {
     if (ev.matches) setOpen(false);
   });
 })();
