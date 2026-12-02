@@ -6325,3 +6325,91 @@ html.home-snap .home-research .rx-stage { flex: none; height: 320px; min-height:
 .rx-card.rx-pub.rx-end { align-items: stretch; }
 .rx-end > .rx-bottom { display: block; }
 .rx-end .rx-art .rx-type { background: var(--ink); color: var(--bg, #fff); }
+
+/* ================================================================
+   Dynamic Menu (≤900px) — 토글 버튼 자리에서 스프링으로 펼쳐지는 둥근 패널
+   크기·모서리·링크 등장은 js/main.js의 스프링이 매 프레임 지정합니다.
+   (예전: 헤더 아래부터 화면 전체를 덮는 메뉴)
+   ================================================================ */
+.menu-dim { display: none; }
+@media (max-width: 900px) {
+  .menu-dim {
+    display: block; position: fixed; inset: 0; z-index: 99;
+    background: rgba(0, 0, 0, 0.28);
+    opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+  }
+  .menu-dim.on { opacity: 1; pointer-events: auto; }
+  /* 헤더는 유리 그대로 (예전 전체 화면 메뉴용 불투명 처리 해제) */
+  html.nav-open .site-header::before { background: var(--header-glass, inherit); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); }
+
+  .site-header .nav-toggle { position: relative; z-index: 3; }
+  .site-header .gnb,
+  .site-header .gnb.open { display: none; }
+  .site-header .gnb.dm-show {
+    display: block;
+    position: fixed;
+    z-index: 2;
+    left: auto; bottom: auto;
+    width: 56px; height: 56px;
+    max-height: none;
+    box-sizing: border-box;
+    padding: 56px 10px 12px;
+    border: 0;
+    border-radius: 28px;
+    background: var(--surface);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22), 0 0 0 1px var(--line-soft);
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    will-change: width, height;
+  }
+  .site-header .gnb.dm-show::-webkit-scrollbar { display: none; }
+  /* 패널 머리: 왼쪽에 '메뉴', 오른쪽은 토글(X) 자리 */
+  .site-header .gnb.dm-show::before {
+    content: "메뉴";
+    position: absolute; left: 20px; top: 0; height: 56px;
+    display: flex; align-items: center;
+    font-size: 0.95rem; font-weight: 700; color: var(--muted); letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  /* 큰 링크 */
+  .site-header .gnb.dm-show > a,
+  .site-header .gnb.dm-show > .gnb-sub > a {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 48px; padding: 0 10px; border: 0 !important; border-radius: 14px;
+    font-size: 1.32rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink);
+    white-space: nowrap;
+  }
+  .site-header .gnb.dm-show > a.active,
+  .site-header .gnb.dm-show > .gnb-sub > a.active { color: var(--accent); }
+  .site-header .gnb.dm-show > a:active,
+  .site-header .gnb.dm-show > .gnb-sub > a:active { background: var(--tint); }
+  .site-header .gnb.dm-show .gnb-caret { display: none; }
+  .site-header .gnb.dm-show > *, .site-header .gnb.dm-show > .gnb-sub { will-change: transform, opacity; border-top: 0 !important; }
+  /* 하위 메뉴: 알약 칩으로 한 줄에 */
+  .site-header .gnb.dm-show .gnb-sub-menu { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 10px 8px; position: static; box-shadow: none; border: 0; background: none; opacity: 1; visibility: visible; transform: none; }
+  .site-header .gnb.dm-show .gnb-sub-menu a {
+    min-height: 34px; padding: 0 12px; border: 0; border-radius: 999px;
+    background: var(--bg-subtle); color: var(--ink-soft, var(--muted));
+    font-size: 0.86rem; font-weight: 600; white-space: nowrap;
+  }
+  .site-header .gnb.dm-show .gnb-sub-menu a.active { background: var(--accent-bg, var(--accent)); color: var(--on-accent, #fff); }
+  .site-header .gnb.dm-show .btn-login { margin: 10px 4px 0; min-height: 46px; border-radius: 999px; font-size: 0.98rem; white-space: nowrap; }
+  .site-header .gnb.dm-show .theme-toggle { margin: 8px 4px 0; width: calc(100% - 8px); white-space: nowrap; }
+
+  /* 토글: 두 줄이 가운데서 만나 X로 (--x: 0 닫힘 → 1 열림, 스프링이 지정) */
+  .nav-toggle-icon > span { display: none; }
+  .nav-toggle-icon::before, .nav-toggle-icon::after,
+  .nav-toggle[aria-expanded="true"] .nav-toggle-icon::before,
+  .nav-toggle[aria-expanded="true"] .nav-toggle-icon::after { transition: none; height: 2px; }
+  .nav-toggle-icon::before,
+  .nav-toggle[aria-expanded="true"] .nav-toggle-icon::before { transform: translateY(calc(-4px * (1 - var(--x, 0)))) rotate(calc(45deg * var(--x, 0))); }
+  .nav-toggle-icon::after,
+  .nav-toggle[aria-expanded="true"] .nav-toggle-icon::after { transform: translateY(calc(4px * (1 - var(--x, 0)))) rotate(calc(-45deg * var(--x, 0))); }
+}
+@media (max-width: 900px) {
+  .site-header .gnb.dm-show > a.btn-login {
+    justify-content: center; min-height: 46px; padding: 0 16px; border-radius: 999px;
+    font-size: 0.98rem; font-weight: 600; letter-spacing: 0; color: var(--on-accent, #fff); background: var(--accent-bg, var(--accent));
+  }
+}

@@ -7,17 +7,107 @@
   if (!toggle || !gnb) return;
 
   const header = document.querySelector(".site-header");
+
+  // ---------- Dynamic Menu: 토글 버튼 자리에서 스프링으로 펼쳐지는 패널 (≤900px) ----------
+  // 너비·높이는 서로 다른 스프링(높이가 조금 더 무르게 — 넓어진 뒤 내려앉음),
+  // 토글의 두 줄은 가운데서 만나 X로, 링크는 짧은 시차로 하나씩 떠오르고 닫힐 땐 역순으로.
+  // 스프링 값은 참고한 Dynamic Menu와 같게 (너비 320/26 · 높이 240/22 · 토글 380/24 · 링크 260/22).
+  const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mobileNav = () => window.matchMedia("(max-width: 900px)").matches;
+  const S = (x, k, c) => ({ x, v: 0, t: x, k, c });
+  const stepS = (sp, dt) => { const a = -sp.k * (sp.x - sp.t) - sp.c * sp.v; sp.v += a * dt; sp.x += sp.v * dt; };
+  const CLOSED = 56;
+  const W = S(CLOSED, 320, 26), H = S(CLOSED, 240, 22), X = S(0, 380, 24);
+  let items = [], timers = [], raf = 0, last = 0, isOpen = false;
+  const dim = document.createElement("div");
+  dim.className = "menu-dim";
+  document.body.appendChild(dim);
+
+  function paintMenu() {
+    gnb.style.width = W.x.toFixed(2) + "px";
+    gnb.style.height = Math.max(0, H.x).toFixed(2) + "px";
+    const x = Math.max(-0.1, Math.min(1.1, X.x));
+    gnb.style.borderRadius = (28 - 4 * Math.max(0, Math.min(1, x))).toFixed(2) + "px";
+    toggle.style.setProperty("--x", x.toFixed(4));
+    items.forEach((it) => {
+      it.el.style.opacity = Math.max(0, Math.min(1, it.s.x)).toFixed(3);
+      it.el.style.transform = "translateY(" + ((1 - it.s.x) * 18).toFixed(2) + "px)";
+    });
+  }
+  function kickMenu() {
+    if (raf) return;
+    last = performance.now();
+    raf = requestAnimationFrame(function loop(now) {
+      let dt = Math.min(1 / 30, (now - last) / 1000); last = now;
+      for (let i = timers.length - 1; i >= 0; i--) if ((timers[i].t -= dt) <= 0) timers.splice(i, 1)[0].fn();
+      const all = [W, H, X].concat(items.map((it) => it.s));
+      if (reduceMotion) all.forEach((sp) => { sp.x = sp.t; sp.v = 0; });
+      else for (let k = 0; k < 4; k++) all.forEach((sp) => stepS(sp, dt / 4));
+      paintMenu();
+      const moving = timers.length || all.some((sp) => Math.abs(sp.x - sp.t) > 0.004 * Math.max(1, Math.abs(sp.t)) + 0.002 || Math.abs(sp.v) > 0.05);
+      if (moving) { raf = requestAnimationFrame(loop); return; }
+      raf = 0;
+      if (!isOpen) {            // 다 닫히면 패널을 치우고 스타일 원복
+        gnb.classList.remove("dm-show");
+        gnb.removeAttribute("style");
+        items.forEach((it) => { it.el.style.opacity = ""; it.el.style.transform = ""; });
+        items = [];
+      }
+    });
+  }
+
   function setOpen(open) {
-    // 전체 화면 메뉴가 헤더 바로 아래에서 시작하도록 헤더 아래쪽 위치를 넘깁니다.
     if (open && header) {
       document.documentElement.style.setProperty("--header-bottom", Math.round(header.getBoundingClientRect().bottom) + "px");
     }
     gnb.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
-    // 모바일 메뉴가 열린 동안 뒤 본문이 함께 스크롤되지 않게 잠급니다.
+    // 메뉴가 열린 동안 뒤 본문이 함께 스크롤되지 않게 잠급니다.
     document.documentElement.classList.toggle("nav-open", open);
+    if (!mobileNav()) {
+      // 넓은 화면으로 바뀌면 패널 상태를 모두 원복
+      isOpen = open; timers = [];
+      dim.classList.remove("on");
+      gnb.classList.remove("dm-show"); gnb.removeAttribute("style");
+      items.forEach((it) => { it.el.style.opacity = ""; it.el.style.transform = ""; });
+      items = []; W.x = W.t = H.x = H.t = CLOSED; X.x = X.t = 0;
+      toggle.style.removeProperty("--x");
+      return;
+    }
+
+    if (open === isOpen) return;
+    isOpen = open;
+    dim.classList.toggle("on", open);
+    if (open) {
+      // 패널은 토글 버튼을 감싸는 자리(버튼 바깥 6px)에서 시작
+      const r = toggle.getBoundingClientRect();
+      const pad = (CLOSED - r.width) / 2;
+      const top = Math.max(4, r.top - pad), right = Math.max(4, window.innerWidth - r.right - pad);
+      gnb.classList.add("dm-show");
+      gnb.style.top = top + "px";
+      gnb.style.right = right + "px";
+      const bigW = Math.min(320, window.innerWidth - right - 12);
+      // 펼친 높이: 그 너비에서의 내용 높이 (화면을 넘으면 패널 안에서 스크롤)
+      gnb.style.width = bigW + "px"; gnb.style.height = "auto";
+      const bigH = Math.min(gnb.scrollHeight, window.innerHeight - top - 16);
+      if (!items.length) {
+        items = [...gnb.children].filter((el) => getComputedStyle(el).display !== "none").map((el) => ({ el, s: S(0, 260, 22) }));
+        W.x = CLOSED; H.x = CLOSED; W.v = H.v = 0;
+      }
+      W.t = bigW; H.t = bigH; X.t = 1;
+      timers = [];
+      items.forEach((it, i) => timers.push({ t: 0.08 + i * 0.05, fn: () => { it.s.t = isOpen ? 1 : 0; } }));
+    } else {
+      W.t = CLOSED; H.t = CLOSED; X.t = 0;
+      timers = [];
+      const n = items.length;
+      items.forEach((it, i) => timers.push({ t: (n - 1 - i) * 0.03, fn: () => { it.s.t = isOpen ? 1 : 0; } }));
+    }
+    paintMenu();
+    kickMenu();
   }
+  dim.addEventListener("click", () => setOpen(false));
 
   toggle.addEventListener("click", (e) => {
     e.stopPropagation();
