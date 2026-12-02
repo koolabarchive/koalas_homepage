@@ -1649,7 +1649,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 
 /* 모바일 햄버거 안에서는 드롭다운 대신 항상 펼친 목록으로 */
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .gnb-member { margin: 10px 0 0; }
   .gnb-member-btn { width: 100%; text-align: center; }
   .gnb-dropdown {
@@ -2627,7 +2627,7 @@ h1, h2, h3, .brand-name {
 .theme-toggle svg { width: 17px; height: 17px; display: block; flex: none; }
 
 /* 모바일 메뉴 안에서는 아이콘 대신 한 줄 항목으로 */
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .theme-toggle {
     width: 100%;
     height: auto;
@@ -3481,7 +3481,7 @@ a.card { display: block; color: inherit; }
 }
 
 /* 모바일 햄버거: 드롭다운 대신 들여쓴 펼침 목록 */
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .gnb-sub > a { width: 100%; padding: 11px 14px; }
   .gnb-caret { display: none; }
   .gnb-sub-menu {
@@ -4600,7 +4600,7 @@ select:focus-visible, textarea:focus-visible,
   .nav-toggle-icon > span, .nav-toggle-icon::before, .nav-toggle-icon::after { transition: none; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .nav-toggle { display: inline-flex; }
 
   /* ---------- 헤더 브랜드: 좁은 화면에서 한 줄로 줄여 메뉴 버튼과 겹치지 않게 ---------- */
@@ -4809,7 +4809,7 @@ select:focus-visible, textarea:focus-visible,
   .site-header::before { background: var(--bg); }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   /* 헤더 바로 아래부터 화면 맨 아래까지 덮는 메뉴 패널 */
   .gnb {
     position: fixed;
@@ -5137,4 +5137,61 @@ select:focus-visible, textarea:focus-visible,
   .dm-msg-time { font-size: 0.72rem; }
   .dm-conv { min-height: 64px; }
   .dm-layout { height: calc(var(--vvh, 100dvh) - 61px - 140px); min-height: 420px; }
+}
+
+
+/* ================================================================
+   모바일 5단계 — 다크 모드 · 가로 화면 · 안전 영역 점검
+   ================================================================ */
+/* 헤더 부제: 라이트 모드에서 --faint(#86868b)는 흰 바탕 대비 3.6:1로
+   본문 기준(4.5:1)에 못 미쳐 --muted(약 5:1)로 올립니다. */
+.brand-name small { color: var(--muted); }
+
+/* 641~900px(휴대폰 가로·작은 태블릿)에서도 햄버거 메뉴를 씁니다.
+   이 폭에서 가로 메뉴가 찌그러져 "소/개", "자/료/실"처럼 한 글자씩 접혔습니다.
+   (메뉴 전용 블록은 900px로 넓혔고, 아래는 본문 규칙과 섞여 있던 블록의 메뉴 규칙만 옮긴 것) */
+@media (min-width: 641px) and (max-width: 900px) {
+  .gnb {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+  .gnb.open { display: flex; }
+  .gnb .btn-login { margin: 10px 0 0; text-align: center; }
+  /* 메뉴 패널은 가운데 좁은 열로 — 넓은 화면에서 줄이 끝없이 길어지지 않게 */
+  .gnb { padding-left: max(24px, calc((100vw - 560px) / 2)); padding-right: max(24px, calc((100vw - 560px) / 2)); }
+}
+
+/* 가로로 눕힌 휴대폰처럼 화면이 낮을 때(높이 520px 이하)도
+   모달이 보이는 높이 안에 들어오고 저장·취소 버튼 줄이 바닥에 고정되게.
+   태블릿 세로(900px 이하)도 같은 처리 — 긴 폼에서 버튼이 화면 밖에 있었음.
+   (좁은 화면의 하단 시트 규칙과 같은 방식, 모양은 가운데 모달 그대로) */
+@media (max-height: 520px), (max-width: 900px) {
+  .modal-backdrop { padding: 12px; }
+  .modal, .modal.wide { background: var(--surface); }
+  .modal, .modal.wide {
+    max-height: calc(var(--vvh, 100vh) - 24px);
+    padding-bottom: 0;
+    overscroll-behavior: contain;
+  }
+  @supports (height: 100dvh) {
+    .modal, .modal.wide { max-height: calc(var(--vvh, 100dvh) - 24px); }
+  }
+  .modal:not(.modal-split) > .form-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin: 14px -28px 0;
+    padding: 10px 28px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    border-top: 1px solid var(--line-soft);
+  }
+  .modal .form-actions .btn-sm, .modal .modal-foot .btn-sm { min-height: 44px; padding-inline: 20px; }
+  .modal::after { display: none; }
+  /* 가로 화면의 전체 화면 메뉴·대화도 낮은 높이에 맞게 */
+  .gnb > a, .gnb-sub > a { min-height: 44px; }
 }
