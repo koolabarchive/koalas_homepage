@@ -68,6 +68,7 @@
     clearTimeout(scT);
     scT = setTimeout(function () {
       if (locked || Date.now() - resizing < 400 || (typeof drag !== "undefined" && drag)) return;
+      if (busy()) return;   // 메뉴·시트가 열려 있으면 뒤 화면은 그대로
       var l = stops(), i = nearest(l);
       lastIndex = i;
       // 키보드·링크·찾기 등으로 섹션 사이에 멈췄으면 가장 가까운 섹션에 부드럽게 맞춤

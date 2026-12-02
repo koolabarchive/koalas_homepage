@@ -460,14 +460,15 @@ if (isConfigured) {
       } catch (_) {}
     }
 
-    // 홈: 함께 성장하는 사람들 (졸업생 제외, 최대 8명 얼굴 + 인원 수)
+    // 홈: 함께 성장하는 사람들 — 졸업생까지 모든 구성원의 얼굴이 두 줄로,
+    // 줄마다 다른 속도로 왼쪽으로 천천히 흘러갑니다 (끝없이 이어지는 띠)
     const homePeople = document.getElementById("home-people");
     if (homePeople) {
       try {
         const snap = await getDocs(collection(db, "members"));
         const people = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
-          .filter((p) => !p.hidden && p.group !== "alumni")
-          .sort((a, b) => (a.order || 0) - (b.order || 0));
+          .filter((p) => !p.hidden)
+          .sort((a, b) => (a.group === "alumni") - (b.group === "alumni") || (a.order || 0) - (b.order || 0));
         const src = (p) => p.photoData || p.photoUrl || "";
         const seed = (p) => String(p.id || p.name || "");
         const chosen = people.map(src).filter(isAvatarSrc).map(avatarIndexOfSrc);
@@ -476,21 +477,25 @@ if (isConfigured) {
           ? avatarSvg("", { index: avatarIndexOfSrc(src(p)) })
           : src(p) ? `<img src="${esc(src(p))}" alt="" loading="lazy" />`
           : avatarSvg(seed(p), { index: auto.get(seed(p)) });
-        // 좁은 자리에 맞게 대학원 이름을 줄여 씀
-        // 뒤따르는 학과 이름(예: 심리학과)은 빼고 "일대원"·"정분대"만 남김
+        // 좁은 자리에 맞게 대학원 이름을 줄이고, 뒤따르는 학과·괄호 전공명은 뺌
         const shortRole = (t) => String(t).replace(/정신분석대학원/g, "정분대").replace(/일반대학원/g, "일대원")
           .replace(/(일대원|정분대)\s*[^\s·,()]*학과/g, "$1")
           .replace(/(일대원|정분대)\s*[(（][^)）]*[)）]/g, "$1")   // 일대원(전공명) → 일대원
           .replace(/\s{2,}/g, " ").trim();
-        const shown = people.slice(0, 8);
-        homePeople.innerHTML = shown.map((p) => `
-          <a class="person" href="members.html">
+        const role = (p) => p.group === "alumni" ? "졸업생" : (p.title ? shortRole(p.title) : "");
+        const card = (p) => `
+          <a class="person" href="members.html" tabindex="-1">
             <span class="person-face">${face(p)}</span>
             <span class="person-name">${esc(p.name || "")}</span>
-            ${p.title ? `<span class="person-role">${esc(shortRole(p.title))}</span>` : ""}
-          </a>`).join("");
+            ${role(p) ? `<span class="person-role">${esc(role(p))}</span>` : ""}
+          </a>`;
+        const rows = people.length > 1 ? [people.filter((_, i) => i % 2 === 0), people.filter((_, i) => i % 2 === 1)] : [people];
+        homePeople.innerHTML = rows.map((r, i) => `<div class="pm-row" data-speed="${i ? 34 : 22}"><div class="pm-track">${r.map(card).join("")}</div></div>`).join("");
+        homePeople.setAttribute("aria-label", "연구실 구성원: " + people.map((p) => p.name).filter(Boolean).join(", "));
+        if (window.__peopleMarquee) window.__peopleMarquee(homePeople);
+        const now = people.filter((p) => p.group !== "alumni").length, alumni = people.length - now;
         const cnt = document.getElementById("home-people-count");
-        if (cnt) cnt.textContent = people.length ? `지금 ${people.length}명이 함께 연구하고 있어요.` : "";
+        if (cnt) cnt.textContent = now ? `지금 ${now}명이 함께 연구하고 있어요.` + (alumni ? ` ${alumni}명의 졸업생이 이 연구실을 거쳐 갔어요.` : "") : "";
       } catch (_) {
         homePeople.innerHTML = "";
       }
