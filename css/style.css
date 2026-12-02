@@ -5757,6 +5757,36 @@ html.home-snap .snap-gauge {
 /* 하단 독이 있으면 그 위로 */
 html.home-snap.has-dock .snap-gauge { bottom: calc(var(--dock-h, 64px) + 34px + env(safe-area-inset-bottom, 0px)); }
 html.home-snap .snap-gauge.show { opacity: 1; transform: none; }
+/* 아래로 더 있다는 힌트 화살표 (첫 섹션에서만 · 끌어 넘기는 중·메뉴 열림에는 숨김) */
+.snap-hint { display: none; }
+html.home-snap .snap-hint {
+  position: fixed;
+  z-index: 69;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+html.home-snap.has-dock .snap-hint { bottom: calc(var(--dock-h, 64px) + 26px + env(safe-area-inset-bottom, 0px)); }
+html.home-snap .snap-hint.show { opacity: 0.85; visibility: visible; }
+html.home-snap.nav-open .snap-hint { opacity: 0; visibility: hidden; }
+.snap-hint svg { width: 26px; height: 26px; animation: hint-bob 1.6s ease-in-out infinite; }
+.snap-hint:hover { color: var(--accent); }
+@keyframes hint-bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .snap-hint svg { animation: none; } }
 /* Atlaskit 스피너 응용 고리: 회색 바탕 고리 위로 파란 호가 끄는 만큼 차오름 */
 .snap-ring { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); transform: rotate(-90deg); overflow: visible; }
 .snap-ring circle { fill: none; stroke-width: 2.6; }
