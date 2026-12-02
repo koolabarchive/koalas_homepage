@@ -17,11 +17,8 @@
 
   // ---------- 실적 종류 칩 (실적이 없는 종류는 데이터가 오면 숨김) ----------
   var TYPES = [
-    { label: "전체", type: null },
     { label: "학술지", type: "학술논문" },
     { label: "학위논문", type: "학위논문" },
-    { label: "출판", type: "저서" },
-    { label: "학회발표", type: "학회발표" },
     { label: "포스터", type: "포스터" },
   ];
   var tabs = TYPES;
@@ -313,12 +310,17 @@
   window.__researchData = function (list, faceFn) {
     pubs = (list || []).slice().sort(function (a, b) { return (parseInt(b.year) || 0) - (parseInt(a.year) || 0); });
     faceOf = faceFn || null;
-    // 실적이 하나도 없는 종류의 칩은 숨김 ('전체'는 항상)
+    // 실적이 하나도 없는 종류의 칩은 숨기고, 처음엔 실적이 있는 첫 종류를 고름
     chips.forEach(function (c, i) {
       var t = tabs[i].type;
-      c.hidden = t !== null && !pubs.some(function (p) { return p.type === t; });
+      c.hidden = !pubs.some(function (p) { return p.type === t; });
     });
-    if (chips[active].hidden) { chips[active].setAttribute("aria-selected", "false"); active = 0; chips[0].setAttribute("aria-selected", "true"); }
+    if (chips[active].hidden) {
+      var first = chips.findIndex(function (c) { return !c.hidden; });
+      chips[active].setAttribute("aria-selected", "false");
+      active = first < 0 ? 0 : first;
+      chips[active].setAttribute("aria-selected", "true");
+    }
     movePill(active, true);
     render(true);
   };
