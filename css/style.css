@@ -4343,3 +4343,207 @@ button .ic-svg { margin-right: 3px; vertical-align: -2.5px; }
 }
 .admin-table tr.row-deleted td { color: var(--muted); }
 .admin-table tr.row-deleted .cell-name { text-decoration: line-through; }
+
+
+/* ================================================================
+   애플 디자인 시스템 반영 (design.md / Apple design analysis)
+   ----------------------------------------------------------------
+   이 레이어는 앞선 규칙들 위에 얹혀 애플 디자인 원칙을 강제합니다.
+   1) 타이포  : 본문 17px / 400, 표제는 600(700·800 아님) + 음수 자간
+   2) 색      : 단일 액션 블루. 두 번째 강조색을 쓰지 않습니다.
+   3) 입체감  : 그림자는 "표면에 놓인 사진"에만. 카드·버튼·글자에는 없음.
+                깊이는 표면색 전환(밝은 면 ↔ 어두운 면)과 배경 블러로 냅니다.
+                떠 있는 겹(모달·드롭다운·라이트박스)만 예외로 그림자를 둡니다.
+   4) 모양    : 알약(행동) · 18px(유틸리티 카드) · 8px(소형 유틸리티).
+                그 사이 값을 섞지 않습니다.
+   5) 장식    : 장식용 그라데이션 없음. 섹션 사이 구분선도 없이 색 전환으로.
+   6) 상태    : 누름 = scale(0.95), 포커스 = 2px 액션 블루 아웃라인. 호버 이동 없음.
+   ================================================================ */
+
+:root {
+  /* 모양 문법 — 애플은 이 네 단계 밖의 반지름을 쓰지 않습니다 */
+  --r-util: 8px;        /* 소형 유틸리티 버튼·인라인 이미지 */
+  --r-capsule: 11px;    /* 펄 캡슐 버튼 */
+  --r-card: 18px;       /* 유틸리티 카드 */
+  --radius: var(--r-card);
+  --radius-sm: var(--r-capsule);
+
+  /* 시스템 전체에서 단 하나뿐인 그림자 — 표면에 놓인 사진용 */
+  --photo-shadow: rgba(0, 0, 0, 0.22) 3px 5px 30px 0;
+
+  /* 어두운 타일 (밝은 면과 번갈아 리듬을 만듭니다) */
+  --tile-dark: #272729;
+  --tile-dark-2: #2a2a2c;
+  --on-tile-dark: #ffffff;
+  --on-tile-dark-muted: #cccccc;
+  --link-on-dark: #2997ff;
+}
+
+/* ---------- 1) 타이포 ---------- */
+/* 본문 17px. 16px이 아닌 17px이 애플의 "읽는 속도"를 만듭니다. */
+body {
+  font-size: 17px;
+  letter-spacing: -0.022em;   /* 17px에서 약 -0.374px */
+  line-height: 1.65;          /* 한글 가독성을 위해 애플 1.47보다 넉넉하게 */
+}
+
+/* 가중치 사다리는 300 / 400 / 600 / 700. 500은 쓰지 않습니다. */
+h1, h2, h3, h4,
+.hero h1,
+.page-head h1,
+.section-head h2,
+.admin-panel h2,
+.detail-head h1,
+.news-caption h3,
+.modal h3,
+.md-body h2, .md-body h3, .md-body h4,
+.card h3,
+.member-group h3,
+.member-card h4,
+.stat-card .stat-value,
+.post-item .p-title,
+.board-item .b-title,
+.notice-item .n-title,
+.nd-title, .nd-more h3,
+.dp-title,
+.rm-title,
+.members-pop-title,
+.ch-tip-head,
+.gl-album-head h2,
+.alumni-year .cohort-year,
+.brand-name {
+  font-weight: 600;
+}
+
+.gnb a,
+.gnb .btn-login,
+.pub-filter button,
+.btn,
+.btn-sm { font-weight: 400; }
+.btn-primary, .btn-sm.primary, .gnb a.active, .gnb .btn-login { font-weight: 600; }
+
+/* 표제는 크기가 커질수록 자간을 좁혀 애플 특유의 조밀한 리듬을 냅니다. */
+.hero h1 { letter-spacing: -0.035em; line-height: 1.22; }
+.section-head h2 { letter-spacing: -0.03em; }
+
+/* ---------- 2) 장식 제거 ---------- */
+/* 장식용 그라데이션을 쓰지 않습니다. 분위기는 사진이 만듭니다. */
+.hero { background: none; padding: 104px 0 112px; }
+.section.alt { background: var(--bg-subtle); }
+.breath { opacity: 0.32; }
+
+/* ---------- 3) 섹션 리듬 ---------- */
+/* 타일은 가장자리까지 꽉 차고, 구분선 대신 색 전환이 경계가 됩니다. */
+.section { padding: 80px 0; }
+.section + .section { border-top: none; }
+
+.section.dark {
+  background: var(--tile-dark);
+  color: var(--on-tile-dark);
+}
+.section.dark h1, .section.dark h2, .section.dark h3 { color: var(--on-tile-dark); }
+.section.dark p, .section.dark .section-head p { color: var(--on-tile-dark-muted); }
+.section.dark a { color: var(--link-on-dark); }
+.section.dark + .section.dark { background: var(--tile-dark-2); }
+
+/* ---------- 4) 입체감: 그림자는 사진에만 ---------- */
+/* 카드·버튼·표·입력란에서 그림자를 걷어내고 1px 헤어라인만 남깁니다. */
+.card,
+.card:hover,
+.stat-card,
+.auth-card,
+.admin-table-wrap,
+.cal-grid,
+.chat-wrap,
+.dm-layout,
+.news-slider,
+.chart-card,
+.gl-item,
+.gallery-thumb,
+.album-item,
+.btn,
+.btn-sm,
+.gnb .btn-login,
+.pub-filter button,
+.field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.field select,
+.field textarea {
+  box-shadow: none;
+}
+
+/* 호버로 떠오르지 않습니다 — 애플은 호버 상태를 문서화하지 않습니다. */
+.card {
+  transition: border-color 0.2s ease;
+}
+.card:hover {
+  transform: none;
+  border-color: var(--line);
+}
+#research-grid.clickable-areas .card:hover { transform: none; box-shadow: none; }
+
+/* 표면에 놓인 사진에만 주어지는, 시스템에 단 하나뿐인 그림자 */
+.member-photo,
+.prof-photo img,
+.prof-photo-placeholder,
+.gallery-thumb img,
+.person-photo img {
+  box-shadow: var(--photo-shadow);
+}
+
+/* 헤더는 그림자 없이 헤어라인 + 배경 블러로만 떠 있습니다. */
+.site-header { box-shadow: none; }
+
+/* ---------- 5) 모양 문법 ---------- */
+.btn, .btn-sm, .gnb .btn-login, .pub-filter button,
+.gl-chip, .gl-pick, .link-chip, .scope-toggle, .tag, .status, .badge {
+  border-radius: var(--radius-pill);
+}
+.card, .stat-card, .auth-card, .admin-table-wrap,
+.chart-card, .gl-item, .gallery-thumb, .album-item, .news-slider {
+  border-radius: var(--r-card);
+}
+.att-chip, .file-list .file-row, .member-row, .row-tray button {
+  border-radius: var(--r-util);
+}
+/* 검색·필터 입력도 알약 — 애플은 입력란에도 행동의 문법을 씁니다. */
+.field input[type="search"], .search-input, #pub-search, #archive-search {
+  border-radius: var(--radius-pill);
+}
+
+/* ---------- 6) 상태: 누름과 포커스 ---------- */
+/* 시스템 전체의 미세 상호작용: 누르면 95%로 줄어듭니다. */
+.btn:active,
+.btn-sm:active,
+.gnb .btn-login:active,
+.pub-filter button:active,
+.gl-chip:active,
+.gl-pick:active,
+.btn-edit-ghost:active {
+  transform: scale(0.95);
+}
+.btn, .btn-sm, .gnb .btn-login, .pub-filter button, .gl-chip, .gl-pick, .btn-edit-ghost {
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.12s ease;
+}
+
+/* 포커스 링은 액션 블루 2px 하나로 통일 (design.md: primary-focus #0071e3) */
+:focus-visible,
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible,
+.dd-btn:focus-visible, .dp-btn:focus-visible, .btn-edit-ghost:focus-visible,
+.member-card.clickable:focus-visible, .pub-item.clickable:focus-visible {
+  outline: 2px solid var(--accent-bg);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .btn-sm:active, .gnb .btn-login:active,
+  .pub-filter button:active, .gl-chip:active, .gl-pick:active,
+  .btn-edit-ghost:active { transform: none; }
+}
+
+/* ---------- 작은 화면 ---------- */
+/* 타일 세로 여백 80px → 48px, 표제 단계 축소 (애플 브레이크포인트 규칙) */
+@media (max-width: 735px) {
+  .section { padding: 48px 0; }
+  .hero { padding: 72px 0 76px; }
+}
