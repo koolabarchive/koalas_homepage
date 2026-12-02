@@ -10,7 +10,18 @@
     gnb.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    // 모바일 메뉴가 열린 동안 뒤 본문이 함께 스크롤되지 않게 잠급니다.
+    document.documentElement.classList.toggle("nav-open", open);
   }
+
+  // 메뉴 안의 링크를 누르면 닫습니다 (같은 페이지 앵커로 이동할 때 메뉴가 남지 않게).
+  gnb.addEventListener("click", (e) => {
+    if (e.target.closest("a[href]") && gnb.classList.contains("open")) setOpen(false);
+  });
+  // 화면이 넓어지면(가로 회전 등) 모바일 메뉴 상태를 정리합니다.
+  window.matchMedia("(min-width: 641px)").addEventListener("change", (mq) => {
+    if (mq.matches) setOpen(false);
+  });
 
   toggle.addEventListener("click", (e) => {
     e.stopPropagation();
