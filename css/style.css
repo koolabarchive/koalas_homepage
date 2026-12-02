@@ -4978,3 +4978,163 @@ select:focus-visible, textarea:focus-visible,
 @media (max-width: 640px) {
   .avatar-picker { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 }
+
+
+/* ================================================================
+   모바일 4단계 — 관리자 · 마이페이지 · 메시지
+   ================================================================ */
+
+/* ---------- 관리자·마이페이지 탭 바 ----------
+   헤더(61px) 바로 아래에 붙게(이전 68px → 7px 틈으로 본문이 비침),
+   뒤 글자가 비치지 않게 불투명 배경. */
+@media (max-width: 900px) {
+  .admin-side {
+    top: 61px;
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@media (max-width: 640px) {
+  /* 이름·권한 상자는 헤더와 패널 제목에 이미 있으므로 휴대폰에서는 숨겨 공간 확보 */
+  .admin-side .admin-user { display: none; }
+  .admin-layout { padding-top: 16px; gap: 20px; }
+  .admin-side { padding-top: 8px; }
+  .admin-nav { padding-bottom: 8px; }
+  .admin-nav button { min-height: 44px; }
+  .admin-panel h2 { font-size: 1.5rem; }
+  .panel-toolbar .btn-sm { min-height: 44px; }
+
+  /* ---------- 관리자 표 → 카드형 행 ----------
+     옆으로 밀어야 보이던 상태·처리 버튼이 한 화면에 들어오게.
+     이름표(data-label)는 main.js가 제목행에서 가져와 붙입니다. */
+  .admin-table-wrap {
+    overflow: visible;
+    border: none;
+    background: none;
+    border-radius: 0;
+  }
+  .admin-table, .admin-table thead, .admin-table tbody { display: block; width: 100%; min-width: 0; }
+  #member-table td:nth-child(4), #member-table td:nth-child(5) { white-space: normal; }
+  /* 제목행: 정렬 가능한 칸만 작은 알약 버튼으로 남겨 휴대폰에서도 정렬 가능 */
+  .admin-table thead tr { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .admin-table thead th { display: none; }
+  .admin-table thead th.sortable {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    font-size: 0.8rem;
+    letter-spacing: 0;
+  }
+  .admin-table tbody tr {
+    display: block;
+    margin-bottom: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-card, 18px);
+    background: var(--surface);
+  }
+  /* 칸 안의 글자와 보조 문구(.sub)가 한 줄에 엉키지 않도록 flex 대신
+     이름표를 왼쪽에 띄우고(float) 값은 오른쪽 정렬로 쌓습니다 */
+  .admin-table tbody td {
+    display: block;
+    overflow: hidden;
+    padding: 5px 0;
+    border: none;
+    text-align: right;
+    font-size: 0.92rem;
+    word-break: break-word;
+  }
+  .admin-table tbody td::before {
+    content: attr(data-label);
+    float: left;
+    margin-right: 14px;
+    max-width: 40%;
+    text-align: left;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .admin-table tbody td[data-label=""]::before { content: none; }
+  .admin-table tbody td .sub { display: block; text-align: right; }
+  .admin-table tbody td.cell-name {
+    text-align: left;
+    padding-bottom: 6px;
+    font-size: 1.02rem;
+    font-weight: 600;
+  }
+  .admin-table tbody td.cell-name::before,
+  .admin-table tbody td.cell-actions::before,
+  .admin-table tbody td[colspan]::before { content: none; }
+  .admin-table tbody td[colspan] { text-align: left; }
+  .admin-table tbody tr:has(> td[colspan]) { border-style: dashed; }
+  .admin-table tbody td.cell-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .admin-table tbody td.cell-actions .btn-sm { min-height: 44px; flex: 1 1 auto; justify-content: center; border-radius: var(--radius-pill); }
+  .admin-table tbody td.cell-name .sub { text-align: left; font-weight: 400; }
+
+  /* 스와이프 처리 트레이(회원 표 등): 카드에서는 버튼을 바로 보여 줌 */
+  .swipe-actions td.cell-actions {
+    width: auto;
+    min-width: 0;
+    position: static;
+    white-space: normal;
+    padding: 10px 0 0;
+  }
+  .swipe-actions .row-more { display: none; }
+  .swipe-actions .row-tray,
+  .swipe-actions tr.swiped .row-tray {
+    position: static;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .swipe-actions .row-tray .btn-sm { min-height: 44px; flex: 1 1 auto; justify-content: center; }
+}
+
+/* ---------- 메시지: 대화를 열면 앱처럼 전체 화면 ----------
+   이전에는 페이지 제목 아래 74% 높이 상자 안에서 대화가 열려,
+   입력창이 화면 밖에 있거나 대화 영역이 좁았습니다. */
+@media (max-width: 760px) {
+  .dm-layout.thread-open {
+    position: fixed;
+    z-index: 60;
+    left: 0;
+    right: 0;
+    top: calc(var(--vvt, 0px) + 61px);
+    height: calc(var(--vvh, 100dvh) - 61px);
+    border: none;
+    border-radius: 0;
+  }
+  html:has(.dm-layout.thread-open) { overflow: hidden; }
+  .dm-layout.thread-open .dm-input { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+
+  .dm-back { min-height: 40px; display: inline-flex; align-items: center; }
+  .dm-thread-head .icon-btn { width: 40px; height: 40px; }
+  .dm-input textarea { min-height: 44px; }
+  .dm-send-btn, .dm-attach-btn { width: 44px; height: 44px; flex: none; }
+  .dm-time { font-size: 0.78rem; }
+  .dm-msg-time { font-size: 0.72rem; }
+  .dm-conv { min-height: 64px; }
+  .dm-layout { height: calc(var(--vvh, 100dvh) - 61px - 140px); min-height: 420px; }
+}

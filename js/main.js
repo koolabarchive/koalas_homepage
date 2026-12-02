@@ -249,3 +249,34 @@
     });
   });
 })();
+
+// ---------- 관리자 표 → 휴대폰에서 카드형 행 ----------
+// 좁은 화면에서는 표의 각 행을 카드로 쌓고, 칸마다 제목행 글자를 이름표로 붙입니다.
+// (표 내용은 각 페이지 스크립트가 나중에 그리므로, 바뀔 때마다 이름표를 다시 붙입니다)
+(function () {
+  const tables = document.querySelectorAll(".admin-table");
+  if (!tables.length) return;
+  const label = (table) => {
+    const heads = [...table.querySelectorAll("thead th")].map((th) => th.textContent.trim());
+    table.querySelectorAll("tbody tr").forEach((tr) => {
+      [...tr.children].forEach((td, i) => {
+        if (td.colSpan > 1) return;
+        const text = heads[i] || "";
+        if (td.getAttribute("data-label") !== text) td.setAttribute("data-label", text);
+      });
+    });
+  };
+  tables.forEach((table) => {
+    label(table);
+    const body = table.querySelector("tbody");
+    if (body) new MutationObserver(() => label(table)).observe(body, { childList: true });
+  });
+})();
+
+// 휴대폰에서는 메시지 입력창 안내를 짧게 (키보드 단축키 안내는 의미가 없어 줄바꿈만 생김)
+(function () {
+  if (!window.matchMedia("(max-width: 760px)").matches) return;
+  document.querySelectorAll("#dm-text, .dm-input textarea").forEach((t) => {
+    if (/Enter/.test(t.placeholder)) t.placeholder = "메시지 입력";
+  });
+})();
