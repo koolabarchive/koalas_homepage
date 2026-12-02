@@ -426,7 +426,7 @@ if (isConfigured) {
 
     if (unsubThread) unsubThread();
     const box = $("dm-messages");
-    box.innerHTML = '<p style="color:var(--muted); font-size:0.86rem; text-align:center; margin-top:40px;">불러오는 중…</p>';
+    box.innerHTML = '<div class="sk-block" role="status"><span class="sr-only">불러오는 중…</span><div class="sk-row sk-list" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-line short"></span></div><div class="sk-row sk-list" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-line short"></span></div><div class="sk-row sk-list" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-line short"></span></div></div>';
     unsubThread = onSnapshot(
       query(collection(db, "dms", convId, "messages"), orderBy("createdAt", "asc")),
       (snap) => {
@@ -459,7 +459,7 @@ if (isConfigured) {
     markRoomRead(db, roomId, me.uid);
     if (unsubThread) unsubThread();
     const box = $("dm-messages");
-    box.innerHTML = '<p style="color:var(--muted); font-size:0.86rem; text-align:center; margin-top:40px;">불러오는 중…</p>';
+    box.innerHTML = '<div class="sk-block" role="status"><span class="sr-only">불러오는 중…</span><div class="sk-row sk-list" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-line short"></span></div><div class="sk-row sk-list" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-line short"></span></div><div class="sk-row sk-list" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-line short"></span></div></div>';
     unsubThread = onSnapshot(
       query(collection(db, "rooms", roomId, "messages"), orderBy("createdAt", "asc")),
       (snap) => {

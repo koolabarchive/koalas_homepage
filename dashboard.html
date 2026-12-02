@@ -54,7 +54,7 @@
       <!-- 내 정보 -->
       <section class="admin-panel active" id="panel-profile">
         <h2>내 정보</h2>
-        <p class="panel-desc" id="my-info">불러오는 중…</p>
+        <p class="panel-desc" id="my-info"><span class="sr-only">불러오는 중…</span><span class="sk sk-line" style="max-width:280px" aria-hidden="true"></span></p>
         <div id="del-notice" style="display:none;"></div>
 
         <!-- 본인 확인 게이트: 비밀번호를 다시 입력해야 아래 폼이 열립니다 -->
@@ -150,7 +150,7 @@
           <a href="study.html" class="btn-sm primary">스터디 페이지로 →</a>
         </div>
         <div class="pub-list" id="my-study-list">
-          <div class="pub-item"><div></div><div class="pub-meta">불러오는 중…</div></div>
+          <span class="sr-only" role="status">불러오는 중…</span><div class="pub-item sk-row" aria-hidden="true"><span class="sk sk-year"></span><div><span class="sk sk-chip"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></div></div><div class="pub-item sk-row" aria-hidden="true"><span class="sk sk-year"></span><div><span class="sk sk-chip"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></div></div><div class="pub-item sk-row" aria-hidden="true"><span class="sk sk-year"></span><div><span class="sk sk-chip"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></div></div>
         </div>
       </section>
 
@@ -159,7 +159,7 @@
         <h2>연구실 프로젝트</h2>
         <p class="panel-desc">클릭하면 프로젝트 상세가 열립니다. 참여 신청 후 관리자 승인을 받으면 내부 자료와 진행 메모를 공유할 수 있습니다.</p>
         <div class="pub-list" id="member-project-list">
-          <div class="pub-item"><div></div><div class="pub-meta">불러오는 중…</div></div>
+          <span class="sr-only" role="status">불러오는 중…</span><div class="pub-item sk-row" aria-hidden="true"><span class="sk sk-year"></span><div><span class="sk sk-chip"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></div></div><div class="pub-item sk-row" aria-hidden="true"><span class="sk sk-year"></span><div><span class="sk sk-chip"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></div></div><div class="pub-item sk-row" aria-hidden="true"><span class="sk sk-year"></span><div><span class="sk sk-chip"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></div></div>
         </div>
       </section>
 
@@ -169,7 +169,7 @@
         <p class="panel-desc">내가 리더인 프로젝트에 접수된 외부 참가 신청과 문의입니다.</p>
         <div id="my-inquiries-section" style="display:none;">
           <div id="my-inquiries" style="max-width:860px;">
-            <p style="color:var(--muted); font-size:0.9rem;">불러오는 중…</p>
+            <div class="sk-block" role="status"><span class="sr-only">불러오는 중…</span><div class="sk-row sk-list" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-line short"></span></div><div class="sk-row sk-list" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-line short"></span></div><div class="sk-row sk-list" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-line short"></span></div></div>
           </div>
         </div>
       </section>
@@ -188,7 +188,7 @@
               <tr><th>유형</th><th>제목</th><th>연도</th><th>상태</th></tr>
             </thead>
             <tbody id="my-pub-tbody">
-              <tr><td colspan="4" style="color:var(--muted);">불러오는 중…</td></tr>
+              <tr class="sk-tr"><td colspan="4"><span class="sr-only">불러오는 중…</span><span class="sk sk-line" aria-hidden="true"></span><span class="sk sk-line" aria-hidden="true"></span><span class="sk sk-line short" aria-hidden="true"></span></td></tr>
             </tbody>
           </table>
         </div>
@@ -208,7 +208,7 @@
               <tr><th>발급번호</th><th>프로젝트</th><th>역할</th><th>참여 기간</th><th>상태</th><th>PDF</th></tr>
             </thead>
             <tbody id="my-cert-tbody">
-              <tr><td colspan="6" style="color:var(--muted);">불러오는 중…</td></tr>
+              <tr class="sk-tr"><td colspan="6"><span class="sr-only">불러오는 중…</span><span class="sk sk-line" aria-hidden="true"></span><span class="sk sk-line" aria-hidden="true"></span><span class="sk sk-line short" aria-hidden="true"></span></td></tr>
             </tbody>
           </table>
         </div>

@@ -48,7 +48,7 @@
     return true;
   }
   // 안쪽에서 따로 스크롤되는 곳(카드 가로 넘기기, 열린 메뉴·모달)은 건드리지 않음
-  var busy = function (t) { return html.classList.contains("nav-open") || document.querySelector(".modal-backdrop.open") || (t && t.closest && t.closest(".grid-3, .news-slider, .gnb, .dock")); };
+  var busy = function (t) { return html.classList.contains("nav-open") || document.querySelector(".modal-backdrop.open") || (t && t.closest && t.closest(".gnb, .dock")); };
 
   var acc = 0, accT = 0;
   window.addEventListener("wheel", function (e) {
@@ -60,19 +60,94 @@
     if (Math.abs(acc) >= 30) { var d = acc > 0 ? 1 : -1; acc = 0; go(d); }
   }, { passive: false });
 
-  var ty = null, tx = 0, tStart = 0;
+  // ---------- 터치: 손가락을 따라 내용이 살짝 끌려오고, 아래 점 게이지가 차오름 ----------
+  // 게이지(점 12개)가 다 차면 점들이 톡 떨리고(+ 짧은 진동) 손을 떼면 다음 섹션으로.
+  // 다 차기 전에 떼면 제자리로 돌아갑니다.
+  var NEED = 64;                       // 이만큼(px) 끌면 넘어감
+  var DOTS = 12;
+  var gauge = document.createElement("div");
+  gauge.className = "snap-gauge";
+  gauge.setAttribute("aria-hidden", "true");
+  var dotsHtml = "";
+  for (var i = 0; i < DOTS; i++) {
+    var ang = (i / DOTS) * Math.PI * 2 - Math.PI / 2;
+    dotsHtml += '<i style="--x:' + (Math.cos(ang) * 19).toFixed(2) + "px;--y:" + (Math.sin(ang) * 19).toFixed(2) + 'px;--k:' + i + '"></i>';
+  }
+  gauge.innerHTML = '<span class="snap-gauge-dots">' + dotsHtml + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  document.body.appendChild(gauge);
+  var dots = gauge.querySelectorAll("i");
+
+  var drag = null;
+  function setGauge(p, dir) {
+    var lit = Math.round(p * DOTS);
+    for (var k = 0; k < DOTS; k++) dots[k].classList.toggle("on", k < lit);
+    gauge.classList.toggle("up", dir < 0);
+    gauge.style.setProperty("--p", p.toFixed(3));
+  }
+  function pullContent(px) {
+    if (!drag || !drag.panel) return;
+    var inner = drag.panel.querySelector(".container") || drag.panel;
+    inner.style.transform = px ? "translateY(" + (-px).toFixed(1) + "px)" : "";
+  }
   window.addEventListener("touchstart", function (e) {
-    if (e.touches.length !== 1 || busy(e.target)) { ty = null; return; }
-    ty = e.touches[0].clientY; tx = e.touches[0].clientX;
-    tStart = nearest(stops());
+    drag = null;
+    if (e.touches.length !== 1 || busy(e.target) || locked) return;
+    var list = stops(), i = nearest(list);
+    drag = { y: e.touches[0].clientY, x: e.touches[0].clientX, axis: null, i: i, n: list.length,
+      panel: panels.filter(function (p) { return getComputedStyle(p).display !== "none"; })[i] || null, full: false, dir: 0 };
   }, { passive: true });
-  window.addEventListener("touchend", function (e) {
-    if (ty == null) return;
-    var t = e.changedTouches[0], dy = ty - t.clientY, dx = tx - t.clientX;
-    ty = null;
-    if (Math.abs(dy) < 40 || Math.abs(dx) > Math.abs(dy)) return;
-    go(dy > 0 ? 1 : -1, tStart);
+  window.addEventListener("touchmove", function (e) {
+    if (!drag) return;
+    if (e.touches.length !== 1) { cancel(); return; }
+    var dy = drag.y - e.touches[0].clientY, dx = drag.x - e.touches[0].clientX;
+    if (!drag.axis) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      drag.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      if (drag.axis === "x") { drag = null; return; }
+    }
+    e.preventDefault();                      // 한 섹션씩 넘기기를 직접 처리
+    var dir = dy > 0 ? 1 : -1;
+    var edge = (dir < 0 && drag.i === 0) || (dir > 0 && drag.i >= drag.n - 1);
+    var p = edge ? 0 : Math.min(1, Math.abs(dy) / NEED);
+    drag.dir = dir;
+    // 손가락보다 덜 따라오는 고무줄 느낌 (끝 섹션에서는 더 뻑뻑하게)
+    var pull = (edge ? 0.12 : 0.35) * dy;
+    pull = Math.sign(pull) * Math.min(Math.abs(pull), 60);
+    pullContent(pull);
+    if (!edge) gauge.classList.add("show");
+    setGauge(p, dir);
+    if (p >= 1 && !drag.full) {
+      drag.full = true;
+      gauge.classList.remove("full"); void gauge.offsetWidth; gauge.classList.add("full");
+      if (navigator.vibrate) { try { navigator.vibrate(10); } catch (_) {} }
+    } else if (p < 1 && drag.full) {
+      drag.full = false; gauge.classList.remove("full");
+    }
+  }, { passive: false });
+  function cancel() {
+    if (drag) {
+      var inner = drag.panel && (drag.panel.querySelector(".container") || drag.panel);
+      if (inner) { inner.classList.add("snap-return"); pullContent(0); setTimeout(function () { inner.classList.remove("snap-return"); }, 400); }
+    }
+    gauge.classList.remove("show", "full");
+    setTimeout(function () { setGauge(0, 1); }, 200);
+    drag = null;
+  }
+  window.addEventListener("touchend", function () {
+    if (!drag || drag.axis !== "y") { drag = null; return; }
+    var d = drag;
+    if (d.full) {
+      var inner = d.panel && (d.panel.querySelector(".container") || d.panel);
+      if (inner) inner.style.transform = "";
+      gauge.classList.add("go");
+      setTimeout(function () { gauge.classList.remove("go"); }, 350);
+      drag = null;
+      gauge.classList.remove("show", "full");
+      setTimeout(function () { setGauge(0, 1); }, 250);
+      go(d.dir, d.i);
+    } else cancel();
   }, { passive: true });
+  window.addEventListener("touchcancel", cancel, { passive: true });
 
   if (!("IntersectionObserver" in window) || reduce) return;
 

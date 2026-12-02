@@ -1084,7 +1084,7 @@ if (isConfigured) {
     function watchRequests() {
       if (unsubRequests) unsubRequests();
       const box = $("pm-requests");
-      box.innerHTML = '<p style="color:var(--muted); font-size:0.86rem;">불러오는 중…</p>';
+      box.innerHTML = '<div class="sk-block" role="status"><span class="sr-only">불러오는 중…</span><div class="sk-row sk-list" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-line short"></span></div><div class="sk-row sk-list" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-line short"></span></div><div class="sk-row sk-list" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-line short"></span></div></div>';
       unsubRequests = onSnapshot(collection(db, "projects", pmProjectId, "joinRequests"), (snap) => {
         const reqs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         if (!reqs.length) {
