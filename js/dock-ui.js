@@ -42,7 +42,8 @@ function spring(k, c, x = 0) {
 }
 
 export function mountDock({ onLogout } = {}) {
-  if (document.querySelector(".dock")) return document.querySelector(".dock")._api;
+  const existing = document.querySelector(".dock");
+  if (existing) { if (onLogout) existing._api.setLogout(onLogout); return existing._api; }
   const root = document.createElement("div");
   root.className = "dock";
   root.dataset.auth = "guest";
@@ -219,7 +220,8 @@ export function mountDock({ onLogout } = {}) {
     moveTo(center(i), dir ?? Math.sign(center(i) - (rb.L.x + rb.R.x) / 2));
     kick();
     // 알약이 늘어났다 줄어드는 모습이 보인 뒤 이동
-    setTimeout(() => { location.href = a.href; }, reduced() ? 0 : 380);
+    prefetch(a.href);
+    setTimeout(() => { location.href = a.href; }, reduced() ? 0 : 300);
   }
 
   // 손가락으로 알약 끌기: 양 끝 바깥은 고무줄처럼 버팀, 놓으면 가까운 항목으로
@@ -262,6 +264,8 @@ export function mountDock({ onLogout } = {}) {
     };
     row.addEventListener("pointerup", end);
     row.addEventListener("pointercancel", end);
+    // 손가락이 닿는 순간 다음 페이지를 미리 받아 둠 (알약 모션 동안 내려받기)
+    rb.base.forEach((a) => a.addEventListener("pointerdown", () => prefetch(a.href), { passive: true }));
     rb.base.forEach((a, i) => a.addEventListener("click", (e) => {
       if (root.dataset.state !== "expanded" || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
       e.preventDefault();
@@ -297,6 +301,15 @@ export function mountDock({ onLogout } = {}) {
       if (e.key === "Enter" && e.shiftKey) { e.preventDefault(); gooOpen ? closeGoo() : openGoo(true); }
       else if (e.key === "Escape") closeGoo();
     });
+  }
+
+  const fetched = new Set();
+  function prefetch(href) {
+    if (!href || fetched.has(href)) return;
+    fetched.add(href);
+    const l = document.createElement("link");
+    l.rel = "prefetch"; l.href = href;
+    document.head.appendChild(l);
   }
 
   // ---------- 물방울 메뉴 (Goo Menu) ----------
@@ -478,6 +491,9 @@ export function mountDock({ onLogout } = {}) {
 
   const api = {
     setUser(u) {
+      // 같은 사람·같은 사진이면 다시 그리지 않음 (먼저 그려 둔 독이 깜빡이지 않게)
+      const same = (a, b) => (!a && !b) || (a && b && a.name === b.name && a.role === b.role && a.photoHtml === b.photoHtml);
+      if (same(user, u) && root.dataset.auth === (u ? "member" : "guest")) return;
       user = u;
       if (u && store.get()) root.dataset.state = "expanded";
       render();
@@ -492,6 +508,7 @@ export function mountDock({ onLogout } = {}) {
       if (b && badge) { b.textContent = badge > 99 ? "99+" : badge; return; }
       if (hadBadge !== !!badge || !b) render();
     },
+    setLogout(fn) { onLogout = fn; },
     toggle,
     openGoo,
     closeGoo,
