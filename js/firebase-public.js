@@ -482,7 +482,16 @@ if (isConfigured) {
           .replace(/(일대원|정분대)\s*[^\s·,()]*학과/g, "$1")
           .replace(/(일대원|정분대)\s*[(（][^)）]*[)）]/g, "$1")   // 일대원(전공명) → 일대원
           .replace(/\s{2,}/g, " ").trim();
-        const role = (p) => p.group === "alumni" ? "졸업생" : (p.title ? shortRole(p.title) : "");
+        // 직함(title)이 비어 있거나 학교·학과만 적혀 있으면 구분(group)으로 석사·박사를 채움
+        const GROUP_LABEL = { professor: "교수", phd: "박사과정", ms: "석사과정" };
+        const role = (p) => {
+          if (p.group === "alumni") return "졸업생";
+          const base = p.title ? shortRole(p.title) : "";
+          const g = GROUP_LABEL[p.group] || "";
+          if (!base) return g;
+          if ((p.group === "phd" || p.group === "ms") && !/석사|박사|학석사|석박사/.test(base)) return g + " · " + base;
+          return base;
+        };
         const card = (p) => `
           <a class="person" href="members.html" tabindex="-1">
             <span class="person-face">${face(p)}</span>

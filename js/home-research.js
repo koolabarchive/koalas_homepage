@@ -1,11 +1,10 @@
-// 홈 '여기서 함께하는 연구': 분야 칩 + 실제 연구 실적 카드
+// 홈 '여기서 함께하는 연구': 실적 종류 칩 + 실제 연구 실적 카드
 //
-// - 위: 분야 칩(전체 · CBT · 트라우마 …). 고른 칩 뒤로 고무 알약이 따라감
+// - 위: 종류 칩(전체 · 학술지 · 학위논문 · 출판 · 학회발표 · 포스터). 고른 칩 뒤로 고무 알약이 따라감
 //   (양 끝이 다른 스프링이라 옮겨 갈 때 늘어났다 줄어듦 — 하단 독과 같은 느낌)
-// - 아래: 고른 분야의 실적(논문·발표 …)을 최근 순으로 최대 8장 + 마지막 '면담 신청' 카드
+// - 아래: 고른 종류의 실적을 최근 순으로 최대 8장 + 마지막 '면담 신청' 카드
 //   · 휴대폰: 카드 덱 — 맨 위 카드를 옆으로 던지면 다음 카드가 올라옴, 덜 던지면 출렁 복귀
 //   · 넓은 화면: 카드가 가로로 나란히, 옆으로 넘겨 봄
-// - 실적은 제목·서지정보의 낱말로 분야를 자동 분류합니다 (관리자 > 연구분야의 '자동 분류 낱말').
 // 데이터는 firebase-public.js가 window.__researchData(실적, 얼굴찾기)로 넘겨 줍니다.
 (function () {
   var chipsBox = document.getElementById("rx-chips");
@@ -16,29 +15,16 @@
   var MAX = 8;
   var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
 
-  // ---------- 분야 (저장본에 칩 이름·낱말이 없으면 기본값에서 같은 태그로 채움) ----------
-  var defaults = (window.ContentStore && window.ContentStore.DEFAULTS.research) || [];
-  var areas = (window.__researchAreas || defaults).map(function (a) {
-    var d = defaults.filter(function (x) { return x.tag === a.tag; })[0] || {};
-    return {
-      tag: a.tag || "", title: a.title || "", desc: a.desc || "",
-      label: a.label || d.label || a.tag || a.title,
-      keywords: (a.keywords && a.keywords.length ? a.keywords : d.keywords) || [],
-    };
-  });
-  var ALL = { label: "전체", title: "최근 연구 실적", desc: "", keywords: null };
-  var tabs = [ALL].concat(areas);
-
-  // 낱말 맞추기: 영문은 단어 시작에서(예: "AI"가 "said" 안에서 걸리지 않게), 한글은 포함
-  function matcher(words) {
-    var parts = (words || []).map(function (w) {
-      var e = String(w).trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      if (!e) return null;
-      return /^[A-Za-z]/.test(w) ? "(?:^|[^A-Za-z])" + e : e;
-    }).filter(Boolean);
-    return parts.length ? new RegExp(parts.join("|"), "i") : null;
-  }
-  areas.forEach(function (a) { a.re = matcher(a.keywords); });
+  // ---------- 실적 종류 칩 (실적이 없는 종류는 데이터가 오면 숨김) ----------
+  var TYPES = [
+    { label: "전체", type: null },
+    { label: "학술지", type: "학술논문" },
+    { label: "학위논문", type: "학위논문" },
+    { label: "출판", type: "저서" },
+    { label: "학회발표", type: "학회발표" },
+    { label: "포스터", type: "포스터" },
+  ];
+  var tabs = TYPES;
 
   var pubs = null, faceOf = null, active = 0;
 
@@ -95,10 +81,11 @@
   }
 
   // ---------- 카드 ----------
-  var TYPE_SHORT = { "학술논문": "논문", "학위논문": "학위논문", "저서": "저서", "학회발표": "학회발표", "포스터": "포스터" };
+  // 카드 배지도 칩과 같은 이름으로
+  var TYPE_SHORT = { "학술논문": "학술지", "학위논문": "학위논문", "저서": "출판", "학회발표": "학회발표", "포스터": "포스터" };
   function itemsFor(tab) {
     if (!pubs) return null;
-    var list = tab.keywords === null ? pubs.slice() : pubs.filter(function (p) { return tab.re && tab.re.test((p.title || "") + " " + (p.meta || "")); });
+    var list = tab.type === null ? pubs.slice() : pubs.filter(function (p) { return p.type === tab.type; });
     return list.slice(0, MAX);
   }
   function pubCard(p) {
@@ -114,21 +101,12 @@
       '<div class="rx-bottom">' + (face ? '<span class="rx-faces">' + face + "</span>" : "") + (who ? '<span class="rx-who">' + who + "</span>" : "") + link + "</div>" +
       "</article>";
   }
-  function areaCard(a) {
-    return '<article class="rx-card rx-area">' +
-      '<div class="rx-top"><span class="rx-type">' + esc(a.label) + "</span></div>" +
-      '<h3 class="rx-title">' + esc(a.title) + "</h3>" +
-      '<p class="rx-desc">' + esc(a.desc) + "</p>" +
-      '<p class="rx-note">이 분야의 실적은 곧 소개할게요.</p>' +
-      "</article>";
-  }
-  function endCard(tab) {
-    var topic = tab.keywords === null ? "" : tab.label;
+  function endCard() {
     return '<article class="rx-card rx-end">' +
       '<span class="rx-end-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12Z"/></svg></span>' +
-      '<h3 class="rx-title">' + (topic ? esc(topic) + " 연구가 궁금하다면" : "이런 연구가 궁금하다면") + "</h3>" +
+      '<h3 class="rx-title">이런 연구가 궁금하다면</h3>' +
       '<p class="rx-desc">교수님과 진학·연구 방향을 직접 이야기해 보세요.</p>' +
-      '<button type="button" class="btn btn-primary rx-apply" data-apply="prof"' + (topic ? ' data-topic="' + esc(topic) + '"' : "") + ">이 주제로 면담 신청</button>" +
+      '<button type="button" class="btn btn-primary rx-apply" data-apply="prof">교수님 면담 신청</button>' +
       "</article>";
   }
 
@@ -140,11 +118,11 @@
     var list = itemsFor(tab);
     if (!list) return;   // 아직 데이터 전(스켈레톤 유지)
     var html = list.map(pubCard);
-    if (!list.length) html = tab.keywords === null ? [] : [areaCard(tab)];
-    html.push(endCard(tab));
+    html.push(endCard());
     cards = html;
     top = 0;
-    if (countEl) countEl.textContent = list.length ? (tab.keywords === null ? "최근 실적 " : tab.label + " 실적 ") + list.length + "편" : "";
+    var total = tab.type === null ? pubs.length : pubs.filter(function (p) { return p.type === tab.type; }).length;
+    if (countEl) countEl.textContent = total ? (tab.type === null ? "전체 실적 " : tab.label + " ") + total + "편" + (total > MAX ? " 중 최근 " + MAX + "편" : "") : "";
     if (deckMode()) renderDeck(animate); else renderRow(animate);
   }
 
@@ -262,6 +240,13 @@
   window.__researchData = function (list, faceFn) {
     pubs = (list || []).slice().sort(function (a, b) { return (parseInt(b.year) || 0) - (parseInt(a.year) || 0); });
     faceOf = faceFn || null;
+    // 실적이 하나도 없는 종류의 칩은 숨김 ('전체'는 항상)
+    chips.forEach(function (c, i) {
+      var t = tabs[i].type;
+      c.hidden = t !== null && !pubs.some(function (p) { return p.type === t; });
+    });
+    if (chips[active].hidden) { chips[active].setAttribute("aria-selected", "false"); active = 0; chips[0].setAttribute("aria-selected", "true"); }
+    movePill(active, true);
     render(true);
   };
   // 데이터가 끝내 오지 않으면(연결 실패) 분야 소개 카드로
