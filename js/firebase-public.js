@@ -495,7 +495,14 @@ if (isConfigured) {
         if (window.__peopleMarquee) window.__peopleMarquee(homePeople);
         const now = people.filter((p) => p.group !== "alumni").length, alumni = people.length - now;
         const cnt = document.getElementById("home-people-count");
-        if (cnt) cnt.textContent = now ? `지금 ${now}명이 함께 연구하고 있어요.` + (alumni ? ` ${alumni}명의 졸업생이 이 연구실을 거쳐 갔어요.` : "") : "";
+        // 문장마다 한 줄: 사람 아이콘 + 지금 인원 / 학사모 아이콘 + 졸업생 수
+        const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+        const IC_PEOPLE = ic('<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.4.2 4.2 1.8 5 4.8"/>');
+        const IC_CAP = ic('<path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6.5 11.6V16c0 1.2 2.5 2.8 5.5 2.8s5.5-1.6 5.5-2.8v-4.4"/><path d="M22 9.5v5"/>');
+        if (cnt) cnt.innerHTML = now
+          ? `<span class="pc-line">${IC_PEOPLE}지금 ${now}명이 함께 연구하고 있어요.</span>` +
+            (alumni ? `<span class="pc-line">${IC_CAP}${alumni}명의 졸업생이 이 연구실을 거쳐 갔어요.</span>` : "")
+          : "";
       } catch (_) {
         homePeople.innerHTML = "";
       }

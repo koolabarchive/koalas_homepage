@@ -6016,3 +6016,26 @@ html.home-snap .faq-list.snap-scroll {
   html.home-snap .home-people .people-actions { margin-top: 4px; }
   .people-marquee { margin-top: 0; }
 }
+/* 홈 사람들 인원 문구: 문장마다 한 줄, 앞에 아이콘 (사람 / 학사모) */
+#home-people-count::before { content: none; display: none; }
+#home-people-count { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+#home-people-count .pc-line { display: inline-flex; align-items: center; gap: 7px; }
+#home-people-count .pc-line svg { flex: none; width: 18px; height: 18px; color: var(--accent); }
+@media (max-width: 640px) and (max-height: 620px) {
+  #home-people-count { gap: 2px; }
+  #home-people-count .pc-line svg { width: 15px; height: 15px; }
+}
+@media (max-width: 640px) {
+  html.home-snap .home-people .people-marquee { gap: 10px; }
+  html.home-snap .home-people .people-count { margin-top: 12px; }
+  html.home-snap .home-people .people-actions { margin-top: 8px; }
+}
+@media (max-width: 640px) and (max-height: 620px) {
+  html.home-snap .home-people .people-marquee { gap: 6px; }
+  html.home-snap .home-people .section-head { margin-bottom: 10px; }
+  html.home-snap .home-people .people-count { margin-top: 6px; font-size: 0.82rem; }
+  html.home-snap .home-people .people-actions { margin-top: 2px; }
+}
+@media (max-width: 640px) and (max-height: 620px) {
+  .pm-track .person-face, .pm-track .sk-person-mini .sk-avatar { width: 44px; height: 44px; }
+}
