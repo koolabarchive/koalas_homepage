@@ -13,6 +13,7 @@ import {
   collection, doc, getDoc, getDocs, query, where, onSnapshot,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { avatarSvg, assignAvatars, isAvatarSrc, avatarIndexOfSrc } from "./avatars.js";
+import "./mobile-dock.js";   // 모바일 하단 독 (로그인 버튼 / 멤버 메뉴)
 
 if (isConfigured) {
   const CFG_KEY = "labSiteConfig";
