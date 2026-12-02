@@ -5542,3 +5542,21 @@ select:focus-visible, textarea:focus-visible,
   .dock[data-state="expanded"] .dock-item { transition-delay: 0s; }
   .dock-me.tingle { animation: none; }
 }
+
+/* ================================================================
+   페이지 사이 전환 (같은 사이트 안 이동) — 지원 브라우저(Chrome·Edge·Safari 18.2+)
+   화면이 하얗게 끊기는 대신 부드럽게 겹쳐 바뀌고, 상단 바와 하단 독은
+   제자리에 그대로 머문 채 내용만 바뀝니다. 미지원 브라우저는 예전처럼 이동.
+   ================================================================ */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+@media (max-width: 900px) {
+  .dock { view-transition-name: lab-dock; }
+}
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.2s; }
+::view-transition-group(site-header),
+::view-transition-group(lab-dock) { animation-duration: 0.2s; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
