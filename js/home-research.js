@@ -87,7 +87,7 @@
   }
   // 카드 위쪽 그림: 실적의 표지(썸네일)가 있으면 그 그림, 없으면 종류별 대체 그림(img/covers)
   // 그림은 아래로 갈수록 카드 바탕색으로 흐려져 제목과 자연스럽게 이어집니다.
-  var FALLBACK = { "학술논문": "img/covers/journal.webp", "학위논문": "img/covers/thesis.webp", "포스터": "img/covers/poster.webp" };
+  var FALLBACK = { "학술논문": "img/covers/journal-v2.webp", "학위논문": "img/covers/thesis-v2.webp", "포스터": "img/covers/poster-v2.webp" };
   // CSS 변수로 넘기는 주소는 스타일 파일 기준으로 풀리므로, 페이지 기준 완전한 주소로 바꿔 넘김
   function coverSrc(p) {
     var src = p.thumb || FALLBACK[p.type] || FALLBACK["학술논문"];
@@ -119,7 +119,7 @@
   }
   // 마지막 카드: 실적 카드와 같은 구성(위 그림 → 제목 → 버튼)으로 면담 신청을 권함
   function endCard() {
-    var art; try { art = new URL("img/covers/talk.webp", location.href).href; } catch (_) { art = "img/covers/talk.webp"; }
+    var art; try { art = new URL("img/covers/talk-v2.webp", location.href).href; } catch (_) { art = "img/covers/talk-v2.webp"; }
     return '<article class="rx-card rx-pub rx-end" aria-label="교수님 면담 신청">' +
       '<div class="rx-art" style="--art:url(\'' + art + '\')"><div class="rx-top"><span class="rx-type">면담</span></div></div>' +
       '<h3 class="rx-title">이런 연구가 궁금하다면</h3>' +
