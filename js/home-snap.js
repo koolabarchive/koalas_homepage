@@ -61,19 +61,17 @@
   }, { passive: false });
 
   // ---------- 터치: 손가락을 따라 내용이 살짝 끌려오고, 아래 점 게이지가 차오름 ----------
-  // 게이지(점 12개)가 다 차면 점들이 톡 떨리고(+ 짧은 진동) 손을 떼면 다음 섹션으로.
+  // 스피너(가는 막대 12개)가 하나씩 나타나 다 차면 빙글 돌며 톡 떨리고(+ 짧은 진동),
+  // 손을 떼면 다음 섹션으로.
   // 다 차기 전에 떼면 제자리로 돌아갑니다.
-  var NEED = 64;                       // 이만큼(px) 끌면 넘어감
+  var NEED = 96;                       // 이만큼(px) 끌면 넘어감
   var DOTS = 12;
   var gauge = document.createElement("div");
   gauge.className = "snap-gauge";
   gauge.setAttribute("aria-hidden", "true");
   var dotsHtml = "";
-  for (var i = 0; i < DOTS; i++) {
-    var ang = (i / DOTS) * Math.PI * 2 - Math.PI / 2;
-    dotsHtml += '<i style="--x:' + (Math.cos(ang) * 19).toFixed(2) + "px;--y:" + (Math.sin(ang) * 19).toFixed(2) + 'px;--k:' + i + '"></i>';
-  }
-  gauge.innerHTML = '<span class="snap-gauge-dots">' + dotsHtml + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  for (var i = 0; i < DOTS; i++) dotsHtml += '<i style="--r:' + (i * 360 / DOTS) + 'deg;--k:' + i + '"></i>';
+  gauge.innerHTML = '<span class="snap-gauge-dots">' + dotsHtml + '</span>';
   document.body.appendChild(gauge);
   var dots = gauge.querySelectorAll("i");
 

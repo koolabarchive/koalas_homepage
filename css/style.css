@@ -5754,35 +5754,40 @@ html.home-snap .snap-gauge {
 /* 하단 독이 있으면 그 위로 */
 html.home-snap.has-dock .snap-gauge { bottom: calc(var(--dock-h, 64px) + 34px + env(safe-area-inset-bottom, 0px)); }
 html.home-snap .snap-gauge.show { opacity: 1; transform: none; }
-.snap-gauge svg { width: 18px; height: 18px; transition: transform 0.25s ease, color 0.2s; }
-.snap-gauge.up svg { transform: rotate(180deg); }
+/* 스피너: 가운데에서 뻗은 가는 막대 12개가 끄는 만큼 하나씩 나타남 */
 .snap-gauge-dots { position: absolute; inset: 0; }
 .snap-gauge-dots i {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 5px;
-  height: 5px;
-  margin: -2.5px 0 0 -2.5px;
-  border-radius: 50%;
-  background: var(--line);
-  transform: translate(var(--x), var(--y));
-  transition: background 0.12s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  width: 3px;
+  height: 9px;
+  margin: -4.5px 0 0 -1.5px;
+  border-radius: 2px;
+  background: var(--ink);
+  opacity: 0;
+  transform: rotate(var(--r)) translateY(-11px) scaleY(0.4);
+  transition: opacity 0.12s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.snap-gauge-dots i.on { background: var(--accent); transform: translate(var(--x), var(--y)) scale(1.25); }
-/* 다 차면: 점들이 톡톡 떨림(도트 진동) + 화살표가 파랗게 */
-@keyframes dot-buzz {
-  0%, 100% { transform: translate(var(--x), var(--y)) scale(1.25); }
-  25% { transform: translate(calc(var(--x) * 1.18), calc(var(--y) * 1.18)) scale(1.5); }
-  50% { transform: translate(calc(var(--x) * 0.92), calc(var(--y) * 0.92)) scale(1.1); }
-  75% { transform: translate(calc(var(--x) * 1.08), calc(var(--y) * 1.08)) scale(1.35); }
+/* 나타난 막대는 iOS 스피너처럼 꼬리 쪽이 점점 옅게 */
+.snap-gauge-dots i.on { opacity: calc(0.25 + var(--k) / 16); transform: rotate(var(--r)) translateY(-11px); }
+/* 다 차면: 빙글 돌기 시작 + 막대들이 톡 떨림 */
+@keyframes spin-go { to { transform: rotate(360deg); } }
+@keyframes bar-buzz {
+  0%, 100% { transform: rotate(var(--r)) translateY(-11px); }
+  30% { transform: rotate(var(--r)) translateY(-13px) scaleY(1.25); }
+  60% { transform: rotate(var(--r)) translateY(-10px) scaleY(0.9); }
 }
-.snap-gauge.full .snap-gauge-dots i { animation: dot-buzz 0.34s ease-out both; animation-delay: calc(var(--k) * 0.012s); }
-.snap-gauge.full svg { color: var(--accent); }
+.snap-gauge.full .snap-gauge-dots { animation: spin-go 0.9s steps(12) infinite; }
+.snap-gauge.full .snap-gauge-dots i { background: var(--accent); animation: bar-buzz 0.3s ease-out both; animation-delay: calc(var(--k) * 0.01s); }
+/* 위로 넘길 때는 반대 방향으로 차오름 */
+.snap-gauge.up .snap-gauge-dots { transform: scaleX(-1); }
+.snap-gauge.up.full .snap-gauge-dots { animation-direction: reverse; }
 .snap-gauge.go { transform: scale(1.15); opacity: 0; transition: opacity 0.25s ease 0.05s, transform 0.25s ease; }
 /* 끌다가 놓으면 내용이 제자리로 출렁 */
 html.home-snap .snap-panel > .container { will-change: transform; }
 html.home-snap .snap-return { transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1); }
 @media (prefers-reduced-motion: reduce) {
+  .snap-gauge.full .snap-gauge-dots,
   .snap-gauge.full .snap-gauge-dots i { animation: none; }
 }
