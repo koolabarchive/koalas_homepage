@@ -4686,6 +4686,8 @@ select:focus-visible, textarea:focus-visible,
   /* ---------- 푸터: 세로로 쌓고 링크 누를 영역 확보 ---------- */
   .site-footer { padding: 36px 0 calc(32px + env(safe-area-inset-bottom, 0px)); }
   .footer-inner { flex-direction: column; gap: 18px; }
+  /* 휴대폰에서는 주소·지도교수 줄을 빼고 연구실 이름과 링크만 */
+  .footer-inner > div:first-child > p { display: none; }
   .footer-inner .f-links { gap: 4px; flex-wrap: wrap; margin-left: -12px; }
   .footer-inner .f-links a {
     display: inline-flex;
