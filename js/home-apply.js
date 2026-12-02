@@ -19,8 +19,9 @@
   };
   var kind = "prof", last = null, opener = null;
 
-  function open(k, from) {
+  function open(k, from, topic) {
     kind = TEXT[k] ? k : "prof";
+    if (topic) $("ap-topic").value = topic;   // 연구 카드에서 열면 관심 주제를 미리 채움
     opener = from || document.activeElement;
     $("apply-title").textContent = TEXT[kind].title;
     $("apply-sub").textContent = TEXT[kind].sub;
@@ -39,7 +40,7 @@
     var b = e.target.closest && e.target.closest("[data-apply]");
     if (!b) return;
     e.preventDefault();
-    open(b.getAttribute("data-apply"), b);
+    open(b.getAttribute("data-apply"), b, b.getAttribute("data-topic"));
   });
   modal.addEventListener("click", function (e) {
     if (e.target === modal || (e.target.closest && e.target.closest("[data-close]"))) close();

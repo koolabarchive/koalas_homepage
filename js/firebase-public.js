@@ -508,6 +508,30 @@ if (isConfigured) {
       }
     }
 
+    // 홈: 여기서 함께하는 연구 — 공개 실적 + 참여 구성원 얼굴 (분류·카드는 home-research.js)
+    if (document.getElementById("rx-stage") && window.__researchData) {
+      try {
+        const [pubs, msnap] = await Promise.all([fetchVisiblePubs(), getDocs(collection(db, "members"))]);
+        const ms = msnap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((p) => !p.hidden);
+        const src = (p) => p.photoData || p.photoUrl || "";
+        const seed = (p) => String(p.id || p.name || "");
+        const chosen = ms.map(src).filter(isAvatarSrc).map(avatarIndexOfSrc);
+        const auto = assignAvatars(ms.filter((p) => !src(p)).map(seed), chosen);
+        const byUid = new Map(ms.filter((p) => p.linkedUid).map((p) => [p.linkedUid, p]));
+        const faceOf = (uid) => {
+          const p = byUid.get(uid);
+          if (!p) return null;
+          const html = isAvatarSrc(src(p)) ? avatarSvg("", { index: avatarIndexOfSrc(src(p)) })
+            : src(p) ? `<img src="${esc(src(p))}" alt="" loading="lazy" />`
+            : avatarSvg(seed(p), { index: auto.get(seed(p)) });
+          return { name: p.name || "", html };
+        };
+        window.__researchData(pubs, faceOf);
+      } catch (_) {
+        window.__researchData([], null);
+      }
+    }
+
     // 구성원 페이지
     const membersEmpty = document.getElementById("members-empty");
     if (membersEmpty) {
