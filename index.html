@@ -71,31 +71,22 @@
   </section>
 
   <!-- 연구분야 요약 -->
-  <section class="section alt snap-panel home-research" style="padding-top: 60px;">
+  <section class="section alt snap-panel home-research">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Research</span>
         <h2>여기서 함께하는 연구</h2>
-        <p>임상 현장의 질문에서 출발해, 측정 가능한 근거와 실천 가능한 개입으로 답합니다.</p>
+        <p>연구실이 실제로 써 온 논문과 발표를 분야별로 넘겨 보세요.</p>
       </div>
-      <div class="grid grid-3" id="research-summary">
-        <div class="card">
-          <span class="tag">CBT</span>
-          <h3>인지행동치료와 정서조절</h3>
-          <p>우울·불안을 중심으로 인지행동적 기제와 정서조절 과정을 연구하고, 치료 프로토콜의 효과성을 검증합니다.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Trauma</span>
-          <h3>트라우마와 스트레스</h3>
-          <p>PTSD·복합외상·적응장애의 심리적 기제를 탐구하고, 외상 경험자를 위한 근거기반 개입을 개발합니다.</p>
-        </div>
-        <div class="card">
-          <span class="tag">AI &amp; Counseling</span>
-          <h3>AI 기반 상담 시뮬레이션</h3>
-          <p>LLM 기반 가상내담자 플랫폼을 통해 상담자 훈련의 새로운 모델을 설계하고, AI 활용의 윤리적 쟁점을 함께 연구합니다.</p>
-        </div>
+      <div class="rx-chips" id="rx-chips" role="tablist" aria-label="연구 분야"><span class="rx-pill" aria-hidden="true"></span></div>
+      <div class="rx-stage" id="rx-stage" aria-live="polite">
+        <span class="sr-only" role="status">불러오는 중…</span>
+        <div class="rx-deck"><article class="rx-card rx-sk" aria-hidden="true"><span class="sk sk-chip"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></article><article class="rx-card rx-sk" aria-hidden="true"><span class="sk sk-chip"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></article><article class="rx-card rx-sk" aria-hidden="true"><span class="sk sk-chip"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></article></div>
       </div>
-      <a href="research.html" class="section-more">전체 연구 분야 →</a>
+      <div class="rx-foot">
+        <span class="rx-count" id="rx-count"></span>
+        <a href="publications.html" class="section-more">전체 성과 보기 →</a>
+      </div>
     </div>
   </section>
 
@@ -247,6 +238,7 @@
   <script src="js/hero-roll.js"></script>
   <script src="js/home-apply.js"></script>
   <script src="js/people-marquee.js"></script>
+  <script src="js/home-research.js"></script>
   <script type="module" src="js/firebase-public.js"></script>
 </body>
 </html>

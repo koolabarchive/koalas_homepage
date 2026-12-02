@@ -131,6 +131,7 @@
       </details>`).join("");
   }
   if (cfg.apply) window.__applyCfg = cfg.apply;
+  if (Array.isArray(cfg.research)) window.__researchAreas = cfg.research;
   }  // apply(cfg) 끝
 
   apply(window.ContentStore.load());
