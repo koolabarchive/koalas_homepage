@@ -19,6 +19,7 @@ import {
   memberProfileFrom, resizeImageToDataUrl,
 } from "./org-options.js";
 import { createDropdown } from "./notice-ui.js";
+import { AVATAR_COUNT, avatarSrc, isAvatarSrc } from "./avatars.js";
 
 if (!isConfigured) {
   document.getElementById("my-info").textContent = "Firebase 연동 후 사용할 수 있는 페이지입니다.";
@@ -134,26 +135,53 @@ if (!isConfigured) {
     // ----- 프로필 사진 (구성원 공개 프로필 members.photoData) -----
     let myProfile = null;        // 내 계정에 연결된 구성원 프로필 문서
     let pendingPhoto = null;     // 새로 고른 사진 (저장 시 적용)
+    let pendingAvatar = null;    // 새로 고른 그림 아바타 경로 (저장 시 적용)
     let removePhoto = false;
+
+    // 그림 아바타 고르기 — 고르면 사진 대신 이 그림이 구성원 페이지에 표시됩니다
+    function renderAvatarPicker() {
+      const box = $("me2-avatar-picker");
+      if (!box) return;
+      const current = myProfile ? (myProfile.photoUrl || "") : "";
+      const selected = pendingAvatar || (!pendingPhoto && !removePhoto && isAvatarSrc(current) ? current : "");
+      box.innerHTML = Array.from({ length: AVATAR_COUNT }, (_, i) => {
+        const src = avatarSrc(i);
+        const on = src === selected;
+        return `<button type="button" class="avatar-option${on ? " on" : ""}" role="radio" aria-checked="${on}" aria-label="아바타 ${i + 1}" data-avatar="${src}">
+          <img src="${src}" alt="" loading="lazy" width="96" height="96" /></button>`;
+      }).join("");
+      box.querySelectorAll("[data-avatar]").forEach((b) => b.addEventListener("click", () => {
+        pendingAvatar = b.dataset.avatar;
+        pendingPhoto = null;
+        removePhoto = false;
+        $("me2-photo-file").value = "";
+        renderPhotoPreview();
+      }));
+    }
 
     function renderPhotoPreview() {
       const box = $("me2-photo-preview");
       const current = myProfile ? (myProfile.photoData || myProfile.photoUrl || "") : "";
-      const src = pendingPhoto || (!removePhoto && current) || "";
+      const src = pendingPhoto || pendingAvatar || (!removePhoto && current) || "";
+      const label = pendingPhoto ? "새 사진 (저장 시 적용)"
+        : pendingAvatar ? "새 그림 아바타 (저장 시 적용)"
+        : isAvatarSrc(src) ? "현재 그림 아바타" : "현재 사진";
       box.innerHTML = src
         ? `<div class="file-row" style="align-items:center;">
              <img src="${src}" alt="사진 미리보기" style="width:48px; height:48px; object-fit:cover; border-radius:50%; border:1px solid var(--line);" />
-             <span class="f-name">${pendingPhoto ? "새 사진 (저장 시 적용)" : "현재 사진"}</span>
+             <span class="f-name">${label}</span>
              <button type="button" class="att-remove" id="me2-photo-clear" title="사진 제거">✕</button>
            </div>`
         : '<p class="hint" style="margin:0;">등록된 사진이 없습니다. 파일을 선택하면 저장 시 적용됩니다.</p>';
       const clearBtn = $("me2-photo-clear");
       if (clearBtn) clearBtn.addEventListener("click", () => {
         pendingPhoto = null;
+        pendingAvatar = null;
         removePhoto = true;
         $("me2-photo-file").value = "";
         renderPhotoPreview();
       });
+      renderAvatarPicker();
     }
 
     $("me2-photo-file").addEventListener("change", async () => {
@@ -162,6 +190,7 @@ if (!isConfigured) {
       const msg = $("me2-msg");
       try {
         pendingPhoto = await resizeImageToDataUrl(file);
+        pendingAvatar = null;
         removePhoto = false;
         msg.className = "form-msg";
       } catch (err) {
@@ -181,21 +210,25 @@ if (!isConfigured) {
 
     // 사진 변경분을 구성원 프로필에 반영 (프로필이 없으면 새로 만듦)
     async function savePhotoIfChanged() {
-      if (!pendingPhoto && !removePhoto) return;
+      if (!pendingPhoto && !pendingAvatar && !removePhoto) return;
+      // 사진은 photoData(데이터 URL), 그림 아바타는 photoUrl(사이트 안 이미지 경로)에 저장
       const photoData = pendingPhoto || "";
+      const photoUrl = pendingAvatar || "";
       if (myProfile) {
-        // 보안 규칙상 본인은 사진 필드만 수정할 수 있습니다
-        await updateDoc(doc(db, "members", myProfile.id), { photoData, photoUrl: "" });
-        Object.assign(myProfile, { photoData, photoUrl: "" });
-      } else if (photoData) {
+        // 보안 규칙상 본인은 사진 필드(photoData, photoUrl)만 수정할 수 있습니다
+        await updateDoc(doc(db, "members", myProfile.id), { photoData, photoUrl });
+        Object.assign(myProfile, { photoData, photoUrl });
+      } else if (photoData || photoUrl) {
         const ref = await addDoc(collection(db, "members"), {
           ...memberProfileFrom(me),
           photoData,
+          photoUrl,
           createdAt: serverTimestamp(),
         });
-        myProfile = { id: ref.id, ...memberProfileFrom(me), photoData };
+        myProfile = { id: ref.id, ...memberProfileFrom(me), photoData, photoUrl };
       }
       pendingPhoto = null;
+      pendingAvatar = null;
       removePhoto = false;
     }
 

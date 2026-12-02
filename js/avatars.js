@@ -17,6 +17,11 @@ function hash(str) {
 
 export function avatarIndex(seed) { return hash(seed) % AVATARS.length; }
 
+// 마이페이지에서 고른 아바타는 members.photoUrl에 이 경로 그대로 저장됩니다.
+export const avatarSrc = (i) => AVATARS[i];
+export const isAvatarSrc = (src) => typeof src === "string" && /^img\/avatars\/av-\d{2}\.webp$/.test(src);
+export const avatarIndexOfSrc = (src) => AVATARS.indexOf(src);
+
 // seed(구성원 아이디·이름)로 고른 일러스트 <img> 문자열
 export function avatarSvg(seed, { index } = {}) {
   const src = AVATARS[index ?? avatarIndex(seed)];
@@ -26,10 +31,11 @@ export function avatarSvg(seed, { index } = {}) {
 // 한 페이지에 여러 명이 나올 때 같은 그림이 겹치지 않게 배정합니다.
 // 아이디 순으로 돌면서 각자 원래 그림(해시)을 우선 쓰고, 이미 쓰인 그림이면
 // 다음 빈 그림으로 넘어갑니다. 8가지를 다 쓰면 다시 처음부터 채웁니다.
+// reserved: 본인이 직접 고른 그림 번호 — 자동 배정에서 먼저 피합니다.
 // 결과: Map(seed → 그림 번호)
-export function assignAvatars(seeds) {
+export function assignAvatars(seeds, reserved = []) {
   const out = new Map();
-  let used = new Set();
+  let used = new Set(reserved.filter((i) => i >= 0));
   [...new Set(seeds.map(String))].sort().forEach((seed) => {
     if (used.size >= AVATARS.length) used = new Set();
     let i = avatarIndex(seed);

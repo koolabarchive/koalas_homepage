@@ -4952,3 +4952,29 @@ select:focus-visible, textarea:focus-visible,
   :root:not([data-theme="light"]) .member-photo.illust .avatar-illust { filter: brightness(0.92); }
 }
 :root[data-theme="dark"] .member-photo.illust .avatar-illust { filter: brightness(0.92); }
+
+/* 마이페이지: 그림 아바타 고르기 */
+.avatar-picker {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+  max-width: 560px;
+}
+.avatar-option {
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: #f6f5f4;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.12s ease;
+}
+.avatar-option img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.avatar-option:hover { border-color: var(--line); }
+.avatar-option.on { border-color: var(--accent-bg); box-shadow: 0 0 0 2px var(--accent-soft); }
+.avatar-option:active { transform: scale(0.95); }
+@media (max-width: 640px) {
+  .avatar-picker { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+}

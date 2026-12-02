@@ -12,7 +12,7 @@ import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/
 import {
   collection, doc, getDoc, getDocs, query, where, onSnapshot,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { avatarSvg, assignAvatars } from "./avatars.js";
+import { avatarSvg, assignAvatars, isAvatarSrc, avatarIndexOfSrc } from "./avatars.js";
 
 if (isConfigured) {
   const CFG_KEY = "labSiteConfig";
@@ -471,9 +471,13 @@ if (isConfigured) {
         const photoSrc = (p) => p.photoData || p.photoUrl || "";
         // 사진 없는 사람끼리 같은 일러스트가 겹치지 않게 미리 배정
         const avatarSeed = (p) => String(p.id || p.name || "");
-        const avatarOf = assignAvatars(people.filter((p) => !photoSrc(p)).map(avatarSeed));
+        // 본인이 마이페이지에서 고른 아바타 번호는 자동 배정에서 먼저 피합니다
+        const chosen = people.map(photoSrc).filter(isAvatarSrc).map(avatarIndexOfSrc);
+        const avatarOf = assignAvatars(people.filter((p) => !photoSrc(p)).map(avatarSeed), chosen);
         const illust = (p) => avatarSvg(avatarSeed(p), { index: avatarOf.get(avatarSeed(p)) });
-        const photoHtml = (p) => photoSrc(p)
+        const photoHtml = (p) => isAvatarSrc(photoSrc(p))
+          ? `<div class="member-photo illust">${avatarSvg("", { index: avatarIndexOfSrc(photoSrc(p)) })}</div>`
+          : photoSrc(p)
           ? `<img class="member-photo" src="${esc(photoSrc(p))}" alt="${esc(p.name)}" loading="lazy" />`
           : `<div class="member-photo illust">${illust(p)}</div>`;
 
