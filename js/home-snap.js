@@ -20,7 +20,7 @@
   probe.style.cssText = "position:fixed;left:-9999px;top:0;width:1px;height:100vh;height:100lvh;visibility:hidden;pointer-events:none;";
   document.body.appendChild(probe);
   function measure() {
-    var top = header ? header.offsetHeight : 0;
+    var top = header ? Math.max(0, Math.round(header.getBoundingClientRect().bottom)) : 0;
     if (window.visualViewport && window.visualViewport.scale > 1.01) return;   // 확대 중에는 그대로
     var vh = Math.max(window.innerHeight, probe.offsetHeight || 0);
     html.style.setProperty("--snap-top", top + "px");
@@ -47,7 +47,8 @@
   // 휠·트랙패드: 한 번 굴리면 다음 섹션으로 (굴리는 동안은 잠금)
   // 터치: 손가락을 40px 이상 쓸어 올리면/내리면 다음/이전 섹션으로
   var footer = document.querySelector(".site-footer");
-  var snapTop = function () { return header ? header.offsetHeight : 0; };
+  // 상단 바가 실제로 화면에서 끝나는 위치 (iOS 안전 영역 여백까지 포함)
+  var snapTop = function () { return header ? Math.max(0, Math.round(header.getBoundingClientRect().bottom)) : 0; };
   var stops = function () {
     var list = panels.filter(function (p) { return p.offsetParent !== null || getComputedStyle(p).display !== "none"; })
       .filter(function (p) { return getComputedStyle(p).display !== "none"; })
@@ -65,7 +66,17 @@
   var scT = 0;
   window.addEventListener("scroll", function () {
     clearTimeout(scT);
-    scT = setTimeout(function () { if (!locked && Date.now() - resizing > 400) lastIndex = nearest(stops()); }, 160);
+    scT = setTimeout(function () {
+      if (locked || Date.now() - resizing < 400 || (typeof drag !== "undefined" && drag)) return;
+      var l = stops(), i = nearest(l);
+      lastIndex = i;
+      // 키보드·링크·찾기 등으로 섹션 사이에 멈췄으면 가장 가까운 섹션에 부드럽게 맞춤
+      if (Math.abs(window.scrollY - l[i]) > 2) {
+        locked = true; clearTimeout(lockT);
+        lockT = setTimeout(function () { locked = false; }, reduce ? 100 : 600);
+        window.scrollTo({ top: l[i], behavior: reduce ? "instant" : "smooth" });
+      }
+    }, 180);
   }, { passive: true });
   function go(dir, fromIndex) {
     var list = stops();
@@ -76,6 +87,12 @@
     lockT = setTimeout(function () { locked = false; }, reduce ? 150 : 750);
     lastIndex = j;
     window.scrollTo({ top: list[j], behavior: reduce ? "instant" : "smooth" });
+    // 이동이 끝난 뒤 목표와 다르면(브라우저가 중간에 끊거나 밀어도) 정확히 다시 맞춤
+    clearTimeout(go._fix);
+    go._fix = setTimeout(function () {
+      var l = stops(), t = l[lastIndex];
+      if (t != null && Math.abs(window.scrollY - t) > 1) window.scrollTo({ top: t, behavior: "instant" });
+    }, reduce ? 60 : 820);
     return true;
   }
   // 안쪽에서 따로 스크롤되는 곳(카드 가로 넘기기, 열린 메뉴·모달)은 건드리지 않음
@@ -190,6 +207,23 @@
     } else cancel();
   }, { passive: true });
   window.addEventListener("touchcancel", cancel, { passive: true });
+
+  // 진단: 주소 뒤에 ?snapdebug 를 붙이면 화면 수치를 보여 줌 (iOS에서 어긋남 확인용)
+  if (/[?&]snapdebug/.test(location.search)) {
+    var dbg = document.createElement("pre");
+    dbg.style.cssText = "position:fixed;left:8px;top:50%;z-index:9999;margin:0;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.78);color:#fff;font:11px/1.45 ui-monospace,monospace;pointer-events:none;white-space:pre";
+    document.body.appendChild(dbg);
+    var show = function () {
+      var vv = window.visualViewport, l = stops(), r = header ? header.getBoundingClientRect() : { top: 0, bottom: 0, height: 0 };
+      var cur = panels.filter(function (p) { return getComputedStyle(p).display !== "none"; })[nearest(l)];
+      dbg.textContent = "inner " + innerWidth + "x" + innerHeight + "  client " + html.clientHeight +
+        "\nvv " + (vv ? Math.round(vv.height) + " top " + Math.round(vv.offsetTop) + " x" + vv.scale.toFixed(2) : "-") +
+        "\nlvh " + probe.offsetHeight + "  header " + Math.round(r.top) + "~" + Math.round(r.bottom) + " (h " + Math.round(r.height) + ")" +
+        "\nsnap-h " + getComputedStyle(html).getPropertyValue("--snap-h") + "  scrollY " + Math.round(scrollY) +
+        "\nstop " + nearest(l) + " = " + l[nearest(l)] + "  panelTop " + (cur ? Math.round(cur.getBoundingClientRect().top) : "-");
+    };
+    show(); setInterval(show, 300);
+  }
 
   if (!("IntersectionObserver" in window) || reduce) return;
 
