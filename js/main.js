@@ -6,7 +6,12 @@
   const gnb = document.querySelector(".gnb");
   if (!toggle || !gnb) return;
 
+  const header = document.querySelector(".site-header");
   function setOpen(open) {
+    // 전체 화면 메뉴가 헤더 바로 아래에서 시작하도록 헤더 아래쪽 위치를 넘깁니다.
+    if (open && header) {
+      document.documentElement.style.setProperty("--header-bottom", Math.round(header.getBoundingClientRect().bottom) + "px");
+    }
     gnb.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
