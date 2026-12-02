@@ -460,6 +460,36 @@ if (isConfigured) {
       } catch (_) {}
     }
 
+    // 홈: 함께 성장하는 사람들 (졸업생 제외, 최대 8명 얼굴 + 인원 수)
+    const homePeople = document.getElementById("home-people");
+    if (homePeople) {
+      try {
+        const snap = await getDocs(collection(db, "members"));
+        const people = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+          .filter((p) => !p.hidden && p.group !== "alumni")
+          .sort((a, b) => (a.order || 0) - (b.order || 0));
+        const src = (p) => p.photoData || p.photoUrl || "";
+        const seed = (p) => String(p.id || p.name || "");
+        const chosen = people.map(src).filter(isAvatarSrc).map(avatarIndexOfSrc);
+        const auto = assignAvatars(people.filter((p) => !src(p)).map(seed), chosen);
+        const face = (p) => isAvatarSrc(src(p))
+          ? avatarSvg("", { index: avatarIndexOfSrc(src(p)) })
+          : src(p) ? `<img src="${esc(src(p))}" alt="" loading="lazy" />`
+          : avatarSvg(seed(p), { index: auto.get(seed(p)) });
+        const shown = people.slice(0, 8);
+        homePeople.innerHTML = shown.map((p) => `
+          <a class="person" href="members.html">
+            <span class="person-face">${face(p)}</span>
+            <span class="person-name">${esc(p.name || "")}</span>
+            ${p.title ? `<span class="person-role">${esc(p.title)}</span>` : ""}
+          </a>`).join("");
+        const cnt = document.getElementById("home-people-count");
+        if (cnt) cnt.textContent = people.length ? `지금 ${people.length}명이 함께 연구하고 있어요.` : "";
+      } catch (_) {
+        homePeople.innerHTML = "";
+      }
+    }
+
     // 구성원 페이지
     const membersEmpty = document.getElementById("members-empty");
     if (membersEmpty) {

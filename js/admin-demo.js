@@ -70,19 +70,42 @@
     setTimeout(() => (el.className = "form-msg"), 3000);
   };
 
+  // 자주 묻는 질문 ⇄ 글: "Q. 질문\n답변" 묶음을 빈 줄로 구분
+  const faqToText = (faq) => (faq || []).map((f) => "Q. " + f.q + "\n" + (f.a || "")).join("\n\n");
+  const textToFaq = (t) => t.split(/\n\s*\n(?=\s*Q\.)/).map((b) => b.trim()).filter(Boolean).map((b) => {
+    const lines = b.split("\n");
+    return { q: lines[0].replace(/^Q\.\s*/, "").trim(), a: lines.slice(1).join("\n").trim() };
+  }).filter((f) => f.q);
+  const lines = (t) => t.split("\n").map((x) => x.trim()).filter(Boolean);
+
   function fillSiteForm() {
     const cfg = ContentStore.load();
     $("site-eyebrow").value = cfg.hero.eyebrow;
-    $("site-title").value = cfg.hero.title;
+    $("site-topics").value = (cfg.hero.topics || []).join("\n");
+    $("site-traits").value = (cfg.hero.traits || []).join("\n");
     $("site-desc").value = cfg.hero.desc;
+    $("site-programs").value = cfg.hero.programs || "";
+    $("site-prof-email").value = (cfg.apply || {}).profEmail || "";
+    $("site-coffee-email").value = (cfg.apply || {}).coffeeEmail || "";
+    $("site-faq").value = faqToText(cfg.faq);
   }
   fillSiteForm();
 
   $("site-save").addEventListener("click", () => {
     const cfg = ContentStore.load();
     cfg.hero.eyebrow = $("site-eyebrow").value.trim();
-    cfg.hero.title = $("site-title").value.trim();
+    const topics = lines($("site-topics").value), traits = lines($("site-traits").value);
+    if (topics.length) cfg.hero.topics = topics;
+    if (traits.length) cfg.hero.traits = traits;
     cfg.hero.desc = $("site-desc").value.trim();
+    cfg.hero.programs = $("site-programs").value.trim();
+    cfg.apply = {
+      ...(cfg.apply || {}),
+      profEmail: $("site-prof-email").value.trim() || ContentStore.DEFAULTS.apply.profEmail,
+      coffeeEmail: $("site-coffee-email").value.trim() || ContentStore.DEFAULTS.apply.coffeeEmail,
+    };
+    const faq = textToFaq($("site-faq").value);
+    if (faq.length) cfg.faq = faq;
     ContentStore.save(cfg);
     msg($("site-msg"), "저장되었습니다. 홈 화면을 새로고침하면 반영됩니다.", "ok");
   });
@@ -91,6 +114,8 @@
     if (!confirm("홈 문구를 기본값으로 되돌릴까요?")) return;
     const cfg = ContentStore.load();
     cfg.hero = structuredClone(ContentStore.DEFAULTS.hero);
+    cfg.apply = structuredClone(ContentStore.DEFAULTS.apply);
+    cfg.faq = structuredClone(ContentStore.DEFAULTS.faq);
     ContentStore.save(cfg);
     fillSiteForm();
     msg($("site-msg"), "기본값으로 되돌렸습니다.", "ok");
