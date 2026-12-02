@@ -29,6 +29,8 @@
     const x = Math.max(-0.1, Math.min(1.1, X.x));
     gnb.style.borderRadius = (28 - 4 * Math.max(0, Math.min(1, x))).toFixed(2) + "px";
     toggle.style.setProperty("--x", x.toFixed(4));
+    // '메뉴' 글자는 패널이 넉넉히 넓을 때만 — 줄어드는 동안 토글과 겹치지 않게 너비에 맞춰 사라짐
+    gnb.style.setProperty("--label", Math.max(0, Math.min(1, (W.x - 170) / 70)).toFixed(3));
     items.forEach((it) => {
       it.el.style.opacity = Math.max(0, Math.min(1, it.s.x)).toFixed(3);
       it.el.style.transform = "translateY(" + ((1 - it.s.x) * 18).toFixed(2) + "px)";
