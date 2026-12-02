@@ -313,16 +313,11 @@
           </div>
         </div>
         <textarea rows="2" placeholder="설명" data-field="desc">${String(a.desc || "").replace(/</g, "&lt;")}</textarea>
-        <div class="area-head" style="margin-top:6px;">
-          <input type="text" value="${attr(a.label)}" placeholder="홈 칩 이름 (예: 트라우마)" data-field="label" />
-          <input type="text" value="${attr((a.keywords || []).join(", "))}" placeholder="실적 자동 분류 낱말 (쉼표로 구분, 예: 외상, PTSD)" data-field="keywords" />
-        </div>`;
+`;
 
       row.querySelector('[data-field="tag"]').addEventListener("input", (e) => (areas[i].tag = e.target.value));
       row.querySelector('[data-field="title"]').addEventListener("input", (e) => (areas[i].title = e.target.value));
       row.querySelector('[data-field="desc"]').addEventListener("input", (e) => (areas[i].desc = e.target.value));
-      row.querySelector('[data-field="label"]').addEventListener("input", (e) => (areas[i].label = e.target.value));
-      row.querySelector('[data-field="keywords"]').addEventListener("input", (e) => (areas[i].keywords = e.target.value.split(/[,，]/).map((k) => k.trim()).filter(Boolean)));
       row.querySelector('[data-act="up"]').addEventListener("click", () => {
         if (i === 0) return;
         [areas[i - 1], areas[i]] = [areas[i], areas[i - 1]];
@@ -345,7 +340,7 @@
   render();
 
   $("research-add").addEventListener("click", () => {
-    areas.push({ tag: "", label: "", title: "", desc: "", keywords: [] });
+    areas.push({ tag: "", title: "", desc: "" });
     render();
   });
 
