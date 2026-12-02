@@ -6308,3 +6308,20 @@ html.home-snap .home-research .rx-stage { flex: none; height: 320px; min-height:
 @media (max-width: 640px) and (max-height: 620px) {
   html.home-snap .home-research .rx-stage { height: clamp(220px, calc(100svh - var(--snap-top, 61px) - 262px), 480px); }
 }
+
+/* 대체 표지 그림은 자르지 않고 통째로, 정가운데에 (표지 사진은 그대로 꽉 채움) */
+.rx-art:not(.is-thumb)::before { background-color: #f6f5f4; background-size: auto 86%; background-position: center 30%; }
+
+/* 면담 신청 카드: 실적 카드와 같은 구성 */
+.rx-card.rx-pub.rx-end { padding: 0; gap: 0; justify-content: flex-start; background: var(--surface); color: var(--ink); }
+.rx-end > .rx-title { -webkit-line-clamp: 2; }
+.rx-end-desc { flex: none; margin: 4px 18px 0; font-size: 0.86rem; line-height: 1.5; color: var(--muted); }
+.rx-end > .rx-bottom { margin-top: 12px; }
+.rx-end .rx-apply { width: 100%; min-height: 46px; margin: 0; justify-content: center; gap: 6px; font-size: 0.95rem; }
+@media (max-height: 700px) {
+  .rx-end-desc { display: none; }
+  .rx-end .rx-apply { min-height: 42px; }
+}
+.rx-card.rx-pub.rx-end { align-items: stretch; }
+.rx-end > .rx-bottom { display: block; }
+.rx-end .rx-art .rx-type { background: var(--ink); color: var(--bg, #fff); }

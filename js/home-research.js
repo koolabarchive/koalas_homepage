@@ -117,14 +117,15 @@
       '<div class="rx-bottom">' + (face ? '<span class="rx-faces">' + face + "</span>" : "") + (who ? '<span class="rx-who">' + who + "</span>" : "") + link + "</div>" +
       "</article>";
   }
+  // 마지막 카드: 실적 카드와 같은 구성(위 그림 → 제목 → 버튼)으로 면담 신청을 권함
   function endCard() {
-    return '<article class="rx-card rx-end">' +
-      '<span class="rx-end-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12Z"/></svg></span>' +
-      '<div class="rx-body">' +
+    var art; try { art = new URL("img/covers/talk.webp", location.href).href; } catch (_) { art = "img/covers/talk.webp"; }
+    return '<article class="rx-card rx-pub rx-end" aria-label="교수님 면담 신청">' +
+      '<div class="rx-art" style="--art:url(\'' + art + '\')"><div class="rx-top"><span class="rx-type">면담</span></div></div>' +
       '<h3 class="rx-title">이런 연구가 궁금하다면</h3>' +
-      '<p class="rx-desc">교수님과 진학·연구 방향을 직접 이야기해 보세요.</p>' +
-      '<div class="rx-bottom"><button type="button" class="btn btn-primary rx-apply" data-apply="prof">교수님 면담 신청</button></div>' +
-      "</div></article>";
+      '<p class="rx-end-desc">교수님과 진학·연구 방향을 직접 이야기해 보세요.</p>' +
+      '<div class="rx-bottom"><button type="button" class="btn btn-primary rx-apply" data-apply="prof">교수님 면담 신청 <span aria-hidden="true">→</span></button></div>' +
+      "</article>";
   }
 
   var deckMode = function () { return window.matchMedia("(max-width: 640px)").matches; };
