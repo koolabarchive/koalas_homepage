@@ -5947,3 +5947,12 @@ html.home-snap .faq-list.snap-scroll {
   mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
   padding-bottom: 20px;
 }
+
+/* 시트(모달)는 옆으로 밀리지 않게: 아래 버튼 줄의 음수 여백이 시트 안쪽 여백보다 커서
+   시트가 몇 px 넓어지고, 손가락이 옆으로 움직이면 양식 전체가 좌우로 밀리던 문제 */
+.modal { overflow-x: hidden; overscroll-behavior: contain; }
+@media (max-width: 640px) {
+  .modal:not(.modal-split) > .form-actions,
+  .modal:not(.modal-split) > form > .form-actions { margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; }
+  .modal { touch-action: pan-y; }
+}
