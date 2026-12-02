@@ -1,14 +1,16 @@
 // 모바일 하단 독 — 로그인 상태·프로필 사진·안 읽은 메시지를 연결합니다.
 // 화면 부분은 dock-ui.js. 모든 페이지에서 쓰도록 firebase-public.js와 admin.html이 불러옵니다.
 import { auth, db, isConfigured } from "./firebase-config.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { doc, getDoc, getDocs, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { mountDock } from "./dock-ui.js";
 import { avatarSvg, isAvatarSrc, avatarIndexOfSrc } from "./avatars.js";
 
 if (isConfigured && !window.__labDock) {
   window.__labDock = true;
-  const dock = mountDock();
+  const dock = mountDock({
+    onLogout: async () => { await signOut(auth); location.href = "index.html"; },
+  });
   const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   let unsubs = [];
 
