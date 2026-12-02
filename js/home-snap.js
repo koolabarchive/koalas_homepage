@@ -136,6 +136,26 @@
   document.body.appendChild(gauge);
   var arc = gauge.querySelector(".snap-ring-arc");
 
+  // 아래로 더 있다는 힌트: 첫 섹션에서만(다른 섹션은 내용과 겹침) 하단 가운데에 까딱이는 화살표 (누르면 다음 섹션)
+  var hint = document.createElement("button");
+  hint.type = "button";
+  hint.className = "snap-hint";
+  hint.setAttribute("aria-label", window.__lang === "en" ? "Next section" : "다음 섹션으로");
+  hint.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  document.body.appendChild(hint);
+  hint.addEventListener("click", function () { go(1); });
+  var hintRaf = 0;
+  function updateHint() {
+    hintRaf = 0;
+    var l = stops(), i = nearest(l);
+    hint.classList.toggle("show", i === 0 && l.length > 1 && !gauge.classList.contains("show"));
+  }
+  var queueHint = function () { if (!hintRaf) hintRaf = requestAnimationFrame(updateHint); };
+  window.addEventListener("scroll", queueHint, { passive: true });
+  window.addEventListener("resize", queueHint);
+  new MutationObserver(queueHint).observe(gauge, { attributes: true, attributeFilter: ["class"] });
+  setTimeout(updateHint, 600);
+
   var drag = null;
   function setGauge(p, dir) {
     arc.setAttribute("stroke-dashoffset", (C * (1 - p)).toFixed(2));
