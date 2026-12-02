@@ -4688,3 +4688,90 @@ select:focus-visible, textarea:focus-visible,
     font-size: 0.92rem;
   }
 }
+
+
+/* ================================================================
+   모바일 2단계 — 입력과 모달
+   ================================================================ */
+
+/* ---------- 입력란 16px: 아이폰 사파리 자동 확대 방지 ----------
+   글자가 16px보다 작은 입력란을 누르면 사파리가 화면을 확대하고,
+   입력이 끝나도 확대가 풀리지 않아 매번 손으로 줄여야 했습니다.
+   기존 입력 규칙의 선택자가 매우 구체적이라(:not() 여러 개) 여기서만
+   !important로 덮어씁니다. 데스크톱 크기에는 영향이 없습니다. */
+@media (max-width: 640px), (hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* ---------- 하단 시트: 실제로 보이는 영역 안에 맞춤 ----------
+     --vvh / --vvt 는 main.js가 visualViewport에서 채웁니다.
+     키보드가 올라오면 보이는 높이가 줄고, 시트도 그만큼 줄어
+     키보드 위에 붙습니다. (지원하지 않는 브라우저는 100dvh로) */
+  .modal-backdrop {
+    top: var(--vvt, 0px);
+    bottom: auto;
+    height: var(--vvh, 100%);
+  }
+  .modal, .modal.wide {
+    max-height: calc(var(--vvh, 100vh) - 24px);
+    padding-bottom: 0;                       /* 아래 여백은 고정 버튼 줄이 맡음 */
+    overscroll-behavior: contain;
+  }
+  @supports (height: 100dvh) {
+    .modal, .modal.wide { max-height: calc(var(--vvh, 100dvh) - 24px); }
+  }
+
+  /* ---------- 저장·취소 버튼 줄을 시트 아래에 고정 ----------
+     긴 폼에서는 버튼이 화면 밖에 있어 끝까지 스크롤해야 했습니다.
+     스크롤해도 버튼 줄은 항상 시트 바닥에 보입니다. */
+  .modal:not(.modal-split) > .form-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin: 18px -20px 0;
+    padding: 12px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+    background: var(--modal-glass-bg);
+    backdrop-filter: var(--modal-glass-blur);
+    -webkit-backdrop-filter: var(--modal-glass-blur);
+    border-top: 1px solid var(--line-soft);
+  }
+  .modal-split .modal-foot { padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+
+  /* 시트 안 버튼은 엄지로 누르기 쉽게: 높이 44px, 같은 너비로 나눔 */
+  .modal .form-actions .btn-sm,
+  .modal .modal-foot .btn-sm {
+    flex: 1 1 0;
+    min-height: 44px;
+    font-size: 1rem;
+    justify-content: center;
+  }
+
+  /* 페이지 안의 폼 버튼도 44px */
+  .form-actions .btn-sm,
+  .form-actions .btn { min-height: 44px; }
+}
+
+/* viewport-fit=cover로 아이폰 하단 홈 막대 영역 값을 받는 대신,
+   가로 화면에서 노치 아래로 본문이 들어가지 않게 좌우 여백을 보장합니다. */
+.container {
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+
+/* 하단 시트의 유리 질감 조정 (좁은 화면)
+   - 굴절 림(::after)은 스크롤되는 시트에서 내용과 함께 움직여 폼 중간에
+     테두리가 그려졌습니다. 시트는 위쪽 모서리만 둥글어 림이 필요 없으므로 끕니다.
+   - 화면 대부분을 덮는 시트는 투명도가 높으면 뒤 글자가 겹쳐 읽기 어렵습니다.
+     iOS의 시트처럼 불투명한 면으로 둡니다. (넓은 화면의 유리 모달은 그대로) */
+@media (max-width: 640px) {
+  .modal::after { display: none; }
+  .modal, .modal.wide { background: var(--surface); }
+  .modal:not(.modal-split) > .form-actions { background: var(--surface); }
+  /* 시트는 화면 아래 가장자리에 붙으므로 위쪽 모서리만 둥글게 */
+  .modal, .modal.wide { border-radius: 20px 20px 0 0; }
+}

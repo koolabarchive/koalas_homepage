@@ -14,15 +14,6 @@
     document.documentElement.classList.toggle("nav-open", open);
   }
 
-  // 메뉴 안의 링크를 누르면 닫습니다 (같은 페이지 앵커로 이동할 때 메뉴가 남지 않게).
-  gnb.addEventListener("click", (e) => {
-    if (e.target.closest("a[href]") && gnb.classList.contains("open")) setOpen(false);
-  });
-  // 화면이 넓어지면(가로 회전 등) 모바일 메뉴 상태를 정리합니다.
-  window.matchMedia("(min-width: 641px)").addEventListener("change", (mq) => {
-    if (mq.matches) setOpen(false);
-  });
-
   toggle.addEventListener("click", (e) => {
     e.stopPropagation();
     setOpen(!gnb.classList.contains("open"));
@@ -47,6 +38,43 @@
   // 데스크톱 폭으로 넓어지면 열림 상태를 초기화합니다.
   window.matchMedia("(min-width: 641px)").addEventListener("change", (ev) => {
     if (ev.matches) setOpen(false);
+  });
+})();
+
+// ---------- 모바일 키보드 대응 ----------
+// 아이폰 사파리는 키보드가 올라와도 고정(fixed) 요소의 기준 화면을 줄이지 않아,
+// 하단 시트 모달이 키보드 뒤로 가려집니다. 실제로 보이는 영역(visualViewport)의
+// 높이와 위치를 CSS 변수로 넘겨 모달이 그 안에 맞춰지게 합니다.
+(function () {
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const root = document.documentElement;
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    root.style.setProperty("--vvh", vv.height + "px");
+    root.style.setProperty("--vvt", vv.offsetTop + "px");
+  };
+  const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+  vv.addEventListener("resize", schedule);
+  vv.addEventListener("scroll", schedule);
+  update();
+
+  // 좁은 화면에서는 모달의 안내 문구(오류 등)를 버튼 줄 위로 옮깁니다.
+  // 버튼 줄이 시트 바닥에 고정되므로, 아래에 두면 문구가 가려질 수 있습니다.
+  if (window.matchMedia("(max-width: 640px)").matches) {
+    document.querySelectorAll(".modal > .form-actions + .form-msg").forEach((msg) => {
+      msg.parentElement.insertBefore(msg, msg.previousElementSibling);
+    });
+  }
+
+  // 모달 안 입력란에 포커스가 가면, 키보드가 다 올라온 뒤 그 칸이 보이게 스크롤합니다.
+  document.addEventListener("focusin", (e) => {
+    const el = e.target;
+    if (!el.matches || !el.matches("input, textarea, select, [contenteditable]")) return;
+    if (!el.closest(".modal")) return;
+    if (!window.matchMedia("(max-width: 640px)").matches) return;
+    setTimeout(() => el.scrollIntoView({ block: "center", behavior: "smooth" }), 320);
   });
 })();
 
