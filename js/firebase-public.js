@@ -12,6 +12,7 @@ import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/
 import {
   collection, doc, getDoc, getDocs, query, where, onSnapshot,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { avatarSvg, assignAvatars } from "./avatars.js";
 
 if (isConfigured) {
   const CFG_KEY = "labSiteConfig";
@@ -468,9 +469,13 @@ if (isConfigured) {
           .sort((a, b) => (a.order || 0) - (b.order || 0));
 
         const photoSrc = (p) => p.photoData || p.photoUrl || "";
+        // 사진 없는 사람끼리 같은 일러스트가 겹치지 않게 미리 배정
+        const avatarSeed = (p) => String(p.id || p.name || "");
+        const avatarOf = assignAvatars(people.filter((p) => !photoSrc(p)).map(avatarSeed));
+        const illust = (p) => avatarSvg(avatarSeed(p), { index: avatarOf.get(avatarSeed(p)) });
         const photoHtml = (p) => photoSrc(p)
           ? `<img class="member-photo" src="${esc(photoSrc(p))}" alt="${esc(p.name)}" loading="lazy" />`
-          : `<div class="member-photo">${esc((p.name || "?").charAt(0))}</div>`;
+          : `<div class="member-photo illust">${illust(p)}</div>`;
 
         const cardHtml = (p) => `
           <div class="card member-card clickable" data-person="${p.id}" role="button" tabindex="0">
@@ -564,7 +569,7 @@ if (isConfigured) {
           const openPerson = async (p) => {
             document.getElementById("person-photo").innerHTML = photoSrc(p)
               ? `<img src="${esc(photoSrc(p))}" alt="" style="width:64px; height:64px; border-radius:50%; object-fit:cover; border:1px solid var(--line);" />`
-              : `<div class="member-photo" style="width:64px; height:64px; margin:0; font-size:1.4rem;">${esc((p.name || "?").charAt(0))}</div>`;
+              : `<div class="member-photo illust" style="width:64px; height:64px; margin:0; border-radius:50%;">${illust(p)}</div>`;
             document.getElementById("person-name").textContent = p.name;
             document.getElementById("person-title").textContent =
               [p.title, p.group === "alumni" ? [[p.year, p.term].filter(Boolean).join(" "), p.meta].filter(Boolean).join(" · ") : ""].filter(Boolean).join(" · ");
