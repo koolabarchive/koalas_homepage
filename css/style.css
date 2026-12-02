@@ -5519,6 +5519,9 @@ select:focus-visible, textarea:focus-visible,
     pointer-events: none;
   }
   .dock.goo-open .goo-tip { opacity: 1; transform: translate(0, -50%) scale(1); transition-delay: 0.18s; }
+  /* 맨 위 물방울은 이름을 위에 (옆 물방울과 겹치지 않게) */
+  .goo-bub.tip-up .goo-tip { right: auto; left: 50%; top: auto; bottom: calc(100% + 8px); transform: translate(-50%, 4px) scale(0.9); }
+  .dock.goo-open .goo-bub.tip-up .goo-tip { transform: translate(-50%, 0) scale(1); }
   .goo-bub:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   /* 아주 좁은 화면: 간격과 여백을 줄여 다섯 항목 + 이름이 사진 앞에 들어가게 */
   @media (max-width: 360px) {

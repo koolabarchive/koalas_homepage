@@ -72,7 +72,6 @@ export function mountDock({ onLogout } = {}) {
     const items = [
       ["index.html", "홈", ICONS.home],
       // 아주 좁은 화면에서는 이름이 잘리지 않게 줄여 씀
-      ["dashboard.html", "마이페이지", ICONS.me],
       ["study.html", "스터디", ICONS.study],
       ["messages.html", "메시지", ICONS.msg],
     ];
@@ -306,10 +305,11 @@ export function mountDock({ onLogout } = {}) {
   const G = { out: [230, 15], in: [520, 34], release: [300, 12], radius: 92, stagger: 0.045 };
   function setupGoo() {
     const acts = [];
+    acts.push(["mypage", "마이페이지", ICONS.me]);
     if (user.role === "admin") acts.push(["admin", "관리자", ICONS.admin]);
     acts.push(["logout", "로그아웃", ICONS.logout]);
-    // 위쪽(-90°)부터 왼쪽 위로 부채꼴
-    const angles = acts.length === 1 ? [-112] : [-90, -140];
+    // 바는 접힌 상태라 위쪽(-90°)부터 왼쪽(-180°)까지 부채꼴로
+    const angles = acts.length >= 3 ? [-90, -135, -180] : [-100, -170];
     const layer = root.querySelector(".goo-layer"), ui = root.querySelector(".goo-ui");
     goo = {
       main: { sc: spring(520, 16, 1) },
@@ -317,7 +317,7 @@ export function mountDock({ onLogout } = {}) {
         const blob = document.createElement("span"); blob.className = "goo-blob";
         layer.insertBefore(blob, layer.firstChild);
         const btn = document.createElement("button");
-        btn.type = "button"; btn.className = "goo-bub goo-" + key; btn.tabIndex = -1;
+        btn.type = "button"; btn.className = "goo-bub goo-" + key + (angles[i] === -90 ? " tip-up" : ""); btn.tabIndex = -1;
         btn.setAttribute("role", "menuitem"); btn.setAttribute("aria-label", label);
         btn.innerHTML = `${icon}<span class="goo-tip">${label}</span>`;
         ui.appendChild(btn);
@@ -358,6 +358,8 @@ export function mountDock({ onLogout } = {}) {
   function openGoo(focus) {
     if (!goo || gooOpen) return;
     gooOpen = true;
+    // 꾹 누르면 바는 접고 물방울만 보이게
+    if (root.dataset.state === "expanded") { clearTimeout(toggle._t); store.set(false); applyState(false); }
     root.classList.add("goo-open");
     goo.main.sc.v -= 3;
     if (navigator.vibrate) { try { navigator.vibrate([10, 30, 12]); } catch (_) {} }
@@ -422,6 +424,7 @@ export function mountDock({ onLogout } = {}) {
     setTimeout(closeGoo, 80);
     setTimeout(() => {
       if (b.key === "admin") location.href = "admin.html";
+      else if (b.key === "mypage") location.href = "dashboard.html";
       else logout();
     }, reduced() ? 0 : 320);
   }
