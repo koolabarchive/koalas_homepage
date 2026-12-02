@@ -85,31 +85,41 @@
     var list = tab.type === null ? pubs.slice() : pubs.filter(function (p) { return p.type === tab.type; });
     return list.slice(0, MAX);
   }
-  // 카드 위쪽 그림 영역: 썸네일이 있으면 그 그림, 없으면 종류별 색 바탕에 종류·연도를 크게
-  var TONE = { "학술논문": 1, "학위논문": 2, "저서": 3, "학회발표": 4, "포스터": 5 };
-  function cover(p) {
-    var label = esc(TYPE_SHORT[p.type] || p.type || "성과");
-    var img = p.thumb ? ' style="background-image:url(\'' + esc(p.thumb).replace(/'/g, "%27") + '\')"' : "";
-    return '<div class="rx-cover' + (p.thumb ? " has-img" : " tone-" + (TONE[p.type] || 1)) + '"' + img + ">" +
-      (p.thumb ? '<span class="rx-type">' + label + "</span>" : "<span></span>") + (p.year ? '<span class="rx-year">' + esc(p.year) + "</span>" : "") +
-      (p.thumb ? "" : '<span class="rx-cover-word" aria-hidden="true">' + label + "</span>") + "</div>";
+  // 카드 위쪽 그림: 실적의 표지(썸네일)가 있으면 그 그림, 없으면 종류별 대체 그림(img/covers)
+  // 그림은 아래로 갈수록 카드 바탕색으로 흐려져 제목과 자연스럽게 이어집니다.
+  var FALLBACK = { "학술논문": "img/covers/journal.webp", "학위논문": "img/covers/thesis.webp", "포스터": "img/covers/poster.webp" };
+  // CSS 변수로 넘기는 주소는 스타일 파일 기준으로 풀리므로, 페이지 기준 완전한 주소로 바꿔 넘김
+  function coverSrc(p) {
+    var src = p.thumb || FALLBACK[p.type] || FALLBACK["학술논문"];
+    try { return new URL(src, location.href).href; } catch (_) { return src; }
+  }
+  // 참여 구성원 얼굴은 저자 정보(서지정보)에 이름이 나오는 순서대로
+  function byAuthorOrder(faces, meta) {
+    var text = String(meta || "");
+    return faces.slice().sort(function (a, b) {
+      var ia = a.name ? text.indexOf(a.name) : -1, ib = b.name ? text.indexOf(b.name) : -1;
+      return (ia < 0 ? 1e9 : ia) - (ib < 0 ? 1e9 : ib);
+    });
   }
   function pubCard(p) {
     var faces = (faceOf && Array.isArray(p.memberUids) ? p.memberUids.map(faceOf).filter(Boolean) : []);
+    faces = byAuthorOrder(faces, p.meta);
     var who = faces.length ? esc(faces[0].name) + (faces.length > 1 ? " 외 " + (faces.length - 1) + "명" : "") : "";
     var face = faces.slice(0, 3).map(function (f) { return '<span class="rx-face">' + f.html + "</span>"; }).join("");
     var link = p.link ? '<a class="rx-link" href="' + esc(p.link) + '" target="_blank" rel="noopener">보기 →</a>'
       : '<a class="rx-link" href="publications.html">자세히 →</a>';
-    return '<article class="rx-card" aria-label="' + esc((TYPE_SHORT[p.type] || "") + " " + (p.year || "") + " " + (p.title || "")) + '">' + cover(p) +
-      '<div class="rx-body">' +
+    var src = coverSrc(p);
+    return '<article class="rx-card rx-pub" aria-label="' + esc((TYPE_SHORT[p.type] || "") + " " + (p.year || "") + " " + (p.title || "")) + '">' +
+      '<div class="rx-art' + (p.thumb ? " is-thumb" : "") + '" style="--art:url(\'' + esc(src).replace(/'/g, "%27") + '\')">' +
+      '<div class="rx-top"><span class="rx-type">' + esc(TYPE_SHORT[p.type] || p.type || "성과") + "</span>" + (p.year ? '<span class="rx-year">' + esc(p.year) + "</span>" : "") + "</div>" +
+      "</div>" +
       '<h3 class="rx-title">' + esc(p.title || "") + "</h3>" +
-      (p.meta ? '<p class="rx-meta">' + esc(p.meta) + "</p>" : "") +
       '<div class="rx-bottom">' + (face ? '<span class="rx-faces">' + face + "</span>" : "") + (who ? '<span class="rx-who">' + who + "</span>" : "") + link + "</div>" +
-      "</div></article>";
+      "</article>";
   }
   function endCard() {
     return '<article class="rx-card rx-end">' +
-      '<div class="rx-cover tone-end"><span class="rx-end-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12Z"/></svg></span></div>' +
+      '<span class="rx-end-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12Z"/></svg></span>' +
       '<div class="rx-body">' +
       '<h3 class="rx-title">이런 연구가 궁금하다면</h3>' +
       '<p class="rx-desc">교수님과 진학·연구 방향을 직접 이야기해 보세요.</p>' +
