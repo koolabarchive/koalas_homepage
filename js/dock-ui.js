@@ -57,7 +57,7 @@ export function mountDock() {
     const cur = here();
     const open = root.dataset.state === "expanded";
     root.innerHTML = `
-      <nav class="dock-bar" aria-label="멤버 메뉴" ${open ? "" : 'aria-hidden="true"'}>
+      <nav class="dock-bar" aria-label="멤버 메뉴" style="--n:${items.length}" ${open ? "" : 'aria-hidden="true"'}>
         ${items.map(([href, label, icon], i) => `
           <a class="dock-item${cur === href ? " active" : ""}" href="${href}" style="--i:${i}" ${open ? "" : 'tabindex="-1"'}
              ${cur === href ? 'aria-current="page"' : ""}>
@@ -68,20 +68,39 @@ export function mountDock() {
       <button type="button" class="dock-fab dock-me" aria-expanded="${open}"
         aria-label="${esc(user.name || "내")} 메뉴 ${open ? "접기" : "펼치기"}">
         ${user.photoHtml}
-        ${!open && badge ? '<span class="dock-dot" aria-hidden="true"></span>' : ""}
+        ${badge ? `<span class="dock-dot" aria-hidden="true"${open ? " hidden" : ""}></span>` : ""}
       </button>`;
     root.querySelector(".dock-me").addEventListener("click", () => toggle());
   }
 
+  // 펼침/접힘 상태만 바꿔 CSS 전환(늘어나기·아이콘 등장)이 실제로 재생되게 합니다.
+  // (HTML을 다시 그리면 바가 처음부터 다 펼쳐진 채 만들어져 움직임이 보이지 않습니다)
+  function applyState(open) {
+    root.dataset.state = open ? "expanded" : "collapsed";
+    const bar = root.querySelector(".dock-bar");
+    const fab = root.querySelector(".dock-me");
+    if (bar) {
+      if (open) bar.removeAttribute("aria-hidden"); else bar.setAttribute("aria-hidden", "true");
+      bar.querySelectorAll(".dock-item").forEach((a) => { if (open) a.removeAttribute("tabindex"); else a.setAttribute("tabindex", "-1"); });
+    }
+    if (fab) {
+      fab.setAttribute("aria-expanded", String(open));
+      fab.setAttribute("aria-label", `${user && user.name ? user.name : "내"} 메뉴 ${open ? "접기" : "펼치기"}`);
+      const dot = fab.querySelector(".dock-dot");
+      if (dot) dot.hidden = open;
+    }
+  }
+
   function toggle(force) {
     const open = force ?? root.dataset.state !== "expanded";
-    root.dataset.state = open ? "expanded" : "collapsed";
     store.set(open);
-    render();
     // 팅글: 원형 버튼이 살짝 눌렸다 튀어 오르며 흔들림 (+ 지원 기기에서는 짧은 진동)
     const fab = root.querySelector(".dock-me");
-    fab.classList.remove("tingle"); void fab.offsetWidth; fab.classList.add("tingle");
+    if (fab) { fab.classList.remove("tingle"); void fab.offsetWidth; fab.classList.add("tingle"); }
     if (navigator.vibrate) { try { navigator.vibrate(8); } catch (_) {} }
+    // 팅글이 먼저 보이고, 튀어 오르는 순간 바가 늘어나기 시작하도록 살짝 늦춥니다
+    clearTimeout(toggle._t);
+    toggle._t = setTimeout(() => applyState(open), open ? 90 : 0);
   }
 
   // 입력란에 포커스가 가면(키보드가 올라오면) 독을 잠시 숨김
@@ -96,7 +115,16 @@ export function mountDock() {
       if (u && store.get()) root.dataset.state = "expanded";
       render();
     },
-    setBadge(n) { badge = n || 0; render(); },
+    setBadge(n) {
+      const next = n || 0;
+      if (next === badge) return;
+      const hadBadge = !!badge;
+      badge = next;
+      // 숫자만 바뀌면 그 자리에서 고쳐 펼침 애니메이션을 끊지 않습니다
+      const b = root.querySelector(".dock-badge");
+      if (b && badge) { b.textContent = badge > 99 ? "99+" : badge; return; }
+      if (hadBadge !== !!badge || !b) render();
+    },
     toggle,
     el: root,
   };

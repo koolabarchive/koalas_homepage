@@ -5301,9 +5301,12 @@ select:focus-visible, textarea:focus-visible,
     box-shadow: 0 10px 32px rgba(0, 0, 0, 0.16);
     overflow: hidden;
     box-sizing: border-box;
-    transition: width 0.42s cubic-bezier(0.32, 0.72, 0, 1);
+    /* 접힐 때: 아이콘이 먼저 사라진 뒤 빠르게 원으로 */
+    transition: width 0.32s cubic-bezier(0.4, 0, 0.6, 1) 0.06s, padding 0.32s ease 0.06s;
   }
   .dock[data-state="expanded"] .dock-bar {
+    /* 펼칠 때: 원에서 왼쪽으로 늘어나며 살짝 지나쳤다 돌아오는 스프링 */
+    transition: width 0.56s cubic-bezier(0.34, 1.32, 0.5, 1), padding 0.4s ease;
     padding: 4px calc(var(--dock-h) + 2px) 4px 8px;
     width: calc(100vw - 2 * var(--dock-gap) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
   }
@@ -5323,14 +5326,16 @@ select:focus-visible, textarea:focus-visible,
     letter-spacing: -0.01em;
     white-space: nowrap;
     opacity: 0;
-    transform: translateX(10px);
-    transition: opacity 0.18s ease, transform 0.18s ease, color 0.15s;
+    transform: translateX(18px) scale(0.6);
+    transition: opacity 0.12s ease, transform 0.14s ease, color 0.15s;
     -webkit-tap-highlight-color: transparent;
   }
+  /* 아이콘이 오른쪽(사진 쪽)부터 하나씩 톡톡 튀어나옴 */
   .dock[data-state="expanded"] .dock-item {
     opacity: 1;
     transform: none;
-    transition-delay: calc(0.12s + var(--i) * 0.035s);
+    transition: opacity 0.22s ease, transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.15s;
+    transition-delay: calc(0.14s + (var(--n, 5) - var(--i)) * 0.045s);
   }
   .dock-item.active { color: var(--accent); }
   .dock-item:active { background: var(--tint); }
