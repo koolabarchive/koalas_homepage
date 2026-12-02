@@ -88,26 +88,36 @@
     var list = tab.type === null ? pubs.slice() : pubs.filter(function (p) { return p.type === tab.type; });
     return list.slice(0, MAX);
   }
+  // 카드 위쪽 그림 영역: 썸네일이 있으면 그 그림, 없으면 종류별 색 바탕에 종류·연도를 크게
+  var TONE = { "학술논문": 1, "학위논문": 2, "저서": 3, "학회발표": 4, "포스터": 5 };
+  function cover(p) {
+    var label = esc(TYPE_SHORT[p.type] || p.type || "성과");
+    var img = p.thumb ? ' style="background-image:url(\'' + esc(p.thumb).replace(/'/g, "%27") + '\')"' : "";
+    return '<div class="rx-cover' + (p.thumb ? " has-img" : " tone-" + (TONE[p.type] || 1)) + '"' + img + ">" +
+      (p.thumb ? '<span class="rx-type">' + label + "</span>" : "<span></span>") + (p.year ? '<span class="rx-year">' + esc(p.year) + "</span>" : "") +
+      (p.thumb ? "" : '<span class="rx-cover-word" aria-hidden="true">' + label + "</span>") + "</div>";
+  }
   function pubCard(p) {
     var faces = (faceOf && Array.isArray(p.memberUids) ? p.memberUids.map(faceOf).filter(Boolean) : []);
     var who = faces.length ? esc(faces[0].name) + (faces.length > 1 ? " 외 " + (faces.length - 1) + "명" : "") : "";
     var face = faces.slice(0, 3).map(function (f) { return '<span class="rx-face">' + f.html + "</span>"; }).join("");
     var link = p.link ? '<a class="rx-link" href="' + esc(p.link) + '" target="_blank" rel="noopener">보기 →</a>'
       : '<a class="rx-link" href="publications.html">자세히 →</a>';
-    return '<article class="rx-card">' +
-      '<div class="rx-top"><span class="rx-type">' + esc(TYPE_SHORT[p.type] || p.type || "성과") + "</span>" + (p.year ? '<span class="rx-year">' + esc(p.year) + "</span>" : "") + "</div>" +
+    return '<article class="rx-card" aria-label="' + esc((TYPE_SHORT[p.type] || "") + " " + (p.year || "") + " " + (p.title || "")) + '">' + cover(p) +
+      '<div class="rx-body">' +
       '<h3 class="rx-title">' + esc(p.title || "") + "</h3>" +
       (p.meta ? '<p class="rx-meta">' + esc(p.meta) + "</p>" : "") +
       '<div class="rx-bottom">' + (face ? '<span class="rx-faces">' + face + "</span>" : "") + (who ? '<span class="rx-who">' + who + "</span>" : "") + link + "</div>" +
-      "</article>";
+      "</div></article>";
   }
   function endCard() {
     return '<article class="rx-card rx-end">' +
-      '<span class="rx-end-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12Z"/></svg></span>' +
+      '<div class="rx-cover tone-end"><span class="rx-end-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12Z"/></svg></span></div>' +
+      '<div class="rx-body">' +
       '<h3 class="rx-title">이런 연구가 궁금하다면</h3>' +
       '<p class="rx-desc">교수님과 진학·연구 방향을 직접 이야기해 보세요.</p>' +
-      '<button type="button" class="btn btn-primary rx-apply" data-apply="prof">교수님 면담 신청</button>' +
-      "</article>";
+      '<div class="rx-bottom"><button type="button" class="btn btn-primary rx-apply" data-apply="prof">교수님 면담 신청</button></div>' +
+      "</div></article>";
   }
 
   var deckMode = function () { return window.matchMedia("(max-width: 640px)").matches; };
@@ -141,94 +151,157 @@
     row.addEventListener("scroll", upd, { passive: true }); upd();
   }
 
-  // ----- 휴대폰: 카드 덱 -----
+  // ----- 휴대폰: 카드 덱 (Swipe Deck) -----
+  // 맨 위 카드는 손가락을 따라오고, 잡은 곳(위/아래)에 따라 반대로 기울어짐.
+  // 끄는 만큼 뒤 카드들이 한 단계씩 떠오름. 멀리(110px) 또는 빠르게 던지면 날아가고
+  // 덱 맨 뒤로 돌아가 끝없이 순환. 덜 던지면 스프링으로 출렁 복귀.
+  // 스프링 값은 참고한 Swipe Deck과 같게 (끌기 900/50 · 복귀 280/16 · 깊이 260/22).
+  var D = { drag: [900, 50], back: [280, 16], depth: [260, 22], th: 110 };
+  var Sp = function (x, k, c) { return { x: x, v: 0, t: x, k: k, c: c }; };
+  var tune = function (s, kc) { s.k = kc[0]; s.c = reduce ? 2 * Math.sqrt(kc[0]) : kc[1]; };
+  var stp = function (s, dt) { var a = -s.k * (s.x - s.t) - s.c * s.v; s.v += a * dt; s.x += s.v * dt; };
+  var deckCards = [], order = [], deckRaf = 0, deckLast = 0, deckDrag = null, timers = [];
+
   function renderDeck(animate) {
     stage.innerHTML = '<div class="rx-deck' + (animate && !reduce ? " rx-in" : "") + '"></div><div class="rx-dots" aria-hidden="true"></div>';
     var deck = stage.querySelector(".rx-deck");
-    cards.forEach(function (h, i) {
-      var w = document.createElement("div");
-      w.className = "rx-slot";
-      w.innerHTML = h;
-      w.dataset.i = i;
-      deck.appendChild(w);
+    deckCards = cards.map(function (h, i) {
+      var el = document.createElement("div");
+      el.className = "rx-slot";
+      el.innerHTML = h;
+      deck.appendChild(el);
+      return { el: el, i: i, x: Sp(0, D.drag[0], D.drag[1]), y: Sp(0, D.drag[0], D.drag[1]), d: Sp(animate && !reduce ? i + 1.2 : i, D.depth[0], D.depth[1]), sign: 1, flying: false };
     });
-    layout();
-    wireDeck(deck);
+    order = deckCards.slice();
+    timers = [];
+    deckCards.forEach(function (c) {
+      c.el.addEventListener("pointerdown", onDown);
+      c.el.addEventListener("pointermove", onMove);
+      c.el.addEventListener("pointerup", onUp);
+      c.el.addEventListener("pointercancel", onUp);
+    });
+    paintDots();
+    kickDeck();
   }
-  function layout() {
-    var slots = stage.querySelectorAll(".rx-slot");
-    var n = slots.length;
-    Array.prototype.forEach.call(slots, function (s, i) {
-      var d = (i - top + n) % n;   // 0 = 맨 위
-      s.style.zIndex = String(n - d);
-      s.classList.toggle("rx-topcard", d === 0);
-      s.setAttribute("aria-hidden", d === 0 ? "false" : "true");
-      s.querySelectorAll("a, button").forEach(function (el) { el.tabIndex = d === 0 ? 0 : -1; });
-      if (!s.classList.contains("rx-flying")) {
-        s.style.transform = d < 3 ? "translateY(" + d * 12 + "px) scale(" + (1 - d * 0.045) + ")" : "translateY(36px) scale(0.86)";
-        s.style.opacity = d < 3 ? String(1 - d * 0.18) : "0";
-      }
-    });
+
+  function onDown(e) {
+    var c = order[0];
+    if (!c || e.currentTarget !== c.el || c.flying || e.button > 0 || e.target.closest("a, button")) return;
+    var r = c.el.getBoundingClientRect();
+    deckDrag = { c: c, id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: e.clientX - c.x.x, y0: e.clientY - c.y.x, lx: e.clientX, ly: e.clientY, lt: performance.now(), vx: 0, vy: 0, live: false };
+    c.sign = e.clientY < r.top + r.height / 2 ? 1 : -1;   // 위를 잡으면 한쪽, 아래를 잡으면 반대쪽으로 기울어짐
+  }
+  function onMove(e) {
+    var g = deckDrag;
+    if (!g || e.pointerId !== g.id) return;
+    if (!g.live) {
+      var mx = Math.abs(e.clientX - g.sx), my = Math.abs(e.clientY - g.sy);
+      if (mx < 6 && my < 6) return;
+      if (my > mx) { deckDrag = null; return; }   // 세로 손짓은 섹션 넘기기에 양보
+      g.live = true;
+      tune(g.c.x, D.drag); tune(g.c.y, D.drag);
+      g.c.el.classList.add("rx-dragging");
+      try { g.c.el.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    var now = performance.now(), dt = Math.max(1, now - g.lt) / 1000;
+    g.vx = g.vx * 0.5 + ((e.clientX - g.lx) / dt) * 0.5;
+    g.vy = g.vy * 0.5 + ((e.clientY - g.ly) / dt) * 0.5;
+    g.lx = e.clientX; g.ly = e.clientY; g.lt = now;
+    g.c.x.t = e.clientX - g.x0;
+    g.c.y.t = (e.clientY - g.y0) * 0.6;
+    kickDeck();
+  }
+  function onUp(e) {
+    var g = deckDrag;
+    if (!g || e.pointerId !== g.id) return;
+    deckDrag = null;
+    if (!g.live) return;
+    var c = g.c, x = c.x.t, vx = g.vx;
+    c.el.classList.remove("rx-dragging");
+    var dir = Math.abs(x) > D.th ? Math.sign(x) : (Math.abs(vx) > 700 && Math.sign(vx) === Math.sign(x || vx) ? Math.sign(vx) : 0);
+    if (dir) fling(dir, vx, g.vy);
+    else { tune(c.x, D.back); tune(c.y, D.back); c.x.t = 0; c.y.t = 0; }
+    kickDeck();
+  }
+  function fling(dir, vx, vy) {
+    var c = order[0];
+    if (!c || c.flying) return;
+    // 끄는 동안 떠올랐던 뒤 카드들의 높이를 스프링에 그대로 옮겨, 맨 위 카드가 떠날 때 툭 떨어지지 않게
+    var p = Math.max(0, Math.min(1, Math.abs(c.x.x) / (D.th * 1.6)));
+    order.forEach(function (o) { if (o !== c) o.d.x = Math.max(0, o.d.x - p); });
+    c.flying = true;
+    tune(c.x, [70, 17]); tune(c.y, [70, 17]);
+    c.x.v = dir * Math.max(Math.abs(vx || 0), 1500);
+    c.x.t = dir * Math.max(window.innerWidth / 2 + 360, Math.abs(c.x.x) + 420);
+    c.y.t = c.y.x + Math.max(-120, Math.min(120, (vy || 0) * 0.2));
+    order = order.slice(1).concat([c]);   // 다음 카드가 바로 맨 위, 던진 카드는 맨 뒤로
+    if (navigator.vibrate) { try { navigator.vibrate(6); } catch (_) {} }
+    paintDots();
+    timers.push({ t: 0.42, fn: function () {
+      c.flying = false;
+      tune(c.x, D.drag); tune(c.y, D.drag);
+      c.x.x = c.x.t = c.x.v = 0; c.y.x = c.y.t = c.y.v = 0;
+      c.d.x = order.length + 0.5;   // 맨 뒤 카드보다 더 깊은 곳에서 나타남
+    } });
+    kickDeck();
+  }
+  function paintDots() {
     var dots = stage.querySelector(".rx-dots");
-    if (dots) dots.innerHTML = n > 1 ? Array.prototype.map.call(slots, function (_, i) { return '<i class="' + (i === top ? "on" : "") + '"></i>'; }).join("") + '<span>' + (top + 1) + " / " + n + "</span>" : "";
-  }
-  function wireDeck(deck) {
-    var d = null;
-    deck.addEventListener("pointerdown", function (e) {
-      var slot = e.target.closest(".rx-slot.rx-topcard");
-      if (!slot || e.button > 0 || e.target.closest("a, button")) return;
-      d = { slot: slot, x0: e.clientX, y0: e.clientY, x: 0, t0: performance.now(), lastX: e.clientX, lastT: performance.now(), v: 0, live: false, id: e.pointerId };
-    });
-    deck.addEventListener("pointermove", function (e) {
-      if (!d || e.pointerId !== d.id) return;
-      var dx = e.clientX - d.x0, dy = e.clientY - d.y0;
-      if (!d.live) {
-        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-        if (Math.abs(dy) > Math.abs(dx)) { d = null; return; }   // 세로는 섹션 넘기기에 양보
-        d.live = true;
-        try { deck.setPointerCapture(e.pointerId); } catch (_) {}
-        d.slot.classList.add("rx-dragging");
-      }
-      var now = performance.now();
-      d.v = (e.clientX - d.lastX) / Math.max(1, now - d.lastT); d.lastX = e.clientX; d.lastT = now;
-      d.x = dx;
-      d.slot.style.transform = "translateX(" + dx + "px) rotate(" + (dx * 0.05).toFixed(2) + "deg)";
-    });
-    var end = function (e) {
-      if (!d || e.pointerId !== d.id) return;
-      var g = d; d = null;
-      if (!g.live) return;
-      g.slot.classList.remove("rx-dragging");
-      var thrown = Math.abs(g.x) > 90 || Math.abs(g.v) > 0.55;
-      if (thrown) {
-        var dir = (Math.abs(g.v) > 0.55 ? Math.sign(g.v) : Math.sign(g.x)) || -1;
-        g.slot.classList.add("rx-flying");
-        g.slot.style.transform = "translateX(" + dir * (window.innerWidth + 80) + "px) rotate(" + dir * 18 + "deg)";
-        g.slot.style.opacity = "0";
-        if (navigator.vibrate) { try { navigator.vibrate(6); } catch (_) {} }
-        var n = stage.querySelectorAll(".rx-slot").length;
-        top = (top + 1) % n;
-        layout();
-        setTimeout(function () {
-          g.slot.classList.remove("rx-flying");
-          g.slot.classList.add("rx-reset");
-          layout();
-          setTimeout(function () { g.slot.classList.remove("rx-reset"); }, 30);
-        }, reduce ? 0 : 320);
-      } else {
-        layout();   // 덜 던지면 제자리로 출렁 (CSS 전환)
-      }
-    };
-    deck.addEventListener("pointerup", end);
-    deck.addEventListener("pointercancel", end);
-    // 점을 누르면 그 카드로
-    stage.addEventListener("click", function (e) {
-      var dot = e.target.closest(".rx-dots i");
-      if (!dot) return;
-      top = Array.prototype.indexOf.call(dot.parentNode.querySelectorAll("i"), dot);
-      layout();
+    if (!dots || !order.length) return;
+    var cur = order[0].i, n = order.length;
+    dots.innerHTML = n > 1 ? deckCards.map(function (c) { return '<i class="' + (c.i === cur ? "on" : "") + '"></i>'; }).join("") + "<span>" + (cur + 1) + " / " + n + "</span>" : "";
+    deckCards.forEach(function (c) {
+      var top = c === order[0];
+      c.el.setAttribute("aria-hidden", top ? "false" : "true");
+      c.el.querySelectorAll("a, button").forEach(function (el) { el.tabIndex = top ? 0 : -1; });
     });
   }
+  function renderCards() {
+    var top = order[0];
+    var p = top && !top.flying ? Math.max(0, Math.min(1, Math.abs(top.x.x) / (D.th * 1.6))) : 0;
+    deckCards.forEach(function (c) {
+      var isTop = c === top;
+      c.el.classList.toggle("rx-topcard", isTop);
+      var depth = Math.max(0, c.d.x - (isTop || c.flying ? 0 : p));
+      var dd = Math.min(depth, 3);
+      var sc = 1 - dd * 0.055, y = dd * 14;
+      var rot = c.x.x * 0.065 * c.sign;
+      c.el.style.transform = "translate(" + c.x.x.toFixed(2) + "px," + (c.y.x + y).toFixed(2) + "px) rotate(" + rot.toFixed(2) + "deg) scale(" + sc.toFixed(4) + ")";
+      c.el.style.opacity = Math.max(0, Math.min(1, 3.6 - depth)).toFixed(3);
+      // 그림자 대신 뒤 카드일수록 한 단계씩 어둡게 — 겹친 카드가 구분됨
+      c.el.style.filter = depth > 0.01 ? "brightness(" + (1 - dd * 0.12).toFixed(3) + ")" : "";
+      c.el.style.zIndex = String(c.flying ? 50 : 40 - Math.round(c.d.t));
+    });
+  }
+  function kickDeck() {
+    if (deckRaf) return;
+    deckLast = performance.now();
+    deckRaf = requestAnimationFrame(function loop(now) {
+      var dt = Math.min(1 / 30, (now - deckLast) / 1000); deckLast = now;
+      for (var k = timers.length - 1; k >= 0; k--) if ((timers[k].t -= dt) <= 0) timers.splice(k, 1)[0].fn();
+      order.forEach(function (c, i) { c.d.t = i; });
+      for (var s = 0; s < 4; s++) deckCards.forEach(function (c) { stp(c.x, dt / 4); stp(c.y, dt / 4); stp(c.d, dt / 4); });
+      if (reduce) deckCards.forEach(function (c) { if (!c.flying) { c.x.x = c.x.t; c.y.x = c.y.t; } c.d.x = c.d.t; });
+      renderCards();
+      var moving = deckDrag || timers.length || deckCards.some(function (c) {
+        return Math.abs(c.x.x - c.x.t) > 0.3 || Math.abs(c.x.v) > 2 || Math.abs(c.y.x - c.y.t) > 0.3 || Math.abs(c.d.x - c.d.t) > 0.002 || Math.abs(c.d.v) > 0.01;
+      });
+      deckRaf = moving ? requestAnimationFrame(loop) : 0;
+    });
+  }
+  // 점을 누르면 그 카드가 맨 위로 (사이 카드들을 차례로 넘김)
+  stage.addEventListener("click", function (e) {
+    var dot = e.target.closest(".rx-dots i");
+    if (!dot || !order.length) return;
+    var want = Array.prototype.indexOf.call(dot.parentNode.querySelectorAll("i"), dot);
+    var n = 0;
+    (function next() { if (order[0].i === want || n++ > order.length) return; fling(-1, 0, 0); setTimeout(next, 90); })();
+  });
+  stage.addEventListener("keydown", function (e) {
+    if (!deckMode() || !order.length) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); fling(-1, 0, 0); }
+    if (e.key === "ArrowRight") { e.preventDefault(); fling(1, 0, 0); }
+  });
 
   var mq = window.matchMedia("(max-width: 640px)");
   var onMq = function () { if (pubs) render(false); setTimeout(function () { movePill(active, true); }, 30); };
