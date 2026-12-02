@@ -476,12 +476,14 @@ if (isConfigured) {
           ? avatarSvg("", { index: avatarIndexOfSrc(src(p)) })
           : src(p) ? `<img src="${esc(src(p))}" alt="" loading="lazy" />`
           : avatarSvg(seed(p), { index: auto.get(seed(p)) });
+        // 좁은 자리에 맞게 대학원 이름을 줄여 씀
+        const shortRole = (t) => String(t).replace(/정신분석대학원/g, "정분대").replace(/일반대학원/g, "일대원");
         const shown = people.slice(0, 8);
         homePeople.innerHTML = shown.map((p) => `
           <a class="person" href="members.html">
             <span class="person-face">${face(p)}</span>
             <span class="person-name">${esc(p.name || "")}</span>
-            ${p.title ? `<span class="person-role">${esc(p.title)}</span>` : ""}
+            ${p.title ? `<span class="person-role">${esc(shortRole(p.title))}</span>` : ""}
           </a>`).join("");
         const cnt = document.getElementById("home-people-count");
         if (cnt) cnt.textContent = people.length ? `지금 ${people.length}명이 함께 연구하고 있어요.` : "";
