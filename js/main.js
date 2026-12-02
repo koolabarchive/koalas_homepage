@@ -280,3 +280,28 @@
     if (/Enter/.test(t.placeholder)) t.placeholder = "메시지 입력";
   });
 })();
+
+// ---------- 스켈레톤 → 진짜 내용: 바뀐 자리를 부드럽게 나타나게 ----------
+// 페이지 곳곳의 "불러오는 중" 자리표시(.sk)가 실제 데이터로 바뀌는 순간을 감지해
+// 그 상자에 .sk-done을 잠깐 붙입니다 (css/style.css의 sk-in 애니메이션).
+(function () {
+  if (!("MutationObserver" in window)) return;
+  var hadSk = function (n) {
+    return n.nodeType === 1 && (n.classList.contains("sk") || n.classList.contains("sk-row") || n.classList.contains("sk-block") ||
+      n.classList.contains("sk-card") || n.classList.contains("sk-tr") || n.classList.contains("sr-only") || (n.querySelector && n.querySelector(".sk")));
+  };
+  var mo = new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var t = m.target;
+      if (t.nodeType !== 1 || !m.removedNodes.length) return;
+      if (!Array.prototype.some.call(m.removedNodes, hadSk)) return;
+      if (t.querySelector(".sk")) return;          // 아직 자리표시가 남아 있으면 대기
+      t.classList.remove("sk-done"); void t.offsetWidth;
+      t.classList.add("sk-done");
+      setTimeout(function () { t.classList.remove("sk-done"); }, 700);
+    });
+  });
+  var start = function () { mo.observe(document.body, { childList: true, subtree: true }); };
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+  setTimeout(function () { mo.disconnect(); }, 20000);   // 첫 로딩이 끝난 뒤에는 감시 중지
+})();

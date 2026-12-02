@@ -186,6 +186,7 @@ export function mountDock({ onLogout } = {}) {
   }
 
   let raf = 0, until = 0, last = 0;
+  let navTo = null, navT = 0;
   function kick(minMs = 0) {
     until = Math.max(until, performance.now() + minMs);
     if (raf) return;
@@ -198,6 +199,10 @@ export function mountDock({ onLogout } = {}) {
       if (reduced()) all.forEach((sp) => sp.snap(sp.to));
       else while (dt > 0) { const h = Math.min(dt, 1 / 240); all.forEach((sp) => sp.step(h)); dt -= h; }
       const settled = all.every((sp) => sp.rest());
+      // 알약 양 끝이 목표에 거의 닿고 속도가 잦아들면(눈에 띄는 움직임이 끝나면) 이동
+      if (navTo && Math.abs(rb.L.x - rb.L.to) < 1.5 && Math.abs(rb.R.x - rb.R.to) < 1.5 && Math.abs(rb.L.v) < 30 && Math.abs(rb.R.v) < 30) {
+        const h = navTo; navTo = null; clearTimeout(navT); location.href = h;
+      }
       if (settled && !rb.drag) rb.moving = false;
       paint();
       paintGoo();
@@ -221,7 +226,11 @@ export function mountDock({ onLogout } = {}) {
     kick();
     // 알약이 늘어났다 줄어드는 모습이 보인 뒤 이동
     prefetch(a.href);
-    setTimeout(() => { location.href = a.href; }, reduced() ? 0 : 300);
+    // 알약이 다 줄어들어 멈춘 순간 이동 (모션이 끊긴 채 넘어가지 않게). 늦어도 0.7초.
+    if (reduced()) { location.href = a.href; return; }
+    navTo = a.href;
+    clearTimeout(navT);
+    navT = setTimeout(() => { if (navTo) { const h = navTo; navTo = null; location.href = h; } }, 700);
   }
 
   // 손가락으로 알약 끌기: 양 끝 바깥은 고무줄처럼 버팀, 놓으면 가까운 항목으로

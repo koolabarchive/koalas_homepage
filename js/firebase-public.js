@@ -583,7 +583,7 @@ if (isConfigured) {
               : "";
             const projBox = document.getElementById("person-projects");
             const pubBox = document.getElementById("person-pubs");
-            projBox.innerHTML = pubBox.innerHTML = '<p style="color:var(--muted);">불러오는 중…</p>';
+            projBox.innerHTML = pubBox.innerHTML = '<div class="sk-block" role="status"><span class="sr-only">불러오는 중…</span><div class="sk-row sk-list" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-line short"></span></div><div class="sk-row sk-list" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-line short"></span></div><div class="sk-row sk-list" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-line short"></span></div></div>';
             personModal.classList.add("open");
 
             // 신원의 기준은 멤버 계정(uid)입니다. 이름 기반 매칭은 동명이인 시
