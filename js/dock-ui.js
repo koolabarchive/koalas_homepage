@@ -161,7 +161,13 @@ export function mountDock({ onLogout } = {}) {
   function paint() {
     if (!rb || !rb.bar.isConnected) return;
     const { L, R, pill, base, tops, bar } = rb;
-    if (active < 0 || !base[active]) { pill.style.opacity = "0"; return; }
+    if (active < 0 || !base[active]) {
+      // 바에 없는 페이지(성과·공지 등): 알약이 없으니 반전 아이콘 층도 통째로 가림
+      // (가리지 않으면 흰 아이콘 층이 회색 아이콘 위에 겹쳐 보임)
+      pill.style.opacity = "0";
+      bar.querySelector(".dock-top").style.clipPath = "inset(50%)";
+      return;
+    }
     // 가만히 있을 때는 알약이 항목에 붙어 있게 (바가 펼쳐지는 동안 항목 위치가 바뀜)
     if (!rb.moving && !rb.drag) { const c = center(active); L.snap(c - tab() / 2); R.snap(c + tab() / 2); }
     pill.style.opacity = "";
