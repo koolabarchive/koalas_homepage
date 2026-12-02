@@ -6455,3 +6455,6 @@ html.home-snap .home-research .rx-stage { flex: none; height: 320px; min-height:
 html[lang="en"] .hero-roll .roll-line { flex-direction: row-reverse; }
 html[lang="en"] .hero h1.hero-roll { font-size: clamp(1.5rem, 6.4vw, 3rem); }
 @media (max-width: 900px) { html[lang="en"] .site-header .gnb.dm-show::before { content: "Menu"; } }
+@media (max-width: 900px) {
+  .site-header .gnb.dm-show::before { opacity: var(--label, 0); }
+}
