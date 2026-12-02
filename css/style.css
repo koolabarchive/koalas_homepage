@@ -5956,3 +5956,63 @@ html.home-snap .faq-list.snap-scroll {
   .modal:not(.modal-split) > form > .form-actions { margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; }
   .modal { touch-action: pan-y; }
 }
+
+/* ---------- 홈 사람들: 두 줄로 흐르는 얼굴 띠 (js/people-marquee.js) ---------- */
+.people-marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 4px -24px 0;
+  overflow: hidden;
+  /* 양 끝은 부드럽게 사라지듯 */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.pm-row { overflow: hidden; }
+.pm-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  padding: 4px 0;
+  animation: pm-flow var(--pm-dur, 40s) linear infinite;
+  will-change: transform;
+}
+@keyframes pm-flow { from { transform: translateX(0); } to { transform: translateX(var(--pm-shift, -50%)); } }
+.people-marquee:hover .pm-track,
+.people-marquee:active .pm-track { animation-play-state: paused; }
+.pm-row.pm-still .pm-track { animation: none; }
+.pm-row.pm-still { overflow-x: auto; scrollbar-width: none; }
+.pm-track .person { flex: none; width: 92px; }
+.pm-track .person-face { width: 72px; height: 72px; }
+.pm-track .sk-person-mini { width: 92px; }
+.pm-track .sk-person-mini .sk-avatar { width: 72px; height: 72px; }
+@media (max-width: 640px) {
+  .people-marquee { gap: 14px; margin-left: -20px; margin-right: -20px; }
+  .pm-track { gap: 14px; }
+  .pm-track .person, .pm-track .sk-person-mini { width: 78px; }
+  .pm-track .person-face, .pm-track .sk-person-mini .sk-avatar { width: 62px; height: 62px; }
+}
+@media (prefers-reduced-motion: reduce) { .pm-track { animation: none; } }
+.pm-track:has(.sk-person-mini) { animation: none; }
+/* 띠 안의 직함은 잘리지 않게 두 줄까지 */
+.pm-track .person-role {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.pm-track .person { width: 100px; }
+@media (max-width: 640px) { .pm-track .person { width: 88px; } }
+/* 아이폰 SE처럼 아주 짧은 화면: 얼굴 띠를 조금 작게 */
+@media (max-width: 640px) and (max-height: 620px) {
+  .people-marquee { gap: 8px; }
+  .pm-track .person, .pm-track .sk-person-mini { width: 72px; }
+  .pm-track .person-face, .pm-track .sk-person-mini .sk-avatar { width: 50px; height: 50px; }
+  .pm-track .person-name { margin-top: 2px; font-size: 0.8rem; }
+  .pm-track .person-role { font-size: 0.68rem; -webkit-line-clamp: 1; }
+  html.home-snap .home-people .people-count { margin-top: 8px; font-size: 0.86rem; }
+  html.home-snap .home-people .people-actions { margin-top: 4px; }
+  .people-marquee { margin-top: 0; }
+}
