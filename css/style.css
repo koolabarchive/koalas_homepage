@@ -4626,7 +4626,10 @@ select:focus-visible, textarea:focus-visible,
   @supports (max-height: 100dvh) {
     .gnb { max-height: calc(100dvh - 61px); }
   }
-  html.nav-open, html.nav-open body { overflow: hidden; }
+  /* 본문 스크롤 잠금은 html에만 겁니다. body에 overflow:hidden을 주면 body가
+     헤더의 sticky 기준 상자가 되어, 스크롤한 상태에서 메뉴를 열 때 헤더가
+     화면 밖으로 밀려나고 메뉴 위치가 어긋났습니다. */
+  html.nav-open { overflow: hidden; }
 
   /* 위계: 주메뉴는 진하고 굵게, 하위메뉴는 들여쓰고 한 단계 가볍게.
      (이전에는 주메뉴가 회색이라 하위메뉴보다 흐려 보였습니다) */
@@ -4774,4 +4777,56 @@ select:focus-visible, textarea:focus-visible,
   .modal:not(.modal-split) > .form-actions { background: var(--surface); }
   /* 시트는 화면 아래 가장자리에 붙으므로 위쪽 모서리만 둥글게 */
   .modal, .modal.wide { border-radius: 20px 20px 0 0; }
+}
+
+
+/* ================================================================
+   헤더 유리 효과를 별도 층으로 분리 + 모바일 메뉴 전체 화면
+   ----------------------------------------------------------------
+   아이폰 사파리는 backdrop-filter가 걸린 요소의 경계 밖으로 나가는
+   자식을 잘라내는 경우가 있어, 헤더 아래로 펼쳐지는 모바일 메뉴가
+   헤더 높이 안에 갇혀 보였습니다. (크롬에서도 backdrop-filter는
+   position:fixed 자식의 기준 상자가 됩니다.)
+   유리 효과를 ::before 층으로 옮겨 헤더 자체에는 필터가 없게 하고,
+   모바일 메뉴는 화면에 고정된 전체 화면 패널로 띄웁니다.
+   ================================================================ */
+.site-header {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header::before { background: var(--bg); }
+}
+
+@media (max-width: 640px) {
+  /* 헤더 바로 아래부터 화면 맨 아래까지 덮는 메뉴 패널 */
+  .gnb {
+    position: fixed;
+    top: var(--header-bottom, 61px);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: none;
+    border-bottom: none;
+  }
+  @supports (max-height: 100dvh) {
+    .gnb { max-height: none; }
+  }
+  /* 메뉴가 열리면 헤더도 불투명하게 — 패널과 한 장처럼 보이게 */
+  html.nav-open .site-header::before {
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
