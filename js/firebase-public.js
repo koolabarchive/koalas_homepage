@@ -479,7 +479,9 @@ if (isConfigured) {
         // 좁은 자리에 맞게 대학원 이름을 줄여 씀
         // 뒤따르는 학과 이름(예: 심리학과)은 빼고 "일대원"·"정분대"만 남김
         const shortRole = (t) => String(t).replace(/정신분석대학원/g, "정분대").replace(/일반대학원/g, "일대원")
-          .replace(/(일대원|정분대)\s*[^\s·,()]*학과/g, "$1").replace(/\s{2,}/g, " ").trim();
+          .replace(/(일대원|정분대)\s*[^\s·,()]*학과/g, "$1")
+          .replace(/(일대원|정분대)\s*[(（][^)）]*[)）]/g, "$1")   // 일대원(전공명) → 일대원
+          .replace(/\s{2,}/g, " ").trim();
         const shown = people.slice(0, 8);
         homePeople.innerHTML = shown.map((p) => `
           <a class="person" href="members.html">
