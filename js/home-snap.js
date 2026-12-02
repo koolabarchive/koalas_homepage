@@ -9,11 +9,27 @@
   var header = document.querySelector(".site-header");
 
   // 상단 바 높이만큼 비워서 섹션 머리가 가려지지 않게
+  // 섹션 높이 = 지금 실제로 보이는 화면 높이 - 상단 바 (iOS 툴바가 접히고 펼쳐져도 꼭 맞게)
+  var lastIndex = 0;
   function measure() {
-    if (header) html.style.setProperty("--snap-top", header.offsetHeight + "px");
+    var top = header ? header.offsetHeight : 0;
+    var vh = window.innerHeight;
+    if (window.visualViewport && window.visualViewport.scale > 1.01) return;   // 확대 중에는 그대로
+    html.style.setProperty("--snap-top", top + "px");
+    html.style.setProperty("--snap-h", Math.round(vh - top) + "px");
   }
   measure();
-  window.addEventListener("resize", measure);
+  var reT = 0;
+  var resizing = 0;
+  function onResize() {
+    // 높이가 바뀌면 보고 있던 섹션(lastIndex — 스크롤이 멈출 때마다 기억)에 다시 딱 맞춤
+    resizing = Date.now();
+    measure();
+    clearTimeout(reT);
+    reT = setTimeout(function () { reT = 0; var l = stops(); if (l[lastIndex] != null) window.scrollTo({ top: l[lastIndex], behavior: "instant" }); }, 120);
+  }
+  window.addEventListener("resize", onResize);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", onResize);
 
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var panels = Array.prototype.slice.call(document.querySelectorAll(".snap-panel"));
@@ -28,7 +44,7 @@
     var list = panels.filter(function (p) { return p.offsetParent !== null || getComputedStyle(p).display !== "none"; })
       .filter(function (p) { return getComputedStyle(p).display !== "none"; })
       .map(function (p) { return Math.round(p.getBoundingClientRect().top + window.scrollY - snapTop()); });
-    if (footer) list.push(document.documentElement.scrollHeight - window.innerHeight);   // 맨 아래(푸터)
+    if (footer && getComputedStyle(footer).display !== "none") list.push(document.documentElement.scrollHeight - window.innerHeight);   // 맨 아래(푸터)
     return list;
   };
   var nearest = function (list) {
@@ -37,6 +53,12 @@
     return best;
   };
   var locked = false, lockT = 0;
+  // 스크롤이 멈출 때마다 지금 보고 있는 섹션 번호를 기억 (화면 크기가 바뀌는 중에는 제외)
+  var scT = 0;
+  window.addEventListener("scroll", function () {
+    clearTimeout(scT);
+    scT = setTimeout(function () { if (!locked && Date.now() - resizing > 400) lastIndex = nearest(stops()); }, 160);
+  }, { passive: true });
   function go(dir, fromIndex) {
     var list = stops();
     var i = fromIndex != null ? fromIndex : nearest(list);
@@ -44,7 +66,8 @@
     if (j === i && Math.abs(list[i] - window.scrollY) < 2) return false;
     locked = true; clearTimeout(lockT);
     lockT = setTimeout(function () { locked = false; }, reduce ? 150 : 750);
-    window.scrollTo({ top: list[j], behavior: reduce ? "auto" : "smooth" });
+    lastIndex = j;
+    window.scrollTo({ top: list[j], behavior: reduce ? "instant" : "smooth" });
     return true;
   }
   // 안쪽에서 따로 스크롤되는 곳(카드 가로 넘기기, 열린 메뉴·모달)은 건드리지 않음

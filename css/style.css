@@ -5558,7 +5558,7 @@ html.home-snap .snap-panel {
   scroll-snap-align: start;
   scroll-snap-stop: always;
   box-sizing: border-box;
-  min-height: calc(100svh - var(--snap-top, 64px));
+  min-height: var(--snap-h, calc(100svh - var(--snap-top, 64px)));
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -5873,8 +5873,12 @@ html.home-snap .snap-return { transition: transform 0.38s cubic-bezier(0.34, 1.5
 .faq-a { padding: 0 4px 18px; color: var(--ink-soft, var(--muted)); line-height: 1.75; font-size: 0.95rem; animation: faq-open 0.3s ease both; }
 @keyframes faq-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 /* 질문이 한 화면보다 길어지면 목록 안에서 스크롤 (홈 섹션 넘기기와 따로) */
+/* FAQ 섹션은 딱 한 화면 높이: 내용은 가운데, 목록이 넘칠 때만 목록 안에서 스크롤 */
+html.home-snap .home-faq { height: var(--snap-h, calc(100svh - var(--snap-top, 64px))); overflow: hidden; }
+html.home-snap .home-faq > .container { display: flex; flex-direction: column; min-height: 0; max-height: 100%; }
 html.home-snap .faq-list.snap-scroll {
-  max-height: calc(100svh - var(--snap-top, 64px) - 230px);
+  flex: 0 1 auto;
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
@@ -5921,7 +5925,6 @@ html.home-snap .faq-list.snap-scroll {
   .contact-cards { grid-template-columns: 1fr; gap: 12px; }
   .contact-card { padding: 18px; }
   .faq-item summary { padding: 14px 2px; font-size: 0.95rem; }
-  html.home-snap .faq-list.snap-scroll { max-height: calc(100svh - var(--snap-top, 64px) - 200px - var(--dock-h, 64px)); }
 }
 @media (max-width: 640px) and (max-height: 700px) {
   html.home-snap .home-people .section-head p, html.home-snap .home-contact .section-head p { display: none; }
@@ -5934,4 +5937,13 @@ html.home-snap .faq-list.snap-scroll {
   .people-row > .person:nth-child(n + 5) { display: none; }
   html.home-snap .hero p:not(.hero-programs) { -webkit-line-clamp: 2; }
   .hero p.hero-programs { margin: 10px auto 18px; }
+}
+
+/* 홈은 한 섹션씩 넘기는 화면이라 맨 아래 푸터를 두지 않음 */
+html.home-snap .site-footer { display: none; }
+/* FAQ 목록이 넘칠 때 아래쪽을 살짝 흐리게 — 더 있다는 신호 */
+html.home-snap .faq-list.snap-scroll {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  padding-bottom: 20px;
 }
