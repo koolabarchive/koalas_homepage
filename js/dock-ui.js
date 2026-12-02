@@ -71,7 +71,7 @@ export function mountDock({ onLogout } = {}) {
     root.dataset.auth = "member";
     const items = [
       ["index.html", "홈", ICONS.home],
-      // 아주 좁은 화면에서는 이름이 잘리지 않게 줄여 씀
+      ["dashboard.html", "마이페이지", ICONS.me],
       ["study.html", "스터디", ICONS.study],
       ["messages.html", "메시지", ICONS.msg],
     ];
@@ -305,11 +305,11 @@ export function mountDock({ onLogout } = {}) {
   const G = { out: [230, 15], in: [520, 34], release: [300, 12], radius: 92, stagger: 0.045 };
   function setupGoo() {
     const acts = [];
-    acts.push(["mypage", "마이페이지", ICONS.me]);
-    if (user.role === "admin") acts.push(["admin", "관리자", ICONS.admin]);
+    // 로그아웃은 항상 사진 바로 위(북쪽, 이름표는 위로), 관리자는 왼쪽 위(이름표는 왼쪽)
+    // — 이름표가 서로 다른 쪽으로 나가 겹치지 않음
     acts.push(["logout", "로그아웃", ICONS.logout]);
-    // 바는 접힌 상태라 위쪽(-90°)부터 왼쪽(-180°)까지 부채꼴로
-    const angles = acts.length >= 3 ? [-90, -135, -180] : [-100, -170];
+    if (user.role === "admin") acts.push(["admin", "관리자", ICONS.admin]);
+    const angles = [-90, -165];
     const layer = root.querySelector(".goo-layer"), ui = root.querySelector(".goo-ui");
     goo = {
       main: { sc: spring(520, 16, 1) },
