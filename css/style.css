@@ -5783,3 +5783,38 @@ html.home-snap .snap-return { transition: transform 0.38s cubic-bezier(0.34, 1.5
   .snap-gauge.full .snap-ring,
   .snap-gauge.full .snap-ring-arc { animation: none; }
 }
+
+/* ================================================================
+   홈 히어로: 굴러 바뀌는 제목 (js/hero-roll.js, Word Roll 모션)
+   "[연구 주제] 연구하는 / [수식어] 임상가로 / 성장하는 곳"
+   ================================================================ */
+.hero h1.hero-roll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.25;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.hero-roll .roll-line { display: flex; align-items: center; justify-content: center; gap: 0.26em; white-space: nowrap; }
+.hero-roll .roll-lead { color: var(--ink); }
+/* 바뀌는 자리: 너비는 스프링, 위아래만 잘라서 글자가 굴러 나가고 들어오는 게 보이게 */
+.hero-roll .roll-slot { position: relative; display: block; color: var(--accent); }
+.hero-roll.roll-ready .roll-slot { height: 1.25em; clip-path: inset(0 -0.5em); }
+.hero-roll.roll-ready .roll-word { position: absolute; left: 0; top: 0; display: flex; white-space: nowrap; }
+.hero-roll .roll-ch { display: inline-block; white-space: pre; will-change: transform, opacity; }
+.hero-roll:focus-visible .roll-slot { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+/* 모집 과정 */
+.hero p.hero-programs {
+  margin: 0 auto 30px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+@media (max-width: 640px) {
+  .hero h1.hero-roll { font-size: clamp(1.7rem, 7.6vw, 2.2rem); }
+  .hero p.hero-programs { margin: 14px auto 22px; font-size: 0.84rem; }
+}
