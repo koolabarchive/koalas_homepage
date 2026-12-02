@@ -477,20 +477,26 @@ if (isConfigured) {
           ? avatarSvg("", { index: avatarIndexOfSrc(src(p)) })
           : src(p) ? `<img src="${esc(src(p))}" alt="" loading="lazy" />`
           : avatarSvg(seed(p), { index: auto.get(seed(p)) });
-        // 좁은 자리에 맞게 대학원 이름을 줄이고, 뒤따르는 학과·괄호 전공명은 뺌
-        const shortRole = (t) => String(t).replace(/정신분석대학원/g, "정분대").replace(/일반대학원/g, "일대원")
-          .replace(/(일대원|정분대)\s*[^\s·,()]*학과/g, "$1")
-          .replace(/(일대원|정분대)\s*[(（][^)）]*[)）]/g, "$1")   // 일대원(전공명) → 일대원
-          .replace(/\s{2,}/g, " ").trim();
-        // 직함(title)이 비어 있거나 학교·학과만 적혀 있으면 구분(group)으로 석사·박사를 채움
-        const GROUP_LABEL = { professor: "교수", phd: "박사과정", ms: "석사과정" };
+        // 직함은 손으로 적은 글자(예: "석사", "박사과정 · 일반대학원")가 사람마다 달라서, 규칙으로 통일:
+        //  재학생 → 구분(group)에 따라 석사과정 / 박사과정 (학석사연계·석박사통합이 적혀 있으면 그 과정)
+        //  졸업생 → 직함·졸업 정보에서 학위를 찾아 석사 졸업 / 박사 졸업 (없으면 '졸업생')
+        //  교수 → 교수,  학교 → 일반대학원 '일대원' / 정신분석대학원 '정분대'
         const role = (p) => {
-          if (p.group === "alumni") return "졸업생";
-          const base = p.title ? shortRole(p.title) : "";
-          const g = GROUP_LABEL[p.group] || "";
-          if (!base) return g;
-          if ((p.group === "phd" || p.group === "ms") && !/석사|박사|학석사|석박사/.test(base)) return g + " · " + base;
-          return base;
+          const text = `${p.title || ""} ${p.meta || ""}`;
+          const school = /정신분석대학원|정분대/.test(text) ? "정분대" : /일반대학원|일대원/.test(text) ? "일대원" : "";
+          let label;
+          if (p.group === "professor") return "교수";
+          if (p.group === "alumni") {
+            const deg = /박사/.test(text) ? "박사" : /석사/.test(text) ? "석사" : "";
+            label = deg ? deg + " 졸업" : "졸업생";
+          } else {
+            label = /학석사/.test(text) ? "학석사연계과정"
+              : /석박사/.test(text) ? "석박사통합과정"
+              : p.group === "phd" ? "박사과정"
+              : p.group === "ms" ? "석사과정"
+              : /박사/.test(text) ? "박사과정" : /석사/.test(text) ? "석사과정" : "";
+          }
+          return [label, school].filter(Boolean).join(" · ");
         };
         const card = (p) => `
           <a class="person" href="members.html" tabindex="-1">
