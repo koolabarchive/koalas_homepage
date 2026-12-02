@@ -5195,3 +5195,184 @@ select:focus-visible, textarea:focus-visible,
   /* 가로 화면의 전체 화면 메뉴·대화도 낮은 높이에 맞게 */
   .gnb > a, .gnb-sub > a { min-height: 44px; }
 }
+
+
+/* ================================================================
+   모바일 하단 독 (js/dock-ui.js · js/mobile-dock.js)
+   로그인 전: 오른쪽 아래 원형 로그인 버튼
+   로그인 후: 프로필 사진 원 → 누르면 팅글하며 하단 바로 펼쳐짐
+   좁은 화면(≤640px)에서만 보입니다.
+   ================================================================ */
+.dock { display: none; }
+
+@media (max-width: 640px) {
+  .dock {
+    --dock-h: 64px;
+    --dock-gap: 14px;
+    display: block;
+    position: fixed;
+    z-index: 80;
+    right: calc(var(--dock-gap) + env(safe-area-inset-right, 0px));
+    bottom: calc(var(--dock-gap) + env(safe-area-inset-bottom, 0px));
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .dock[hidden] { display: none; }
+  /* 독이 있는 페이지는 맨 아래 내용이 가려지지 않게 여백 */
+  html.has-dock body { padding-bottom: calc(var(--dock-h, 64px) + 28px + env(safe-area-inset-bottom, 0px)); }
+
+  /* 다른 겹이 떠 있거나 키보드가 올라온 동안에는 숨김 */
+  html.nav-open .dock,
+  html:has(.modal-backdrop.open) .dock,
+  html:has(.dm-layout.thread-open) .dock,
+  html:has(.lightbox:not([hidden])) .dock,
+  .dock.kb {
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+  }
+
+  /* ---------- 원형 버튼 ---------- */
+  .dock-fab {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dock-fab svg { width: 24px; height: 24px; }
+  /* 로그인 전: 액션 블루 원 */
+  .dock[data-auth="guest"] .dock-fab {
+    background: var(--accent-bg);
+    color: var(--on-accent);
+    box-shadow: 0 8px 24px rgba(0, 113, 227, 0.32);
+  }
+  .dock[data-auth="guest"] .dock-fab:active { transform: scale(0.92); }
+
+  /* 로그인 후: 프로필 사진 원 (유리 바 안 오른쪽 끝) */
+  .dock-me {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    overflow: hidden;
+    background: #f6f5f4;
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--line-soft);
+  }
+  .dock-me img, .dock-me .avatar-illust {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  .dock-dot {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--notif-bg);
+    box-shadow: 0 0 0 2px var(--surface);
+  }
+
+  /* ---------- 유리 바: 접힘 = 사진을 감싼 원, 펼침 = 화면 너비의 알약 ---------- */
+  .dock[data-auth="member"] { width: var(--dock-h); height: var(--dock-h); }
+  .dock-bar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    height: var(--dock-h);
+    width: var(--dock-h);
+    display: flex;
+    align-items: stretch;
+    padding: 0;
+    border-radius: calc(var(--dock-h) / 2);
+    background: var(--surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.16);
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: width 0.42s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .dock[data-state="expanded"] .dock-bar {
+    padding: 4px calc(var(--dock-h) + 2px) 4px 8px;
+    width: calc(100vw - 2 * var(--dock-gap) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  }
+
+  .dock-item {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border-radius: 18px;
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: opacity 0.18s ease, transform 0.18s ease, color 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dock[data-state="expanded"] .dock-item {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(0.12s + var(--i) * 0.035s);
+  }
+  .dock-item.active { color: var(--accent); }
+  .dock-item:active { background: var(--tint); }
+  .dock-ic { position: relative; display: block; width: 24px; height: 24px; }
+  .dock-ic svg { width: 24px; height: 24px; }
+  .dock-badge {
+    position: absolute;
+    top: -5px;
+    left: 15px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--notif-bg);
+    color: #fff;
+    font-size: 0.66rem;
+    font-weight: 700;
+    line-height: 17px;
+    text-align: center;
+    box-shadow: 0 0 0 2px var(--surface);
+  }
+
+  /* ---------- 팅글: 눌렸다 튀어 오르며 살짝 흔들림 ---------- */
+  @keyframes dock-tingle {
+    0%   { transform: scale(1) rotate(0); }
+    18%  { transform: scale(0.86) rotate(0); }
+    42%  { transform: scale(1.1) rotate(-7deg); }
+    62%  { transform: scale(0.97) rotate(5deg); }
+    80%  { transform: scale(1.02) rotate(-2deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+  .dock-me.tingle { animation: dock-tingle 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+}
+
+/* 유리 바: 아이콘 뒤로 본문 글자가 비치지 않을 만큼만 투명하게 */
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  @media (max-width: 640px) {
+    .dock-bar { background: color-mix(in srgb, var(--surface) 86%, transparent); }
+  }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .dock-bar, .dock-item, .dock { transition: none; }
+  .dock[data-state="expanded"] .dock-item { transition-delay: 0s; }
+  .dock-me.tingle { animation: none; }
+}
