@@ -61,24 +61,27 @@
   }, { passive: false });
 
   // ---------- 터치: 손가락을 따라 내용이 살짝 끌려오고, 아래 점 게이지가 차오름 ----------
-  // 스피너(가는 막대 12개)가 하나씩 나타나 다 차면 빙글 돌며 톡 떨리고(+ 짧은 진동),
+  // Atlaskit 스피너를 응용한 고리: 끄는 만큼 호(arc)가 위에서부터 차오르고,
+  // 다 차면 호가 늘었다 줄며 빙글 도는 스피너로 바뀌며 톡 튑니다(+ 짧은 진동).
   // 손을 떼면 다음 섹션으로.
   // 다 차기 전에 떼면 제자리로 돌아갑니다.
   var NEED = 96;                       // 이만큼(px) 끌면 넘어감
-  var DOTS = 12;
+  var R = 14, C = 2 * Math.PI * R;     // 고리 반지름·둘레
   var gauge = document.createElement("div");
   gauge.className = "snap-gauge";
   gauge.setAttribute("aria-hidden", "true");
-  var dotsHtml = "";
-  for (var i = 0; i < DOTS; i++) dotsHtml += '<i style="--r:' + (i * 360 / DOTS) + 'deg;--k:' + i + '"></i>';
-  gauge.innerHTML = '<span class="snap-gauge-dots">' + dotsHtml + '</span>';
+  gauge.innerHTML =
+    '<svg class="snap-ring" viewBox="0 0 36 36" aria-hidden="true">' +
+      '<circle class="snap-ring-track" cx="18" cy="18" r="' + R + '"/>' +
+      '<circle class="snap-ring-arc" cx="18" cy="18" r="' + R + '" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + C.toFixed(2) + '"/>' +
+    '</svg>' +
+    '<svg class="snap-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>';
   document.body.appendChild(gauge);
-  var dots = gauge.querySelectorAll("i");
+  var arc = gauge.querySelector(".snap-ring-arc");
 
   var drag = null;
   function setGauge(p, dir) {
-    var lit = Math.round(p * DOTS);
-    for (var k = 0; k < DOTS; k++) dots[k].classList.toggle("on", k < lit);
+    arc.setAttribute("stroke-dashoffset", (C * (1 - p)).toFixed(2));
     gauge.classList.toggle("up", dir < 0);
     gauge.style.setProperty("--p", p.toFixed(3));
   }
