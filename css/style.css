@@ -5550,10 +5550,10 @@ select:focus-visible, textarea:focus-visible,
    각 섹션이 한 화면을 채우고, 조금만 내려도 다음 섹션에 딱 맞춰 멈춥니다.
    빠르게 쓸어도 한 번에 한 섹션씩(scroll-snap-stop: always).
    ================================================================ */
-html.home-snap {
-  scroll-snap-type: y mandatory;
-  scroll-padding-top: var(--snap-top, 64px);
-}
+/* 섹션 맞춤은 js/home-snap.js가 직접 계산해 옮깁니다.
+   브라우저 자체 맞춤(scroll-snap)을 같이 켜 두면 iOS Safari가 이동 뒤 자기 기준으로
+   한 번 더 맞추면서 상태 표시줄 영역만큼 어긋나, 앞 섹션이 위에 비쳤습니다. */
+html.home-snap { scroll-behavior: auto; }
 html.home-snap .snap-panel {
   scroll-snap-align: start;
   scroll-snap-stop: always;
