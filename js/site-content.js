@@ -121,6 +121,16 @@
     if (programs && cfg.hero.programs) programs.innerHTML = esc(cfg.hero.programs).replace(/\n/g, "<br />");
   }
 
+  // ----- 홈: 자주 묻는 질문 · 신청 받는 메일 -----
+  const faqList = document.getElementById("faq-list");
+  if (faqList && Array.isArray(cfg.faq)) {
+    faqList.innerHTML = cfg.faq.filter((f) => f && f.q).map((f) => `
+      <details class="faq-item">
+        <summary><span>${esc(f.q)}</span><i aria-hidden="true"></i></summary>
+        <div class="faq-a">${esc(f.a || "").replace(/\n/g, "<br />")}</div>
+      </details>`).join("");
+  }
+  if (cfg.apply) window.__applyCfg = cfg.apply;
   }  // apply(cfg) 끝
 
   apply(window.ContentStore.load());

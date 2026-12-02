@@ -234,14 +234,42 @@
             <label for="site-eyebrow">히어로 상단 라벨</label>
             <input type="text" id="site-eyebrow" />
           </div>
-          <div class="field">
-            <label for="site-title">히어로 제목</label>
-            <textarea id="site-title" rows="3"></textarea>
-            <div class="hint">줄바꿈은 그대로 반영되고, **텍스트** 로 감싸면 강조색(쪽빛)으로 표시됩니다.</div>
+          <div class="hint" style="margin:-4px 0 14px;">히어로 제목은 "<b>[연구 주제]</b> 연구하는 / <b>[수식어]</b> 임상가로 / 성장하는 곳" 형태이고, 두 자리가 굴러 바뀝니다.</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="site-topics">굴러 바뀌는 연구 주제</label>
+              <textarea id="site-topics" rows="5"></textarea>
+              <div class="hint">한 줄에 하나씩. 조사까지 함께 써 주세요 (예: 트라우마를).</div>
+            </div>
+            <div class="field">
+              <label for="site-traits">굴러 바뀌는 수식어</label>
+              <textarea id="site-traits" rows="5"></textarea>
+              <div class="hint">한 줄에 하나씩 (예: 따뜻한).</div>
+            </div>
           </div>
           <div class="field">
             <label for="site-desc">히어로 소개 문구</label>
             <textarea id="site-desc" rows="3"></textarea>
+          </div>
+          <div class="field">
+            <label for="site-programs">모집 과정</label>
+            <textarea id="site-programs" rows="2"></textarea>
+            <div class="hint">줄바꿈은 그대로 반영됩니다.</div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="site-prof-email">교수님 면담 신청을 받을 메일</label>
+              <input type="email" id="site-prof-email" />
+            </div>
+            <div class="field">
+              <label for="site-coffee-email">재학생 커피챗을 받을 메일</label>
+              <input type="email" id="site-coffee-email" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="site-faq">자주 묻는 질문</label>
+            <textarea id="site-faq" rows="12"></textarea>
+            <div class="hint">질문은 <b>Q.</b> 로 시작하고 다음 줄부터 답변을 씁니다. 질문과 질문 사이는 빈 줄로 띄워 주세요.</div>
           </div>
           <div class="form-actions">
             <button class="btn-sm" id="site-reset">기본값으로 되돌리기</button>

@@ -50,9 +50,17 @@
   // 안쪽에서 따로 스크롤되는 곳(카드 가로 넘기기, 열린 메뉴·모달)은 건드리지 않음
   var busy = function (t) { return html.classList.contains("nav-open") || document.querySelector(".modal-backdrop.open") || (t && t.closest && t.closest(".gnb, .dock")); };
 
+  // 섹션 안에 따로 스크롤되는 목록(.snap-scroll, 예: 자주 묻는 질문)이 그 방향으로 더 내려갈 수 있으면
+  // 섹션 넘기기 대신 목록을 스크롤합니다.
+  function innerCanScroll(t, dir) {
+    var el = t && t.closest && t.closest(".snap-scroll");
+    if (!el || el.scrollHeight <= el.clientHeight + 1) return false;
+    return dir > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0;
+  }
   var acc = 0, accT = 0;
   window.addEventListener("wheel", function (e) {
     if (e.ctrlKey || busy(e.target) || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (innerCanScroll(e.target, e.deltaY > 0 ? 1 : -1)) return;   // 목록 안에서 먼저 스크롤
     e.preventDefault();
     if (locked) return;
     acc += e.deltaY; clearTimeout(accT);
@@ -105,6 +113,8 @@
       if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
       drag.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
       if (drag.axis === "x") { drag = null; return; }
+      // 목록 안에서 스크롤할 수 있으면 이번 손짓은 목록에 양보
+      if (innerCanScroll(e.target, dy > 0 ? 1 : -1)) { drag = null; return; }
     }
     e.preventDefault();                      // 한 섹션씩 넘기기를 직접 처리
     var dir = dy > 0 ? 1 : -1;

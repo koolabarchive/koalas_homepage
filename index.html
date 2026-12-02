@@ -52,8 +52,8 @@
       </p>
       <p class="hero-programs">일반대학원 · 정신분석대학원<br />석사 · 박사 · 학석사연계과정</p>
       <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary">교수님 면담 신청</a>
-        <a href="#contact" class="btn btn-ghost">재학생 커피챗</a>
+        <a href="#contact" class="btn btn-primary" data-apply="prof">교수님 면담 신청</a>
+        <a href="#contact" class="btn btn-ghost" data-apply="coffee">재학생 커피챗</a>
       </div>
     </div>
   </section>
@@ -79,8 +79,8 @@
   <section class="section alt snap-panel home-research" style="padding-top: 60px;">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Research Areas</span>
-        <h2>주요 연구 분야</h2>
+        <span class="eyebrow">Research</span>
+        <h2>여기서 함께하는 연구</h2>
         <p>임상 현장의 질문에서 출발해, 측정 가능한 근거와 실천 가능한 개입으로 답합니다.</p>
       </div>
       <div class="grid grid-3" id="research-summary">
@@ -104,33 +104,128 @@
     </div>
   </section>
 
-  <!-- 최근 성과 -->
-  <section class="section snap-panel home-pubs">
+  <!-- 함께하는 사람들 -->
+  <section class="section snap-panel home-people">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Recent Publications</span>
-        <h2>최근 연구 성과</h2>
+        <span class="eyebrow">People</span>
+        <h2>함께 성장하는 사람들</h2>
+        <p>교수님과 대학원생이 함께 연구하고, 서로의 성장을 돕습니다.</p>
       </div>
-      <div class="pub-list" id="recent-pubs">
-        <span class="sr-only" role="status">불러오는 중…</span><div class="pub-item sk-row" aria-hidden="true"><span class="sk sk-year"></span><div><span class="sk sk-chip"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></div></div><div class="pub-item sk-row" aria-hidden="true"><span class="sk sk-year"></span><div><span class="sk sk-chip"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></div></div><div class="pub-item sk-row" aria-hidden="true"><span class="sk sk-year"></span><div><span class="sk sk-chip"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></div></div>
+      <div class="people-row" id="home-people"><span class="sr-only" role="status">불러오는 중…</span><div class="person sk-person-mini" aria-hidden="true"><span class="sk sk-avatar"></span><span class="sk sk-line"></span></div><div class="person sk-person-mini" aria-hidden="true"><span class="sk sk-avatar"></span><span class="sk sk-line"></span></div><div class="person sk-person-mini" aria-hidden="true"><span class="sk sk-avatar"></span><span class="sk sk-line"></span></div><div class="person sk-person-mini" aria-hidden="true"><span class="sk sk-avatar"></span><span class="sk sk-line"></span></div><div class="person sk-person-mini" aria-hidden="true"><span class="sk sk-avatar"></span><span class="sk sk-line"></span></div><div class="person sk-person-mini" aria-hidden="true"><span class="sk sk-avatar"></span><span class="sk sk-line"></span></div></div>
+      <p class="people-count" id="home-people-count"></p>
+      <div class="people-actions">
+        <a href="members.html" class="section-more">구성원 모두 보기 →</a>
+        <button type="button" class="btn btn-ghost btn-sm-pill" data-apply="coffee">재학생에게 물어보기</button>
       </div>
-      <a href="publications.html" class="section-more">전체 성과 보기 →</a>
     </div>
   </section>
 
-  <!-- 공지 -->
-  <section class="section alt snap-panel home-notices">
+  <!-- 자주 묻는 질문 -->
+  <section class="section alt snap-panel home-faq" id="faq">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Notice</span>
-        <h2>공지사항</h2>
+        <span class="eyebrow">FAQ</span>
+        <h2>자주 묻는 질문</h2>
       </div>
-      <div class="notice-list" id="recent-notices">
-        <span class="sr-only" role="status">불러오는 중…</span><div class="notice-item sk-row" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-date"></span></div><div class="notice-item sk-row" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-date"></span></div><div class="notice-item sk-row" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-date"></span></div>
-      </div>
-      <a href="notice.html" class="section-more">전체 공지 보기 →</a>
+      <div class="faq-list snap-scroll" id="faq-list"></div>
     </div>
   </section>
+
+  <!-- 먼저 이야기 나눠요 -->
+  <section class="section snap-panel home-contact" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Contact</span>
+        <h2>먼저 이야기 나눠요</h2>
+        <p>지원 전에 궁금한 것을 편하게 물어보세요.</p>
+      </div>
+      <div class="contact-cards">
+        <button type="button" class="contact-card" data-apply="prof">
+          <span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+          <span class="cc-body">
+            <strong>교수님 면담</strong>
+            <span>진학과 연구 방향을 교수님과 직접 이야기해요.</span>
+          </span>
+          <span class="cc-go" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="contact-card" data-apply="coffee">
+          <span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></span>
+          <span class="cc-body">
+            <strong>재학생 커피챗</strong>
+            <span>연구실 생활·수업·분위기를 재학생에게 편하게 물어보세요.</span>
+          </span>
+          <span class="cc-go" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 신청서 (면담 / 커피챗) — js/home-apply.js -->
+  <div class="modal-backdrop" id="apply-modal">
+    <div class="modal apply-modal" role="dialog" aria-modal="true" aria-labelledby="apply-title">
+      <form id="apply-form" novalidate>
+        <h3 id="apply-title">교수님 면담 신청</h3>
+        <p class="apply-sub" id="apply-sub">보내기를 누르면 메일 앱이 교수님께 보낼 메일을 채운 채 열려요.</p>
+        <div class="field-row">
+          <div class="field">
+            <label for="ap-name">이름</label>
+            <input type="text" id="ap-name" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="ap-email">답장 받을 이메일</label>
+            <input type="email" id="ap-email" autocomplete="email" inputmode="email" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="ap-now">지금 소속·학년</label>
+          <input type="text" id="ap-now" placeholder="예: ○○대 심리학과 4학년 / 상담센터 근무" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="ap-school">희망 대학원</label>
+            <select id="ap-school">
+              <option>일반대학원</option>
+              <option>정신분석대학원</option>
+              <option>아직 모르겠어요</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ap-course">희망 과정</label>
+            <select id="ap-course">
+              <option>석사</option>
+              <option>박사</option>
+              <option>학석사연계과정</option>
+              <option>아직 모르겠어요</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="ap-topic">관심 있는 연구 주제</label>
+          <input type="text" id="ap-topic" placeholder="예: 트라우마, 정서조절, AI 상담" />
+        </div>
+        <div class="field">
+          <label for="ap-msg" id="ap-msg-label">하고 싶은 이야기</label>
+          <textarea id="ap-msg" rows="4" placeholder="궁금한 점이나 면담에서 이야기하고 싶은 것을 자유롭게 적어 주세요."></textarea>
+        </div>
+        <div class="form-msg" id="apply-msg" role="alert"></div>
+        <div class="form-actions">
+          <button type="button" class="btn-sm" data-close>취소</button>
+          <button type="submit" class="btn-sm primary">메일로 보내기</button>
+        </div>
+      </form>
+      <div class="apply-done" id="apply-done" hidden>
+        <div class="apply-done-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+        <h3>메일 앱에서 보내기를 눌러 주세요</h3>
+        <p>받는 사람 <b id="apply-to"></b> 와 내용이 채워져 있어요.<br />메일 앱이 열리지 않았다면 아래 방법으로 보내 주세요.</p>
+        <div class="apply-alt">
+          <a class="btn-sm" id="apply-gmail" target="_blank" rel="noopener">Gmail로 보내기</a>
+          <button type="button" class="btn-sm" id="apply-copy">내용 복사</button>
+        </div>
+        <div class="form-actions"><button type="button" class="btn-sm primary" data-close>닫기</button></div>
+      </div>
+    </div>
+  </div>
 
   <!-- 푸터 -->
   <footer class="site-footer">
@@ -152,6 +247,7 @@
   <script src="js/main.js"></script>
   <script src="js/home-snap.js"></script>
   <script src="js/hero-roll.js"></script>
+  <script src="js/home-apply.js"></script>
   <script type="module" src="js/firebase-public.js"></script>
 </body>
 </html>

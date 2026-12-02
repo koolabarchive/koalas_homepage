@@ -4738,7 +4738,8 @@ select:focus-visible, textarea:focus-visible,
   /* ---------- 저장·취소 버튼 줄을 시트 아래에 고정 ----------
      긴 폼에서는 버튼이 화면 밖에 있어 끝까지 스크롤해야 했습니다.
      스크롤해도 버튼 줄은 항상 시트 바닥에 보입니다. */
-  .modal:not(.modal-split) > .form-actions {
+  .modal:not(.modal-split) > .form-actions,
+  .modal:not(.modal-split) > form > .form-actions {
     position: sticky;
     bottom: 0;
     z-index: 2;
@@ -4780,7 +4781,8 @@ select:focus-visible, textarea:focus-visible,
 @media (max-width: 640px) {
   .modal::after { display: none; }
   .modal, .modal.wide { background: var(--surface); }
-  .modal:not(.modal-split) > .form-actions { background: var(--surface); }
+  .modal:not(.modal-split) > .form-actions,
+  .modal:not(.modal-split) > form > .form-actions { background: var(--surface); }
   /* 시트는 화면 아래 가장자리에 붙으므로 위쪽 모서리만 둥글게 */
   .modal, .modal.wide { border-radius: 20px 20px 0 0; }
 }
@@ -5187,7 +5189,8 @@ select:focus-visible, textarea:focus-visible,
   @supports (height: 100dvh) {
     .modal, .modal.wide { max-height: calc(var(--vvh, 100dvh) - 24px); }
   }
-  .modal:not(.modal-split) > .form-actions {
+  .modal:not(.modal-split) > .form-actions,
+  .modal:not(.modal-split) > form > .form-actions {
     position: sticky;
     bottom: 0;
     z-index: 2;
@@ -5817,4 +5820,118 @@ html.home-snap .snap-return { transition: transform 0.38s cubic-bezier(0.34, 1.5
 @media (max-width: 640px) {
   .hero h1.hero-roll { font-size: clamp(1.7rem, 7.6vw, 2.2rem); }
   .hero p.hero-programs { margin: 14px auto 22px; font-size: 0.84rem; }
+}
+
+/* ================================================================
+   홈 (예비 지원자): 함께하는 사람들 · 자주 묻는 질문 · 먼저 이야기 나눠요
+   ================================================================ */
+/* 사람들: 얼굴 줄 */
+.people-row {
+  max-width: 820px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 12px;
+  margin-top: 4px;
+}
+.person { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; color: inherit; text-decoration: none; min-width: 0; }
+.person-face {
+  width: 76px; height: 76px; border-radius: 50%; overflow: hidden;
+  background: #f6f5f4; box-shadow: 0 0 0 1px var(--line-soft);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.person:hover .person-face { transform: translateY(-3px) scale(1.04); }
+.person-face img, .person-face .avatar-illust { display: block; width: 100%; height: 100%; object-fit: cover; }
+.person-name { margin-top: 6px; font-weight: 700; font-size: 0.95rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.person-role { font-size: 0.78rem; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sk-person-mini { gap: 8px; }
+.sk-person-mini .sk-avatar { width: 76px; height: 76px; margin: 0; }
+.sk-person-mini .sk-line { width: 60%; margin: 0 auto; }
+.people-count { margin: 20px 0 0; max-width: 820px; text-align: center; font-weight: 600; color: var(--ink-soft, var(--muted)); }
+.people-count:empty { display: none; }
+.people-actions { max-width: 820px; display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 18px; }
+.people-actions .section-more { margin: 0; }
+.btn-sm-pill { min-height: 40px; padding: 0 18px; font-size: 0.9rem; }
+
+/* 자주 묻는 질문: 펼쳐 보기 */
+.faq-list { max-width: 820px; margin: 0; border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 4px; cursor: pointer; list-style: none;
+  font-weight: 600; font-size: 1rem; line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary i { position: relative; flex: none; width: 14px; height: 14px; }
+.faq-item summary i::before, .faq-item summary i::after {
+  content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; border-radius: 2px; background: var(--muted);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.faq-item summary i::after { transform: rotate(90deg); }
+.faq-item[open] summary i::after { transform: rotate(0deg); }
+.faq-item[open] summary { color: var(--accent); }
+.faq-a { padding: 0 4px 18px; color: var(--ink-soft, var(--muted)); line-height: 1.75; font-size: 0.95rem; animation: faq-open 0.3s ease both; }
+@keyframes faq-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+/* 질문이 한 화면보다 길어지면 목록 안에서 스크롤 (홈 섹션 넘기기와 따로) */
+html.home-snap .faq-list.snap-scroll {
+  max-height: calc(100svh - var(--snap-top, 64px) - 230px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 먼저 이야기 나눠요: 두 갈래 카드 */
+.contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 820px; margin: 0; }
+.contact-card {
+  display: flex; align-items: center; gap: 16px; text-align: left;
+  padding: 22px 22px; border-radius: 20px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); cursor: pointer; font: inherit;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s, border-color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.contact-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08); border-color: var(--accent); }
+.contact-card:active { transform: scale(0.98); }
+.cc-ic { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--accent-bg, var(--accent)); color: var(--on-accent, #fff); }
+.contact-card[data-apply="coffee"] .cc-ic { background: var(--ink); color: var(--bg, #fff); }
+.cc-ic svg { width: 26px; height: 26px; }
+.cc-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cc-body strong { font-size: 1.08rem; }
+.cc-body span { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+.cc-go { margin-left: auto; font-size: 1.2rem; color: var(--muted); transition: transform 0.25s; }
+.contact-card:hover .cc-go { transform: translateX(4px); color: var(--accent); }
+
+/* 신청서 */
+.apply-modal { max-width: 560px; }
+.apply-modal h3 { margin-bottom: 6px; }
+.apply-sub { margin: 0 0 18px; font-size: 0.86rem; color: var(--muted); line-height: 1.6; }
+.apply-done { text-align: center; padding: 8px 0 0; }
+.apply-done-ic { width: 56px; height: 56px; margin: 0 auto 14px; display: grid; place-items: center; border-radius: 50%; background: var(--accent-bg, var(--accent)); color: var(--on-accent, #fff); animation: snap-tingle 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+.apply-done-ic svg { width: 28px; height: 28px; }
+.apply-done h3 { margin-bottom: 8px; }
+.apply-done p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin: 0 0 16px; word-break: keep-all; }
+.apply-done p b { color: var(--ink); }
+.apply-alt { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+.apply-alt .btn-sm { text-decoration: none; display: inline-flex; align-items: center; }
+
+@media (max-width: 640px) {
+  .people-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 8px; }
+  .person-face, .sk-person-mini .sk-avatar { width: 62px; height: 62px; }
+  .person-name { font-size: 0.86rem; }
+  .person-role { font-size: 0.72rem; }
+  .contact-cards { grid-template-columns: 1fr; gap: 12px; }
+  .contact-card { padding: 18px; }
+  .faq-item summary { padding: 14px 2px; font-size: 0.95rem; }
+  html.home-snap .faq-list.snap-scroll { max-height: calc(100svh - var(--snap-top, 64px) - 200px - var(--dock-h, 64px)); }
+}
+@media (max-width: 640px) and (max-height: 700px) {
+  html.home-snap .home-people .section-head p, html.home-snap .home-contact .section-head p { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-a, .apply-done-ic { animation: none; }
+}
+/* 아이폰 SE처럼 아주 짧은 화면: 얼굴은 한 줄, 히어로 소개는 두 줄 */
+@media (max-width: 640px) and (max-height: 620px) {
+  .people-row > .person:nth-child(n + 5) { display: none; }
+  html.home-snap .hero p:not(.hero-programs) { -webkit-line-clamp: 2; }
+  .hero p.hero-programs { margin: 10px auto 18px; }
 }
