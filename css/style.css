@@ -6413,3 +6413,45 @@ html.home-snap .home-research .rx-stage { flex: none; height: 320px; min-height:
     font-size: 0.98rem; font-weight: 600; letter-spacing: 0; color: var(--on-accent, #fff); background: var(--accent-bg, var(--accent));
   }
 }
+
+/* ---------- 휴대폰 메뉴: 하위 메뉴는 눌러서 아래로 펼침 ---------- */
+@media (max-width: 900px) {
+  .site-header .gnb.dm-show .gnb-caret { display: block; width: 14px; height: 10px; margin-left: 10px; color: var(--muted); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .site-header .gnb.dm-show .gnb-sub.expanded .gnb-caret { transform: rotate(180deg); }
+  .site-header .gnb.dm-show .gnb-sub-menu { display: none; flex-direction: column; flex-wrap: nowrap; gap: 0; padding: 0 10px 8px 12px; }
+  .site-header .gnb.dm-show .gnb-sub.expanded .gnb-sub-menu { display: flex; }
+  .site-header .gnb.dm-show .gnb-sub-menu a {
+    min-height: 42px; padding: 0 12px; border-radius: 12px; background: none;
+    border-left: 0; font-size: 1.02rem; font-weight: 600; color: var(--ink-soft, var(--muted));
+    animation: sub-rise 0.42s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  }
+  .site-header .gnb.dm-show .gnb-sub-menu a:nth-child(2) { animation-delay: 0.04s; }
+  .site-header .gnb.dm-show .gnb-sub-menu a:nth-child(3) { animation-delay: 0.08s; }
+  .site-header .gnb.dm-show .gnb-sub-menu a:nth-child(n + 4) { animation-delay: 0.12s; }
+  .site-header .gnb.dm-show .gnb-sub-menu a.active { background: none; color: var(--accent); }
+  .site-header .gnb.dm-show .gnb-sub-menu a:active { background: var(--tint); }
+  @keyframes sub-rise { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+  /* 다크 모드 + 언어 전환 한 줄 */
+  .site-header .gnb.dm-show .gnb-tools { display: flex; gap: 8px; margin: 8px 4px 0; }
+  .site-header .gnb.dm-show .gnb-tools .theme-toggle,
+  .site-header .gnb.dm-show .gnb-tools .lang-toggle { flex: 1 1 0; width: auto; margin: 0; min-width: 0; justify-content: center; }
+}
+/* 언어 전환 버튼 (다크 모드 버튼과 같은 모양) */
+.gnb-tools { display: inline-flex; align-items: center; gap: 6px; }
+.lang-toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 34px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: inherit; font-size: 0.82rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.lang-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.lang-toggle svg { width: 16px; height: 16px; flex: none; }
+@media (max-width: 900px) { .lang-toggle { min-height: 48px; font-size: 0.95rem; } }
+@media (prefers-reduced-motion: reduce) { .site-header .gnb.dm-show .gnb-sub-menu a { animation: none; } }
+
+/* English: 히어로는 "We study [trauma]"처럼 바뀌는 말이 뒤에 */
+html[lang="en"] .hero-roll .roll-line { flex-direction: row-reverse; }
+html[lang="en"] .hero h1.hero-roll { font-size: clamp(1.5rem, 6.4vw, 3rem); }
+@media (max-width: 900px) { html[lang="en"] .site-header .gnb.dm-show::before { content: "Menu"; } }

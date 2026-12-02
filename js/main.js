@@ -95,6 +95,12 @@
       const pad = (CLOSED - r.width) / 2;
       const top = Math.max(4, r.top - pad), right = Math.max(4, window.innerWidth - r.right - pad);
       gnb.classList.add("dm-show");
+      // 지금 페이지가 속한 묶음은 펼친 채로 시작
+      gnb.querySelectorAll(".gnb-sub").forEach((el) => {
+        const on = el.classList.contains("active-group");
+        el.classList.toggle("expanded", on);
+        el.firstElementChild.setAttribute("aria-expanded", String(on));
+      });
       gnb.style.top = top + "px";
       gnb.style.right = right + "px";
       const bigW = Math.min(320, window.innerWidth - right - 12);
@@ -119,6 +125,16 @@
     // 안전장치: 닫기 애니메이션이 어떤 이유로든 끝나지 못해도 1.2초 뒤엔 반드시 정리
     clearTimeout(closeGuard);
     if (!open) closeGuard = setTimeout(() => { if (!isOpen) cleanupMenu(); }, 1200);
+  }
+  // 내용 높이가 바뀌면(하위 메뉴 펼침/접힘) 패널 높이 스프링의 목표를 다시 잡음
+  function remeasureMenu() {
+    if (!isOpen) return;
+    const cur = gnb.style.height;
+    gnb.style.height = "auto";
+    const top = parseFloat(gnb.style.top) || 0;
+    H.t = Math.min(gnb.scrollHeight, window.innerHeight - top - 16);
+    gnb.style.height = cur;
+    kickMenu();
   }
   dim.addEventListener("click", () => setOpen(false));
   // 뒤로 가기 등으로 멈춰 있던 화면이 되살아나면 메뉴를 닫힌 상태로 초기화
@@ -151,6 +167,18 @@
 
   // 같은 페이지 내 이동(#앵커)이나 스크립트로 처리되는 링크에서도 메뉴가 닫히도록
   gnb.addEventListener("click", (e) => {
+    // 휴대폰 메뉴: 하위 메뉴가 있는 항목(소개·자료실 등)은 누르면 아래로 펼쳐지고 접힘
+    const parent = e.target.closest(".gnb-sub > a");
+    if (parent && mobileNav() && isOpen) {
+      e.preventDefault();
+      const sub = parent.parentElement;
+      const willOpen = !sub.classList.contains("expanded");
+      gnb.querySelectorAll(".gnb-sub.expanded").forEach((el) => { if (el !== sub) { el.classList.remove("expanded"); el.firstElementChild.setAttribute("aria-expanded", "false"); } });
+      sub.classList.toggle("expanded", willOpen);
+      parent.setAttribute("aria-expanded", String(willOpen));
+      remeasureMenu();
+      return;
+    }
     if (e.target.closest("a")) setOpen(false);
   });
 
@@ -218,18 +246,37 @@
   const gnb = document.querySelector(".gnb");
   if (!gnb) return;
 
+  // 다크 모드 + 언어 전환을 한 줄에
+  const tools = document.createElement("div");
+  tools.className = "gnb-tools";
+  gnb.appendChild(tools);
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "theme-toggle";
-  gnb.appendChild(btn);
+  tools.appendChild(btn);
+
+  // 언어 전환 (한국어 ⇄ English): 고른 언어를 기억하고 화면을 다시 그림 — 번역은 js/i18n.js
+  const en = document.documentElement.lang === "en";
+  const lang = document.createElement("button");
+  lang.type = "button";
+  lang.className = "lang-toggle";
+  lang.setAttribute("translate", "no");
+  lang.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.400 5.600 12 3Z"/></svg><span>' + (en ? "한국어" : "English") + "</span>";
+  lang.setAttribute("aria-label", en ? "한국어로 보기" : "View in English");
+  lang.addEventListener("click", () => {
+    try { localStorage.setItem("lang", en ? "ko" : "en"); } catch (e) {}
+    location.reload();
+  });
+  tools.appendChild(lang);
 
   function paint() {
     const cur = resolved();
-    const next = cur === "dark" ? "라이트" : "다크";
+    const isEn = document.documentElement.lang === "en";
+    const next = cur === "dark" ? (isEn ? "Light" : "라이트") : (isEn ? "Dark" : "다크");
     btn.innerHTML = ICON[cur];
-    btn.setAttribute("aria-label", next + " 모드로 전환");
-    btn.setAttribute("title", next + " 모드로 전환");
-    btn.dataset.label = next + " 모드";
+    btn.setAttribute("aria-label", isEn ? "Switch to " + next.toLowerCase() + " mode" : next + " 모드로 전환");
+    btn.setAttribute("title", isEn ? "Switch to " + next.toLowerCase() + " mode" : next + " 모드로 전환");
+    btn.dataset.label = isEn ? next + " mode" : next + " 모드";
   }
 
   btn.addEventListener("click", () => {
