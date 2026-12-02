@@ -33,6 +33,10 @@
     "학술지": "Journal", "학위논문": "Thesis", "포스터": "Poster", "출판": "Book", "학회발표": "Conference",
     "전체 성과 보기 →": "All publications →", "전체": "All", " 성과": " publications", " 보기 →": " →",
     "보기 →": "View →", "자세히 →": "Details →",
+    // 성과 페이지
+    "전체 성과": "All publications", "연도별 성과": "By year", "학술논문": "Journal articles", "저서": "Books",
+    "학회 · 포스터 발표": "Conference & posters", "편": "", "성과 없음": "None", "연구 성과": "Publications",
+    "이 분류의 성과가 아직 없습니다.": "Nothing in this category yet.",
     "면담": "Meeting", "이런 연구가 궁금하다면": "Curious about this research?",
     "교수님과 진학·연구 방향을 직접 이야기해 보세요.": "Talk with the professor about graduate study and research directions.",
     "교수님 면담 신청 ": "Request a meeting ", "교수님 면담 신청": "Request a meeting",
@@ -99,6 +103,9 @@
     [/^지금 (\d+)명이 함께 연구하고 있어요\.$/, "$1 people are doing research here now."],
     [/^(\d+)명의 졸업생이 이 연구실을 거쳐 갔어요\.$/, "$1 alumni have passed through this lab."],
     [/^(.+) 외 (\d+)명$/, "$1 +$2"],
+    [/^(\d+)편$/, "$1"],
+    [/^(\d+)년 · (\d+)편$/, "$1 · $2"],
+    [/^(.*) · 올해 (\d+)편$/, "$1 · $2 this year"],
   ];
 
   function tr(text) {

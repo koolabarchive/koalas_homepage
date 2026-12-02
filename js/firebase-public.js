@@ -328,15 +328,19 @@ if (isConfigured) {
         const pubs = await fetchVisiblePubs();
         if (pubs.length) {
           // 원문 파일 다운로드는 멤버 전용 (링크는 모두에게 표시)
-          pubList.innerHTML = pubs.map((p) => pubItemHtml(p, { showFile: isMember })).join("");
+          // 대시보드·연도별 묶음·분류 필터는 pubs-page.js가 그림 (없으면 예전처럼 한 줄 목록)
+          const itemHtml = (p) => pubItemHtml(p, { showFile: isMember });
+          if (window.__pubsPage) window.__pubsPage(pubs, itemHtml);
+          else pubList.innerHTML = pubs.map(itemHtml).join("");
           if (isMember) {
             const byId = Object.fromEntries(pubs.map((p) => [p.id, p]));
-            pubList.querySelectorAll("button[data-pubfile]").forEach((btn) => {
-              btn.addEventListener("click", () => {
-                const p = byId[btn.dataset.pubfile];
-                const f = p ? pubFilesOf(p)[Number(btn.dataset.fi || 0)] : null;
-                if (f) downloadStoredFile(db, "pubFiles", f, btn);
-              });
+            // 목록이 다시 그려져도 동작하도록 목록 상자에서 한 번만 받음
+            pubList.addEventListener("click", (e) => {
+              const btn = e.target.closest("button[data-pubfile]");
+              if (!btn) return;
+              const p = byId[btn.dataset.pubfile];
+              const f = p ? pubFilesOf(p)[Number(btn.dataset.fi || 0)] : null;
+              if (f) downloadStoredFile(db, "pubFiles", f, btn);
             });
           }
         }

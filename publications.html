@@ -41,13 +41,31 @@
   <section class="section">
     <div class="container">
 
-      <div class="pub-filter" role="tablist" aria-label="성과 유형 필터">
-        <button class="active" data-filter="all">전체</button>
-        <button data-filter="논문">학술논문</button>
-        <button data-filter="학위">학위논문</button>
-        <button data-filter="저서">저서</button>
-        <button data-filter="학회">학회발표</button>
-        <button data-filter="포스터">포스터</button>
+      <!-- 성과 대시보드: 요약 숫자 + 연도별 그래프 (js/pubs-page.js) -->
+      <div class="pub-dash viz-root" id="pub-dash" aria-busy="true">
+        <div class="pd-tiles" id="pd-tiles">
+          <div class="pd-tile sk-card" aria-hidden="true"><span class="sk sk-line short"></span><span class="sk sk-title"></span></div>
+          <div class="pd-tile sk-card" aria-hidden="true"><span class="sk sk-line short"></span><span class="sk sk-title"></span></div>
+          <div class="pd-tile sk-card" aria-hidden="true"><span class="sk sk-line short"></span><span class="sk sk-title"></span></div>
+          <div class="pd-tile sk-card" aria-hidden="true"><span class="sk sk-line short"></span><span class="sk sk-title"></span></div>
+        </div>
+        <figure class="pd-chart" id="pd-chart" hidden>
+          <figcaption><strong>연도별 성과</strong><span class="pd-legend" id="pd-legend"></span></figcaption>
+          <div class="pd-plot" id="pd-plot" role="img"></div>
+          <div class="pd-tip" id="pd-tip" hidden></div>
+        </figure>
+      </div>
+
+      <!-- 목록 머리: 개수 + 분류 필터(누르면 선택 목록) -->
+      <div class="pub-bar">
+        <h2 class="pub-bar-title">연도별 성과 <span id="pub-count"></span></h2>
+        <div class="pub-pick" id="pub-pick">
+          <button type="button" class="pub-pick-btn" id="pub-pick-btn" aria-haspopup="listbox" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+            <span id="pub-pick-label">전체</span>
+          </button>
+          <ul class="pub-pick-menu" id="pub-pick-menu" role="listbox" aria-label="성과 분류" hidden></ul>
+        </div>
       </div>
 
       <div class="pub-list" id="pub-list">
@@ -74,6 +92,7 @@
   <script src="js/content-store.js"></script>
   <script src="js/site-content.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/pubs-page.js"></script>
   <script type="module" src="js/firebase-public.js"></script>
 </body>
 </html>
