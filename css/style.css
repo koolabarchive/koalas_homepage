@@ -4547,3 +4547,144 @@ select:focus-visible, textarea:focus-visible,
   .section { padding: 48px 0; }
   .hero { padding: 72px 0 76px; }
 }
+
+
+/* ================================================================
+   모바일 1단계 — 모든 페이지 공통 뼈대
+   헤더 메뉴 버튼 · 펼친 메뉴의 위계 · 푸터 링크의 누를 수 있는 영역
+   기준: 누를 수 있는 것은 최소 44×44px (애플 휴먼 인터페이스 지침)
+   ================================================================ */
+
+/* ---------- 메뉴 버튼: 막대 3개 → 열리면 ✕ ---------- */
+.nav-toggle {
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;          /* 아이콘을 본문 오른쪽 끝선에 맞춤 */
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--ink);
+  font-size: 0;                 /* 남아 있을지 모를 글자 기호 숨김 */
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-toggle:active { background: var(--tint); }
+.nav-toggle-icon,
+.nav-toggle-icon > span,
+.nav-toggle-icon::before,
+.nav-toggle-icon::after {
+  display: block;
+  width: 20px;
+  height: 1.6px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.nav-toggle-icon {
+  position: relative;
+  background: transparent;
+}
+.nav-toggle-icon > span { position: absolute; top: 0; left: 0; transition: opacity 0.15s ease; }
+.nav-toggle-icon::before,
+.nav-toggle-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  transition: transform 0.22s ease;
+}
+.nav-toggle-icon::before { transform: translateY(-6.5px); }
+.nav-toggle-icon::after  { transform: translateY(6.5px); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon > span { opacity: 0; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::before { transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::after  { transform: rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) {
+  .nav-toggle-icon > span, .nav-toggle-icon::before, .nav-toggle-icon::after { transition: none; }
+}
+
+@media (max-width: 640px) {
+  .nav-toggle { display: inline-flex; }
+
+  /* ---------- 헤더 브랜드: 좁은 화면에서 한 줄로 줄여 메뉴 버튼과 겹치지 않게 ---------- */
+  .header-inner { gap: 12px; }
+  .brand { min-width: 0; }
+  .brand-name { min-width: 0; }
+  .brand-name small {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ---------- 펼친 메뉴: 헤더 바로 아래, 화면 높이 안에서 스크롤 ---------- */
+  .gnb {
+    top: 100%;
+    padding: 8px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+    max-height: calc(100vh - 61px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  @supports (max-height: 100dvh) {
+    .gnb { max-height: calc(100dvh - 61px); }
+  }
+  html.nav-open, html.nav-open body { overflow: hidden; }
+
+  /* 위계: 주메뉴는 진하고 굵게, 하위메뉴는 들여쓰고 한 단계 가볍게.
+     (이전에는 주메뉴가 회색이라 하위메뉴보다 흐려 보였습니다) */
+  .gnb > a,
+  .gnb-sub > a {
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    padding: 0 4px;
+    border-radius: 0;
+    font-size: 1.06rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: none;
+  }
+  .gnb > a + a,
+  .gnb > a + .gnb-sub,
+  .gnb-sub + a,
+  .gnb-sub + .gnb-sub { border-top: 1px solid var(--line-soft); }
+  .gnb > a:hover, .gnb-sub > a:hover { background: none; color: var(--ink); }
+  .gnb > a.active, .gnb-sub > a.active { color: var(--accent); }
+
+  .gnb-sub-menu { padding: 0 0 8px 14px; }
+  .gnb-sub-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+    font-size: 0.98rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .gnb-sub-menu a:hover { background: none; color: var(--ink); }
+  .gnb-sub-menu a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+
+  /* 로그인 버튼·다크 모드·멤버 메뉴도 44px 이상 */
+  .gnb .btn-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin-top: 16px;
+    font-size: 1rem;
+  }
+  .theme-toggle { min-height: 48px; border-radius: var(--radius-pill); }
+  .gnb-dropdown a { display: flex; align-items: center; min-height: 44px; }
+
+  /* ---------- 푸터: 세로로 쌓고 링크 누를 영역 확보 ---------- */
+  .site-footer { padding: 36px 0 calc(32px + env(safe-area-inset-bottom, 0px)); }
+  .footer-inner { flex-direction: column; gap: 18px; }
+  .footer-inner .f-links { gap: 4px; flex-wrap: wrap; margin-left: -12px; }
+  .footer-inner .f-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 0.92rem;
+  }
+}
