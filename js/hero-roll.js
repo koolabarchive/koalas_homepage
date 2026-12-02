@@ -18,6 +18,18 @@
     topics: read("topics", ["트라우마를", "우울과 불안을", "정서조절을", "인지행동치료를", "AI 상담을"]),
     traits: read("traits", ["따뜻한", "근거 있는", "성찰하는", "단단한", "호기심 많은"]),
   };
+  // English: "We study [trauma] / and grow as [warm] / clinicians" (바뀌는 말이 뒤에 옴 — CSS가 순서를 뒤집음)
+  var en = window.__lang === "en";
+  if (en) {
+    lists = {
+      topics: ["trauma", "depression & anxiety", "emotion regulation", "CBT", "AI counseling"],
+      traits: ["warm", "evidence-based", "reflective", "grounded", "curious"],
+    };
+    var leads = h1.querySelectorAll(".roll-lead");
+    if (leads[0]) leads[0].textContent = "We study";
+    if (leads[1]) leads[1].textContent = "and grow as";
+    if (leads[2]) leads[2].textContent = "clinicians";
+  }
 
   // ---------- 스프링 ----------
   var S = function (x, k, c) { return { x: x, v: 0, t: x, k: k, c: c }; };
@@ -64,7 +76,7 @@
 
   function label() {
     var a = lists.topics[slots[0] ? slots[0].i : 0], b = lists.traits[slots[1] ? slots[1].i : 0];
-    h1.setAttribute("aria-label", a + " 연구하는 " + b + " 임상가로 성장하는 곳");
+    h1.setAttribute("aria-label", en ? "We study " + a + " and grow as " + b + " clinicians" : a + " 연구하는 " + b + " 임상가로 성장하는 곳");
   }
 
   // 처음: HTML에 미리 써 둔 글자를 지우고 첫 단어로 시작
