@@ -11,10 +11,18 @@
   // 상단 바 높이만큼 비워서 섹션 머리가 가려지지 않게
   // 섹션 높이 = 지금 실제로 보이는 화면 높이 - 상단 바 (iOS 툴바가 접히고 펼쳐져도 꼭 맞게)
   var lastIndex = 0;
+  // iOS Safari는 아래 툴바가 내용 위에 떠 있어도 innerHeight를 툴바만큼 짧게 알려 줍니다.
+  // 그 값으로 섹션 높이를 잡으면 섹션이 실제 화면보다 짧아져 앞 섹션이 위에 비칩니다.
+  // 그래서 툴바가 접혔을 때의 큰 화면 높이(100lvh)와 innerHeight 중 큰 값을 씁니다.
+  // (lvh는 스크롤 중 툴바가 움직여도 변하지 않아 섹션 높이가 들썩이지 않습니다)
+  var probe = document.createElement("div");
+  probe.setAttribute("aria-hidden", "true");
+  probe.style.cssText = "position:fixed;left:-9999px;top:0;width:1px;height:100vh;height:100lvh;visibility:hidden;pointer-events:none;";
+  document.body.appendChild(probe);
   function measure() {
     var top = header ? header.offsetHeight : 0;
-    var vh = window.innerHeight;
     if (window.visualViewport && window.visualViewport.scale > 1.01) return;   // 확대 중에는 그대로
+    var vh = Math.max(window.innerHeight, probe.offsetHeight || 0);
     html.style.setProperty("--snap-top", top + "px");
     html.style.setProperty("--snap-h", Math.round(vh - top) + "px");
   }

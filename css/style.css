@@ -5558,7 +5558,7 @@ html.home-snap .snap-panel {
   scroll-snap-align: start;
   scroll-snap-stop: always;
   box-sizing: border-box;
-  min-height: var(--snap-h, calc(100svh - var(--snap-top, 64px)));
+  min-height: var(--snap-h, calc(100lvh - var(--snap-top, 64px)));
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -5874,7 +5874,7 @@ html.home-snap .snap-return { transition: transform 0.38s cubic-bezier(0.34, 1.5
 @keyframes faq-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 /* 질문이 한 화면보다 길어지면 목록 안에서 스크롤 (홈 섹션 넘기기와 따로) */
 /* FAQ 섹션은 딱 한 화면 높이: 내용은 가운데, 목록이 넘칠 때만 목록 안에서 스크롤 */
-html.home-snap .home-faq { height: var(--snap-h, calc(100svh - var(--snap-top, 64px))); overflow: hidden; }
+html.home-snap .home-faq { height: var(--snap-h, calc(100lvh - var(--snap-top, 64px))); overflow: hidden; }
 html.home-snap .home-faq > .container { display: flex; flex-direction: column; min-height: 0; max-height: 100%; }
 html.home-snap .faq-list.snap-scroll {
   flex: 0 1 auto;
