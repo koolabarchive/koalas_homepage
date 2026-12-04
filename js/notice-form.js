@@ -10,6 +10,7 @@ import {
   createDropdown, createDatePicker, setupScopeToggle, setupMarkdownPreview,
   attachHelpTip, BADGE_OPTIONS, esc, fmtSize,
 } from "./notice-ui.js";
+import { openComposer, blocksToMarkdown } from "./notice-composer.js";
 // 첨부 칩은 notice-ui로 옮겼습니다. 기존 사용처 호환을 위해 재수출합니다.
 export { attachmentChips } from "./notice-ui.js";
 
@@ -99,6 +100,25 @@ export async function deleteNoticeAttachments(db, atts) {
   for (const a of atts || []) {
     try { await deleteNoticeFile(db, a.fileId); } catch (_) { /* 이미 삭제 등 무시 */ }
   }
+}
+
+// ---------- 본문에 넣은 첨부 사진 채우기 ----------
+// 마크다운의 ![이름](att:파일아이디)는 주소 없는 <img data-att-id>로 그려집니다.
+// 여기서 파일을 불러와 주소를 채웁니다. 한 번 불러온 사진은 기억해 다시 그릴 때 깜빡이지 않습니다.
+const inlineCache = new Map();   // fileId → Promise<objectURL>
+export function hydrateInlineImages(db, box, atts) {
+  const byId = {};
+  (atts || []).forEach((a) => { byId[a.fileId] = a; });
+  box.querySelectorAll("img[data-att-id]:not([src])").forEach((img) => {
+    const att = byId[img.dataset.attId];
+    if (!att) { img.remove(); return; }
+    if (!inlineCache.has(att.fileId)) {
+      inlineCache.set(att.fileId, loadNoticeBlob(db, att).then((b) => URL.createObjectURL(b)));
+    }
+    inlineCache.get(att.fileId)
+      .then((u) => { img.src = u; })
+      .catch(() => { inlineCache.delete(att.fileId); img.classList.add("failed"); img.alt = "사진을 불러오지 못했습니다"; });
+  });
 }
 
 // ---------- 첨부 이벤트 (게시판·상세 공용) ----------
@@ -213,7 +233,53 @@ export function initNoticeEditor(db, getMe, opts = {}) {
     });
   }
 
+  // 휴대폰: 전체화면 글쓰기 (사진을 본문 사이에 넣고 순서를 바꿀 수 있음)
+  const isPhone = () => window.matchMedia("(max-width: 760px)").matches;
+  function openMobile(post) {
+    openComposer({
+      post, me: getMe(), noun, badges: BADGE_OPTIONS,
+      loadBlob: (att) => loadNoticeBlob(db, att),
+      onSave: async (d, progress) => {
+        const me = getMe();
+        const news = d.blocks.filter((b) => b.type === "image" && b.file).length + d.files.length;
+        let n = 0;
+        const up = async (file) => { progress(`올리는 중 ${++n}/${news}`); return uploadNoticeFile(db, me.uid, file, d.scope); };
+        // 1) 본문 사진(순서대로) → 2) 새 파일
+        for (const b of d.blocks) if (b.type === "image" && b.file) { b.att = await up(b.file); delete b.file; }
+        const images = d.blocks.filter((b) => b.type === "image").map((b) => b.att);
+        const uploaded = [];
+        for (const f of d.files) uploaded.push(await up(f));
+        const attachments = [...images, ...d.keptFiles, ...uploaded];
+        // 3) 수정: 빠진 기존 첨부 삭제, 공개 범위가 바뀌면 남은 첨부도 맞춤
+        if (post) {
+          const keep = new Set(attachments.map((a) => a.fileId));
+          await deleteNoticeAttachments(db, (post.attachments || []).filter((a) => !keep.has(a.fileId)));
+          if (post.scope !== d.scope) {
+            for (const a of attachments) { try { await updateDoc(doc(db, "noticeFiles", a.fileId), { scope: d.scope }); } catch (_) {} }
+          }
+        }
+        progress("저장 중…");
+        const data = {
+          title: d.title,
+          date: isoToDot(d.date) || isoToDot(todayIso()),
+          scope: d.scope,
+          badge: d.badge,
+          content: blocksToMarkdown(d.blocks, (b) => b.att.fileId),
+          attachments,
+          authorName: d.authorName || me?.name || "",
+          authorUid: post ? (post.authorUid || me.uid) : me.uid,
+          slider: d.slider,
+          updatedAt: serverTimestamp(),
+        };
+        if (opts.pageId) data.pageId = opts.pageId;
+        if (post) await updateDoc(doc(db, "posts", post.id), data);
+        else await addDoc(collection(db, "posts"), { ...data, createdAt: serverTimestamp() });
+      },
+    });
+  }
+
   function open(post) {
+    if (isPhone()) return openMobile(post);
     const me = getMe();
     editing = post || null;
     keptAtts = post ? [...(post.attachments || [])] : [];
