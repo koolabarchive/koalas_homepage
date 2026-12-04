@@ -56,6 +56,7 @@ export function buildNoticeList(posts) {
   </div>`).join("");
 }
 
+const IC_PEN = '<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>';
 // 상세: 본문(마크다운) + 첨부 + (관리자) 수정·삭제 + 하단 다른 공지 5개 + 목록 버튼
 export function buildNoticeDetail(p, others, { isAdmin = false } = {}) {
   return `
@@ -83,8 +84,8 @@ export function buildNoticeDetail(p, others, { isAdmin = false } = {}) {
     ${p.content ? `<div class="nd-body md-body">${renderMarkdown(p.content)}</div>` : ""}
     ${attachmentChips(p.attachments, p.id, inlineAttIds(p.content))}
     ${isAdmin ? `<div class="nd-actions">
-      <button class="btn-sm" data-edit="${p.id}">수정</button>
-      <button class="btn-sm danger" data-del="${p.id}">삭제</button>
+      <button class="btn-edit-ghost" data-edit="${p.id}">${IC_PEN} 수정</button>
+      <button class="btn-edit-ghost danger" data-del="${p.id}">삭제</button>
     </div>` : ""}
   </article>
   ${others.length ? `<section class="nd-more">
