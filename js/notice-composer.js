@@ -119,9 +119,14 @@ export function openComposer({ post = null, me = null, noun = "공지", badges =
     <div class="cmp-scroll">
       <div class="cmp-chips">
         <button type="button" class="cmp-chip" data-act="scope"></button>
-        <button type="button" class="cmp-chip" data-act="badge"></button>
       </div>
-      <textarea class="cmp-title" rows="1" placeholder="제목" aria-label="제목"></textarea>
+      <div class="cmp-title-row">
+        <div class="cmp-badge">
+          <button type="button" class="cmp-badge-btn" data-act="badge" aria-haspopup="listbox" aria-expanded="false"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <ul class="cmp-badge-menu" role="listbox" aria-label="말머리" hidden></ul>
+        </div>
+        <textarea class="cmp-title" rows="1" placeholder="제목" aria-label="제목"></textarea>
+      </div>
       <div class="cmp-blocks"></div>
       <div class="cmp-files"></div>
       <p class="cmp-msg" role="status"></p>
@@ -172,7 +177,7 @@ export function openComposer({ post = null, me = null, noun = "공지", badges =
     sc.innerHTML = (st.scope === "member" ? IC.lock + "멤버 전용" : IC.lockOpen + "전체공개");
     sc.classList.toggle("on", st.scope === "member");
     sc.setAttribute("aria-pressed", String(st.scope === "member"));
-    bd.textContent = st.badge ? "말머리 · " + st.badge : "말머리";
+    bd.firstElementChild.textContent = st.badge || "말머리";
     bd.classList.toggle("on", !!st.badge);
   }
   function renderBlocks() {
@@ -317,13 +322,20 @@ export function openComposer({ post = null, me = null, noun = "공지", badges =
         }
       });
   }
-  function badgeMenu() {
-    openSheet(
-      `<p class="cmp-sheet-title">말머리</p>` +
-      [""].concat(badges).map((v) => `<button type="button" data-v="${esc(v)}"${v === st.badge ? ' class="sel"' : ""}>${v ? esc(v) : "없음"}</button>`).join("") +
-      `<button type="button" data-v="__cancel">취소</button>`,
-      (v) => { closeSheet(); if (v !== "__cancel") { st.badge = v; touch(); renderChips(); } });
+  // 말머리: 제목 앞 버튼을 누르면 바로 아래로 목록이 펼쳐짐
+  const badgeList = q(".cmp-badge-menu");
+  function badgeMenu(open) {
+    const show = open ?? badgeList.hidden;
+    if (show) {
+      badgeList.innerHTML = [""].concat(badges).map((v) => `<li role="option" tabindex="0" data-v="${esc(v)}" aria-selected="${v === st.badge}">${v ? esc(v) : "없음"}</li>`).join("");
+    }
+    badgeList.hidden = !show;
+    q('[data-act="badge"]').setAttribute("aria-expanded", String(show));
   }
+  const pickBadge = (li) => { st.badge = li.dataset.v; touch(); renderChips(); badgeMenu(false); };
+  badgeList.addEventListener("click", (e) => { const li = e.target.closest("li"); if (li) pickBadge(li); });
+  badgeList.addEventListener("keydown", (e) => { const li = e.target.closest("li"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pickBadge(li); } else if (e.key === "Escape") badgeMenu(false); });
+  root.addEventListener("pointerdown", (e) => { if (!badgeList.hidden && !e.target.closest(".cmp-badge")) badgeMenu(false); });
   function settingsMenu() {
     openSheet(
       `<p class="cmp-sheet-title">글쓰기 설정</p>
