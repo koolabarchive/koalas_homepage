@@ -72,7 +72,7 @@
     W.x = W.t = fullW;
     state = "load";
     btn.classList.add("lf-loading");
-    T.t = 0; W.t = 54; P.t = 1;
+    T.t = 0; W.t = btn.offsetHeight || 54; P.t = 1;   // 버튼 높이만큼의 원으로
     kick();
   }
   function endLoad() {            // 실패·안내: 원래 버튼으로
@@ -293,10 +293,23 @@
 
   // 키보드가 올라오면 버튼이 그 위에 오도록 보이는 높이에 맞춤
   var vv = window.visualViewport;
+  // 키보드가 떠 있으면(입력칸에 커서 + 터치 기기, 또는 보이는 높이가 크게 줄었을 때) 화면을 압축:
+  // 닫기 줄·링크를 숨기고 제목을 줄여서, 입력칸과 버튼이 키보드 위에 함께 보이게 합니다.
+  var coarse = window.matchMedia("(pointer: coarse)").matches;
   var fit = function () {
-    html.style.setProperty("--lf-h", (vv ? vv.height : window.innerHeight) + "px");
+    var h = vv ? vv.height : window.innerHeight;
+    html.style.setProperty("--lf-h", h + "px");
     html.style.setProperty("--lf-top", (vv ? vv.offsetTop : 0) + "px");
+    var a = document.activeElement;
+    var isField = function (el) { return !!(el && wrap.contains(el) && (el.tagName === "INPUT" || el.tagName === "TEXTAREA")); };
+    var shrunk = vv ? window.innerHeight - vv.height > 120 : false;
+    // 입력칸에 들어가면 압축, 커서가 로그인 화면 밖으로 완전히 나가면 해제.
+    // (버튼을 누르는 순간 화면이 다시 펴져 탭이 빗나가지 않도록, 화면 안에서 옮겨 다니는 동안은 유지)
+    if ((isField(a) && coarse) || shrunk) html.classList.add("lf-kb");
+    else if (!a || !wrap.contains(a)) html.classList.remove("lf-kb");
   };
+  wrap.addEventListener("focusin", fit);
+  wrap.addEventListener("focusout", function (e) { if (e.relatedTarget && wrap.contains(e.relatedTarget)) return; setTimeout(fit, 120); });
   if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
   window.addEventListener("resize", fit);
   fit();

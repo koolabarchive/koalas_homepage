@@ -7234,3 +7234,24 @@ html.composer-open .dock { display: none !important; }
   html.login-immersive #signup-panel .auth-links a.primary { min-height: 54px; background: var(--accent-bg); color: #fff; font-weight: 700; font-size: 1.02rem; }
   @keyframes sg-in { from { opacity: 0; transform: translateX(26px); } }
 }
+
+/* 몰입형 로그인·가입: 키보드가 떠 있을 때는 압축해서 입력칸과 버튼이 키보드 위에 함께 보이게 */
+@media (max-width: 760px) {
+  html.login-immersive.lf-kb .lf-top { display: none; }
+  html.login-immersive.lf-kb #login-panel, html.login-immersive.lf-kb #signup-panel { padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 10px; }
+  html.login-immersive.lf-kb #login-panel h1, html.login-immersive.lf-kb #signup-panel h1 { font-size: 1.2rem; margin-bottom: 2px; animation: none; }
+  html.login-immersive.lf-kb #login-panel .auth-sub, html.login-immersive.lf-kb #signup-panel .auth-sub { margin-bottom: 12px; font-size: 0.9rem; min-height: 0; animation: none; }
+  html.login-immersive.lf-kb .auth-card .field { margin-bottom: 10px; animation: none; }
+  html.login-immersive.lf-kb .auth-card .field label { margin-bottom: 4px; font-size: 0.82rem; }
+  html.login-immersive.lf-kb .auth-card .field input, html.login-immersive.lf-kb .auth-card .field select { min-height: 48px; }
+  html.login-immersive.lf-kb .auth-links { margin-top: 6px; }
+  html.login-immersive.lf-kb .auth-card .form-msg { margin-bottom: 8px; padding-block: 8px; font-size: 0.84rem; }
+  /* 비밀번호 단계: 이메일은 한 줄로 접어 둠 */
+  html.login-immersive.lf-kb #login-panel[data-step="password"] .field:not(.lf-pw) label { display: none; }
+  html.login-immersive.lf-kb #login-panel[data-step="password"] .field:not(.lf-pw) input { min-height: 38px; padding: 0 12px; border-color: transparent; background: var(--bg-subtle); color: var(--muted); font-size: 16px !important; }
+  html.login-immersive.lf-kb #btn-login { height: 50px; min-height: 50px; }
+  /* 가입: 진행 표시는 점만 */
+  html.login-immersive.lf-kb .sp { margin-bottom: 12px; }
+  html.login-immersive.lf-kb .sp-names { display: none; }
+  html.login-immersive.lf-kb .sg-act .sg-back, html.login-immersive.lf-kb .sg-act #btn-signup { min-height: 50px; }
+}
