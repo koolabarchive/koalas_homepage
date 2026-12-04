@@ -7150,3 +7150,57 @@ html.composer-open .dock { display: none !important; }
   html:has(.auth-wrap) .dock { display: none !important; }
   html:has(.auth-wrap) body { padding-bottom: 0 !important; }
 }
+
+/* ================================================================
+   몰입형 로그인 (모바일, js/login-flow.js) — 스크롤 없는 한 화면, 단계별 입력
+   ================================================================ */
+.lf-top, .lf-ring { display: none; }
+@media (max-width: 760px) {
+  html.login-immersive .site-header, html.login-immersive .menu-dim { display: none !important; }
+  html.login-immersive:not(.lf-signup), html.login-immersive:not(.lf-signup) body { overflow: hidden; height: 100%; }
+  html.login-immersive .auth-wrap { flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 0 24px; }
+  html.login-immersive:not(.lf-signup) .auth-wrap { position: fixed; left: 0; right: 0; top: var(--lf-top, 0px); height: var(--lf-h, 100dvh); min-height: 0; background: var(--bg); }
+  html.login-immersive.lf-signup .auth-wrap { min-height: 100dvh; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+  html.login-immersive .lf-top { display: flex; align-items: center; flex: none; height: calc(56px + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); margin-inline: -10px; }
+  .lf-close { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--ink); }
+  .lf-close:active { background: var(--bg-subtle); }
+  .lf-close svg { width: 22px; height: 22px; }
+  html.login-immersive:not(.lf-signup) .auth-card { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  html.login-immersive:not(.lf-signup) .auth-notice { display: none; }
+  html.login-immersive #login-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-top: 14px; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  html.login-immersive #login-panel[style*="none"] { display: none; }
+  html.login-immersive #login-panel h1 { font-size: 1.8rem; animation: lf-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  html.login-immersive #login-panel .auth-sub { margin-bottom: 22px; font-size: 1rem; animation: lf-in 0.5s 0.06s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  html.login-immersive #login-panel .field { flex: none; animation: lf-in 0.5s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  /* 비밀번호 칸: 이메일 단계에서는 접혀 있다가 아래에서 올라옴 */
+  html.login-immersive #login-panel .lf-pw { animation: none; overflow: hidden; max-height: 110px; opacity: 1; transform: none; transition: max-height 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease 0.08s, transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1), margin 0.42s ease; }
+  html.login-immersive #login-panel[data-step="email"] .lf-pw { max-height: 0; margin-bottom: 0; opacity: 0; transform: translateY(26px); pointer-events: none; }
+  /* 입력칸 바로 아래에 안내 → 버튼 → 링크 (키보드 위에 보이도록 위쪽에 모음) */
+  html.login-immersive #login-panel .form-msg { order: 3; margin: 0 0 12px; text-align: center; }
+  html.login-immersive #login-panel:has(.lf-loading) .form-msg { visibility: hidden; }
+  html.login-immersive #login-panel #btn-login { order: 4; flex: none; margin: 0 auto; }
+  html.login-immersive #login-panel .auth-links { order: 5; margin-top: 12px; }
+  html.login-immersive #login-panel .auth-links a { min-height: 44px; border: 0; color: var(--muted); font-weight: 500; font-size: 0.9rem; }
+  /* 로그인 버튼: 누르면 동그랗게 줄며 고리가 돎 */
+  html.login-immersive #btn-login { position: relative; display: grid; place-items: center; width: 100%; padding: 0; overflow: hidden; transition: width 0.42s cubic-bezier(0.34, 1.3, 0.64, 1), background 0.25s ease, transform 0.12s ease; }
+  html.login-immersive #btn-login:active { transform: scale(0.97); }
+  html.login-immersive #btn-login .lf-label { grid-area: 1 / 1; transition: opacity 0.16s ease, transform 0.25s ease; }
+  html.login-immersive #btn-login .lf-ring { grid-area: 1 / 1; display: block; width: 26px; height: 26px; opacity: 0; transform: scale(0.5); transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  html.login-immersive #btn-login .lf-ring svg { width: 100%; height: 100%; display: block; }
+  html.login-immersive #btn-login.lf-loading { width: 54px; pointer-events: none; }
+  html.login-immersive #btn-login.lf-loading .lf-label { opacity: 0; transform: scale(0.8); }
+  html.login-immersive #btn-login.lf-loading .lf-ring { opacity: 1; transform: none; }
+  .lf-spin { transform-origin: 12px 12px; animation: lf-rot 0.8s linear infinite; }
+  .lf-check { stroke-dasharray: 20; stroke-dashoffset: 20; }
+  #btn-login.lf-done .lf-spin { opacity: 0; transition: opacity 0.15s ease; }
+  #btn-login.lf-done .lf-check { stroke-dashoffset: 0; transition: stroke-dashoffset 0.32s ease 0.1s; }
+  #btn-login.lf-done { animation: lf-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .lf-shake { animation: lf-shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) !important; }
+  /* 성공: 버튼에서 퍼지는 원 */
+  .lf-burst { position: fixed; z-index: 500; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: var(--accent-bg); transform: scale(1); opacity: 0; pointer-events: none; transition: transform 0.56s cubic-bezier(0.6, 0, 0.3, 1), opacity 0.1s linear; }
+  .lf-burst.go { opacity: 1; transform: scale(46); }
+  @keyframes lf-in { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes lf-rot { to { transform: rotate(360deg); } }
+  @keyframes lf-pop { 40% { transform: scale(1.14); } }
+  @keyframes lf-shake { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-7px); } 40%, 60% { transform: translateX(7px); } }
+}
