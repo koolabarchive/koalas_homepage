@@ -6761,3 +6761,17 @@ html.composer-open .dock { display: none !important; }
 .cmp-field { min-width: 0; }
 .cmp-field input[type="text"], .cmp-field input[type="date"] { display: block; box-sizing: border-box; min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; text-align: left; line-height: 44px; }
 .cmp-field input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+
+/* 글쓰기: 말머리는 제목 앞 드롭다운 */
+.cmp-title-row { display: flex; align-items: flex-start; gap: 10px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line-soft); }
+.cmp-title-row .cmp-title { flex: 1; min-width: 0; padding: 4px 0 0 !important; margin: 0; border: 0 !important; }
+.cmp-badge { position: relative; flex: none; }
+.cmp-badge-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 8px 0 12px; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--surface); color: var(--muted); font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+.cmp-badge-btn svg { width: 15px; height: 15px; transition: transform 0.2s ease; }
+.cmp-badge-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.cmp-badge-btn.on { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 40%, var(--line-soft)); }
+.cmp-badge-menu { position: absolute; left: 0; top: calc(100% + 6px); z-index: 6; min-width: 132px; margin: 0; padding: 6px; list-style: none; border: 1px solid var(--line-soft); border-radius: 16px; background: var(--surface); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18); animation: pick-in 0.16s ease; }
+.cmp-badge-menu[hidden] { display: none; }
+.cmp-badge-menu li { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 0.96rem; cursor: pointer; }
+.cmp-badge-menu li[aria-selected="true"] { color: var(--accent); font-weight: 700; background: var(--accent-soft); }
+.cmp.ordering .cmp-title-row { display: none; }
