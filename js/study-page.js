@@ -563,7 +563,7 @@ if (isConfigured) {
           <div class="b-detail"${open ? "" : " hidden"}>
             ${p.content ? `<div class="b-body">${esc(p.content)}</div>` : ""}
             ${attachmentChips(p.attachments, p.id)}
-            ${canDelete ? `<div class="b-actions"><button class="btn-sm danger" data-post-del="${p.id}">삭제</button></div>` : ""}
+            ${canDelete ? `<div class="b-actions"><button class="btn-edit-ghost danger" data-post-del="${p.id}">삭제</button></div>` : ""}
           </div>
         </div>`;
       }).join("");
@@ -671,7 +671,7 @@ if (isConfigured) {
             ${m.note ? `<div class="b-body">${esc(m.note)}</div>` : ""}
             ${m.link ? `<div class="b-body"><a class="link-chip" href="${esc(m.link)}" target="_blank" rel="noopener noreferrer" style="color:var(--indigo); font-weight:600;">외부 링크 열기</a></div>` : ""}
             ${attachmentChips(m.attachments, m.id)}
-            ${canDelete ? `<div class="b-actions"><button class="btn-sm danger" data-del="${m.id}">삭제</button></div>` : ""}
+            ${canDelete ? `<div class="b-actions"><button class="btn-edit-ghost danger" data-del="${m.id}">삭제</button></div>` : ""}
           </div>
         </div>`;
       }).join("");

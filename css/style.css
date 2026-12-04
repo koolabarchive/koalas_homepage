@@ -6939,8 +6939,8 @@ html.composer-open .dock { display: none !important; }
   .db-toolbar:has(.ar-pick) .db-search { flex: 1; min-width: 0; width: auto; min-height: 44px; margin: 0; }
   #ar-admin-bar { justify-content: flex-end; padding: 0; margin: 0 0 6px; border: 0; background: none; }
   #ar-admin-bar .hint { display: none; }
-  #ar-list .b-row[data-toggle] { position: relative; padding: 14px 30px 14px 4px; gap: 5px; }
-  #ar-list .b-row[data-toggle]::after {
+  .board-item .b-row[data-toggle] { position: relative; padding: 14px 30px 14px 4px; gap: 5px; }
+  .board-item .b-row[data-toggle]::after {
     content: "";
     position: absolute;
     right: 9px;
@@ -6953,14 +6953,14 @@ html.composer-open .dock { display: none !important; }
     transform: rotate(45deg);
     transition: transform 0.2s ease;
   }
-  #ar-list .board-item.open .b-row[data-toggle]::after { transform: translateY(4px) rotate(-135deg); }
-  #ar-list .b-badges .pub-type { margin-right: 0 !important; }
-  #ar-list .b-title { font-size: 1.02rem; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
-  #ar-list .b-detail { padding: 0 4px 16px; }
-  #ar-list .att-list { display: flex; flex-direction: column; gap: 8px; }
-  #ar-list .att-chip { display: flex; width: 100%; }
-  #ar-list .att-chip .att-dl { flex: 1; min-width: 0; min-height: 48px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  #ar-list .b-actions { display: flex; justify-content: flex-end; }
+  .board-item.open .b-row[data-toggle]::after { transform: translateY(4px) rotate(-135deg); }
+  .board-item .b-badges .pub-type { margin-right: 0 !important; }
+  .board-item .b-title { font-size: 1.02rem; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .board-item .b-detail { padding: 0 4px 16px; }
+  .board-item .att-list { display: flex; flex-direction: column; gap: 8px; }
+  .board-item .att-chip { display: flex; width: 100%; }
+  .board-item .att-chip .att-dl { flex: 1; min-width: 0; min-height: 48px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .board-item .b-actions { display: flex; justify-content: flex-end; }
   section.section:has(#ar-list) { padding: 20px 0 40px !important; }
 
   /* ----- 연구실 사진 ----- */
@@ -6983,4 +6983,66 @@ html.composer-open .dock { display: none !important; }
 @media (max-width: 760px) {
   .board-item .b-att { white-space: nowrap; }
   .lightbox { background: rgba(0, 0, 0, 0.97); }
+}
+
+/* ================================================================
+   모바일 최적화 5단계 — 연구 · 프로젝트 상세. PC는 그대로.
+   ================================================================ */
+.cal-agenda { display: none; }
+.cal-head, .cal-body { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  /* ----- 연구: 연구 분야 카드는 옆으로 넘겨 보기 ----- */
+  #research-grid { display: flex; gap: 12px; margin: 0 -24px; padding: 2px 24px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 24px; scrollbar-width: none; }
+  #research-grid::-webkit-scrollbar { display: none; }
+  #research-grid > .card { flex: 0 0 78%; scroll-snap-align: start; padding: 20px 18px; }
+  #research-grid > .card h3 { font-size: 1.02rem; }
+  #research-grid > .card p { font-size: 0.9rem; line-height: 1.65; }
+  /* 프로젝트 분야 칩: 줄바꿈 없이 옆으로 */
+  #project-filter { display: flex; flex-wrap: nowrap; gap: 8px; margin: 0 -24px 14px !important; padding: 2px 24px; overflow-x: auto; scrollbar-width: none; }
+  #project-filter::-webkit-scrollbar { display: none; }
+  #project-filter button { flex: none; }
+  #project-list { gap: 10px; }
+  #project-list .project-card { padding: 18px 16px; }
+
+  /* ----- 프로젝트 상세 ----- */
+  .detail-head { padding: 18px 0 18px; }
+  .detail-head h1 { font-size: 1.42rem; line-height: 1.38; margin: 8px 0 6px; }
+  .detail-head .detail-meta { font-size: 0.86rem; }
+  .detail-head > .container > div { margin-top: 8px !important; }
+  .pj-nav { margin: 0; }
+  .pj-nav + .section { padding-top: 26px !important; }
+  body:has(#pj-intro) section.section { padding-top: 30px !important; padding-bottom: 30px !important; scroll-margin-top: 112px; }
+  #pj-intro { font-size: 0.98rem; line-height: 1.8; }
+  #pj-inquiry-section .card { padding: 18px 16px; }
+  #pj-inquiry-section .form-actions { margin: 0 !important; }
+  #pj-inquiry-section .form-actions .btn-sm { width: 100%; min-height: 48px; }
+  /* 연구팀: 한 줄에 한 명 */
+  #pj-people .grid { grid-template-columns: 1fr; gap: 0; }
+  #pj-people .card { padding: 11px 2px !important; border: 0; border-bottom: 1px solid var(--line-soft); border-radius: 0; background: none; box-shadow: none; transform: none !important; }
+  #pj-people > div { margin-bottom: 14px !important; }
+  #pj-joined-badge { display: block; margin: 6px 0 0 !important; }
+  /* 달력: 칸에는 점, 일정은 아래 목록 */
+  .cal-toolbar { gap: 8px; }
+  .cal-toolbar .cal-nav { flex: 1; display: flex; align-items: center; gap: 4px; }
+  .cal-toolbar #cal-title { flex: 1; min-width: 0 !important; }
+  #pj-calendar .cal-cell { min-height: 46px; padding: 4px 2px; flex-direction: row; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 3px; }
+  #pj-calendar .cal-day { width: 100%; text-align: center; font-size: 0.8rem; }
+  #pj-calendar .cal-cell.today .cal-day { width: 22px; margin: 0 calc(50% - 11px); }
+  #pj-calendar .cal-ev { width: 6px; height: 6px; padding: 0; border-radius: 50%; font-size: 0; color: transparent; background-color: currentColor; pointer-events: none; flex: none; }
+  #pj-calendar .cal-ev.cat-0 { background: var(--accent); }
+  #pj-calendar .cal-ev.cat-1 { background: var(--ok); }
+  #pj-calendar .cal-ev.cat-2 { background: var(--warn); }
+  #pj-calendar .cal-ev.cat-3 { background: var(--violet); }
+  #pj-calendar .cal-ev.cat-4 { background: var(--danger); }
+  #pj-calendar .cal-ev.cat-5 { background: var(--muted); }
+  #pj-calendar .cal-more { display: none; }
+  .cal-agenda { display: block; margin-top: 12px; }
+  .ca-day { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+  .ca-date { flex: none; width: 40px; display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+  .ca-date strong { font-size: 1.08rem; }
+  .ca-date span { font-size: 0.74rem; color: var(--muted); }
+  .ca-day.today .ca-date strong { color: var(--accent); }
+  .ca-evs { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .ca-evs .cal-ev { min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 0.9rem; }
+  .ca-empty { margin: 8px 0 0; font-size: 0.88rem; color: var(--muted); }
 }

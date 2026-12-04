@@ -523,9 +523,9 @@
 })();
 
 // ---------- 자료실(모바일): 분류 버튼 줄 → 필터 버튼을 누르면 열리는 목록 ----------
-// 원래 버튼(#ar-filter)은 숨겨 두고, 목록에서 고르면 그 버튼을 대신 눌러 줍니다.
-(function () {
-  var row = document.getElementById("ar-filter");
+// (프로젝트의 연구 DB 분류도 같은 방식) 원래 버튼은 숨겨 두고, 목록에서 고르면 그 버튼을 대신 눌러 줍니다.
+["ar-filter", "pj-mat-filter"].forEach(function (id) {
+  var row = document.getElementById(id);
   if (!row || !window.matchMedia("(max-width: 760px)").matches) return;
   var wrap = document.createElement("div");
   wrap.className = "pub-pick ar-pick";
@@ -553,6 +553,63 @@
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(li); }
     else if (e.key === "Escape") { open(false); btn.focus(); }
   });
-  document.addEventListener("click", function (e) { if (!menu.hidden && !e.target.closest(".ar-pick")) open(false); });
+  document.addEventListener("click", function (e) { if (!menu.hidden && !wrap.contains(e.target)) open(false); });
   sync();
+});
+
+// ---------- 프로젝트 상세(모바일): 위에 붙는 섹션 바로가기 + 달력 아래 일정 목록 ----------
+(function () {
+  if (!document.getElementById("pj-intro") || !window.matchMedia("(max-width: 760px)").matches) return;
+  var head = document.querySelector(".detail-head");
+  var secs = Array.prototype.filter.call(document.querySelectorAll("section.section"), function (s) { return s.querySelector(".section-head h2"); });
+  if (head && secs.length) {
+    var nav = document.createElement("nav");
+    nav.className = "mg-nav pj-nav";
+    nav.setAttribute("aria-label", "이 페이지 바로가기");
+    head.parentNode.insertBefore(nav, head.nextSibling);
+    var SHORT = { "프로젝트 소개": "소개", "연구 참가 신청 · 문의": "참가 신청", "프로젝트 달력": "달력", "공지사항": "공지" };
+    var build = function () {
+      nav.innerHTML = secs.map(function (s, i) {
+        if (s.style.display === "none") return "";
+        var t = s.querySelector(".section-head h2").textContent.trim();
+        return '<button type="button" data-i="' + i + '">' + (SHORT[t] || t) + "</button>";
+      }).join("");
+    };
+    nav.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-i]"); if (!b) return;
+      var s = secs[+b.dataset.i];
+      window.scrollTo({ top: s.getBoundingClientRect().top + window.scrollY - 112, behavior: "smooth" });
+    });
+    var t = 0;
+    secs.forEach(function (s) { new MutationObserver(function () { clearTimeout(t); t = setTimeout(build, 60); }).observe(s, { attributes: true, attributeFilter: ["style"] }); });
+    build();
+  }
+
+  // 달력: 칸에는 점만 찍고, 그 달의 일정은 아래에 날짜순 목록으로 (누르면 원래 일정이 열림)
+  var cal = document.getElementById("pj-calendar");
+  if (!cal) return;
+  var list = document.createElement("div");
+  list.className = "cal-agenda";
+  cal.parentNode.insertBefore(list, cal.nextSibling);
+  var DOW = ["일", "월", "화", "수", "목", "금", "토"];
+  var agenda = function () {
+    var html = "", n = 0;
+    cal.querySelectorAll(".cal-body .cal-cell").forEach(function (cell, i) {
+      var evs = cell.querySelectorAll(".cal-ev");
+      if (!evs.length) return;
+      var day = cell.querySelector(".cal-day");
+      html += '<div class="ca-day' + (cell.classList.contains("today") ? " today" : "") + '"><div class="ca-date"><strong>' + (day ? day.textContent : "") + "</strong><span>" + DOW[i % 7] + '</span></div><div class="ca-evs">' +
+        Array.prototype.map.call(evs, function (ev) {
+          return '<button type="button" class="' + ev.className + '" data-n="' + (n++) + '">' + (ev.title || ev.textContent).replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</button>";
+        }).join("") + "</div></div>";
+    });
+    list.innerHTML = html || '<p class="ca-empty">이 달에는 등록된 일정이 없습니다.</p>';
+  };
+  list.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-n]"); if (!b) return;
+    var src = cal.querySelectorAll(".cal-body .cal-ev")[+b.dataset.n];
+    if (src) src.click();
+  });
+  new MutationObserver(agenda).observe(cal, { childList: true });
+  agenda();
 })();
