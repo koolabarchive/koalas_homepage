@@ -6816,7 +6816,7 @@ html.composer-open .dock { display: none !important; }
   #prof-profile > .contact-line { grid-column: 1 / -1; margin: 16px 0 0 !important; padding: 12px 14px; border-radius: 14px; background: var(--bg-subtle); font-size: 0.88rem; line-height: 1.9; }
   #prof-profile > .md-body { grid-column: 1 / -1; margin-top: 16px; font-size: 0.98rem !important; line-height: 1.8; }
   #prof-profile > .sk-block { grid-column: 2; }
-  #btn-edit-profile { grid-column: 1 / -1; justify-self: start; }
+  #btn-edit-profile { grid-column: 1 / -1; }
   /* 이력: 접었다 펴는 목록 */
   .prof-cv { margin-top: 22px !important; border-top: 1px solid var(--line-soft); }
   .prof-cv .grid { gap: 0; }
@@ -6844,4 +6844,23 @@ html.composer-open .dock { display: none !important; }
   #contact .form-actions { margin: 0; }
   #contact .form-actions .btn-sm { width: 100%; min-height: 48px; }
   #contact .md-body h3 { font-size: 0.95rem; margin-top: 18px; }
+}
+
+/* ================================================================
+   관리자 수정 버튼 통일 — 어느 페이지든 같은 모양(연필 + 글자, 은은한 테두리)
+   제목 옆처럼 좁은 자리는 연필만 있는 동그란 버튼(.icon), 삭제는 .danger
+   ================================================================ */
+.sec-edit { font-size: 0.8rem; padding: 6px 12px; font-weight: 500; }
+.btn-edit-ghost { min-height: 34px; line-height: 1; font-family: inherit; white-space: nowrap; }
+.btn-edit-ghost.icon { width: 34px; padding: 0; justify-content: center; flex: none; }
+.btn-edit-ghost.icon .ic-svg { width: 14px; height: 14px; margin: 0; }
+.btn-edit-ghost.danger { color: var(--danger); }
+.btn-edit-ghost.danger:hover, .btn-edit-ghost.danger:focus-visible { color: var(--danger); border-color: var(--danger); background: var(--danger-soft); }
+/* 섹션 아래 오른쪽에 놓이는 자리도 통일 */
+#btn-edit-profile { display: flex; width: fit-content; margin: 14px 0 0 auto; }
+.nd-actions { display: flex; justify-content: flex-end; gap: 8px; }
+@media (max-width: 760px) {
+  .btn-edit-ghost { min-height: 38px; padding-inline: 14px; font-size: 0.86rem; }
+  .btn-edit-ghost.icon { width: 38px; min-height: 38px; padding: 0; }
+  .sec-foot { margin-top: 14px; }
 }
