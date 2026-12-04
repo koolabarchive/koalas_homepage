@@ -468,3 +468,25 @@
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
   setTimeout(function () { mo.disconnect(); }, 20000);   // 첫 로딩이 끝난 뒤에는 감시 중지
 })();
+
+// ---------- 지도교수(모바일): 학력·자격·경력·수상·저서를 접었다 펴는 목록으로 ----------
+// 긴 이력이 한 화면에 다 펼쳐지지 않게, 제목 줄을 누르면 내용이 열립니다. 처음에는 학력만 열려 있습니다.
+(function () {
+  var heads = document.querySelectorAll(".prof-sec h3");
+  if (!heads.length || !window.matchMedia("(max-width: 760px)").matches) return;
+  heads.forEach(function (h, i) {
+    var body = h.nextElementSibling;
+    if (!body) return;
+    h.classList.add("acc");
+    h.setAttribute("role", "button");
+    h.tabIndex = 0;
+    var set = function (open) { h.classList.toggle("open", open); h.setAttribute("aria-expanded", String(open)); };
+    set(i === 0);
+    var toggle = function (e) {
+      if (e.target.closest(".sec-edit")) return;   // 관리자 수정 버튼은 그대로
+      set(!h.classList.contains("open"));
+    };
+    h.addEventListener("click", toggle);
+    h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(e); } });
+  });
+})();
