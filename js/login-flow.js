@@ -3,6 +3,7 @@
 // 화면 전체가 스크롤 없는 로그인 화면이 됩니다.
 //  1) 이메일만 먼저 묻고 "다음"
 //  2) 비밀번호 칸이 아래에서 올라오고 버튼이 "로그인"으로 바뀜
+//  (가입 신청은 이름 → 소속 → 계정 → 완료 네 단계, 위에 진행 표시)
 //  3) 로그인을 누르면 글자가 빠지고 버튼이 동그랗게 닫히며 고리가 돎 → 틀리면 원래대로(비밀번호 칸 흔들림),
 //     맞으면 초록 알약으로 열리며 체크가 그려지고 "로그인 완료"가 올라온 뒤 다음 화면으로
 // 실제 인증은 js/auth.js가 그대로 맡고, 여기서는 #login-msg의 변화만 지켜봅니다.
@@ -154,9 +155,141 @@
     setTimeout(function () { location.href = url; }, 1050);
   };
 
-  // 가입 신청은 항목이 많아 일반 스크롤 화면으로
-  var sync = function () { html.classList.toggle("lf-signup", signup && signup.style.display !== "none" && signup.style.display !== ""); if (signup && getComputedStyle(signup).display !== "none") html.classList.add("lf-signup"); else html.classList.remove("lf-signup"); };
-  ["link-signup", "link-back-login"].forEach(function (id) { var a = document.getElementById(id); if (a) a.addEventListener("click", function () { setTimeout(sync, 0); }); });
+  // ---------- 가입 신청: 단계형 (이름 → 소속 → 계정 → 완료) + Step Progress 모션 ----------
+  // 초록 줄이 지금 단계까지 스프링으로 차오르고, 끝낸 단계는 체크가 그려지며, 지금 단계는 톡 튀어 오릅니다.
+  var sg = (function () {
+    if (!signup) return null;
+    var q = function (id) { return document.getElementById(id); };
+    var sBtn = q("btn-signup"), sMsg = q("signup-msg"), sSub = signup.querySelector(".auth-sub");
+    var fName = q("su-name").closest(".field"), fAffil = q("su-affil").closest(".field"), fEtc = q("su-affil-etc-wrap"),
+        fRow = q("su-position").closest(".field-row"), fEmail = q("su-email").closest(".field"), fPw = q("su-password").closest(".field");
+    if (!sBtn || !fName || !fAffil || !fRow || !fEmail || !fPw) return null;
+    var NAMES = ["이름", "소속", "계정", "완료"], N = NAMES.length;
+    var SUBS = ["이름을 알려 주세요.", "소속과 과정을 선택해 주세요.", "로그인에 쓸 이메일과 비밀번호를 정해 주세요.", ""];
+
+    // 진행 표시
+    var sp = document.createElement("div");
+    sp.className = "sp";
+    sp.setAttribute("role", "progressbar"); sp.setAttribute("aria-valuemin", "1"); sp.setAttribute("aria-valuemax", String(N));
+    sp.innerHTML = '<div class="sp-track"><span class="sp-bar"></span><div class="sp-dots"></div></div><div class="sp-names"></div>';
+    signup.insertBefore(sp, sSub ? sSub.nextSibling : signup.firstChild);
+    var bar = sp.querySelector(".sp-bar"), dotsEl = sp.querySelector(".sp-dots"), namesEl = sp.querySelector(".sp-names");
+    var steps = NAMES.map(function (name, i) {
+      var d = document.createElement("span"); d.className = "sp-dot"; d.style.left = (i / (N - 1) * 100) + "%";
+      d.innerHTML = "<b>" + (i + 1) + '</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      var path = d.querySelector("path"); path.style.strokeDasharray = 22; path.style.strokeDashoffset = 22;
+      dotsEl.appendChild(d);
+      var nm = document.createElement("span"); nm.textContent = name; nm.style.left = (i / (N - 1) * 100) + "%"; namesEl.appendChild(nm);
+      return { d: d, num: d.querySelector("b"), path: path, nm: nm, f: Sp(0, 260, 24), c: Sp(0, 140, 20), p: Sp(1, 500, 14), on: Sp(0, 300, 26) };
+    });
+    var L = Sp(0, 160, 22), raf2 = 0, last2 = 0;
+    function paint2() {
+      bar.style.width = (clamp(L.x, 0, 1) * 100).toFixed(3) + "%";
+      steps.forEach(function (st) {
+        var f = clamp(st.f.x, 0, 1), o = clamp(st.on.x, 0, 1);
+        st.d.style.background = f > 0.01 ? "color-mix(in srgb, #34d17a " + (f * 100).toFixed(1) + "%, var(--sp-dot))" : o > 0.01 ? "color-mix(in srgb, var(--ink) " + (o * 100).toFixed(1) + "%, var(--sp-dot))" : "";
+        st.d.style.color = o > 0.5 ? "var(--bg)" : "";
+        st.num.style.opacity = (1 - f).toFixed(3);
+        st.path.style.strokeDashoffset = (22 * (1 - clamp(st.c.x, 0, 1))).toFixed(2);
+        st.d.style.transform = "scale(" + st.p.x.toFixed(4) + ")";
+      });
+    }
+    function kick2() {
+      if (raf2) return;
+      last2 = performance.now();
+      raf2 = requestAnimationFrame(function loop(now) {
+        var dt = Math.min((now - last2) / 1000, 1 / 30); last2 = now;
+        var springs = [L]; steps.forEach(function (st) { springs.push(st.f, st.c, st.p, st.on); });
+        for (var k = 0; k < 4; k++) springs.forEach(function (x) { stepSp(x, dt / 4); });
+        paint2();
+        raf2 = springs.some(function (x) { return Math.abs(x.v) > 0.005 || Math.abs(x.x - x.t) > 0.002; }) ? requestAnimationFrame(loop) : 0;
+      });
+    }
+
+    // 입력칸을 단계별 묶음으로
+    var panes = [[fName], [fAffil, fEtc, fRow], [fEmail, fPw]].map(function (list) {
+      var pane = document.createElement("div"); pane.className = "sg-step";
+      list[0].parentNode.insertBefore(pane, list[0]);
+      list.forEach(function (el) { if (el) pane.appendChild(el); });
+      return pane;
+    });
+    var donePane = document.createElement("div");
+    donePane.className = "sg-step sg-done";
+    donePane.innerHTML = '<strong>가입 신청이 접수되었어요</strong><p>관리자가 승인하면 로그인할 수 있습니다. 승인 관련 문의는 연구실 이메일로 연락해 주세요.</p>';
+    panes[2].parentNode.insertBefore(donePane, panes[2].nextSibling);
+    panes.push(donePane);
+    // 이전 · 다음 버튼 줄
+    var act = document.createElement("div"); act.className = "sg-act";
+    var back = document.createElement("button"); back.type = "button"; back.className = "sg-back"; back.textContent = "이전";
+    sBtn.parentNode.insertBefore(act, sBtn);
+    act.appendChild(back); act.appendChild(sBtn);
+    var submitText = sBtn.textContent;
+    var backLink = q("link-back-login");
+
+    var cur = -1, waiting = false;
+    function go(i, focus) {
+      i = clamp(i, 0, N - 1); if (i === cur) return; cur = i;
+      L.t = i / (N - 1);
+      steps.forEach(function (st, k) {
+        var done = k < i || (i === N - 1 && k === N - 1);
+        st.f.t = done ? 1 : 0;
+        st.on.t = k === i && !done ? 1 : 0;
+        st.nm.classList.toggle("on", k <= i);
+        if (done) setTimeout(function () { st.c.t = 1; kick2(); }, 120); else st.c.t = 0;
+      });
+      if (!reduce) { steps[i].p.x = 0.7; steps[i].p.v = 6; }
+      panes.forEach(function (pn, k) { pn.classList.toggle("on", k === i); });
+      sp.setAttribute("aria-valuenow", String(i + 1)); sp.setAttribute("aria-valuetext", NAMES[i]);
+      if (sSub) sSub.textContent = SUBS[i];
+      sBtn.textContent = i === 2 ? submitText : "다음";
+      back.style.display = i === 0 || i === N - 1 ? "none" : "";
+      sBtn.style.display = i === N - 1 ? "none" : "";
+      if (backLink) backLink.classList.toggle("primary", i === N - 1);
+      sMsg.textContent = ""; sMsg.className = "form-msg";
+      kick2();
+      if (focus) { var inp = panes[i].querySelector("input:not([type=hidden])"); if (inp && i !== 1) setTimeout(function () { inp.focus(); }, 60); }
+    }
+    var err = function (t, el) { sMsg.textContent = t; sMsg.className = "form-msg error"; shake(el); };
+    function valid(i) {
+      if (i === 0) { if (!q("su-name").value.trim()) { err("이름을 입력해 주세요.", fName); q("su-name").focus(); return false; } }
+      if (i === 1) {
+        var a = q("su-affil");
+        if (!a.value) { err("소속을 선택해 주세요.", fAffil); return false; }
+        if (fEtc && fEtc.style.display !== "none" && !q("su-affil-etc").value.trim()) { err("소속을 직접 입력해 주세요.", fEtc); return false; }
+        if (!q("su-position").value || !q("su-status").value) { err("직책과 상태를 선택해 주세요.", fRow); return false; }
+      }
+      if (i === 2) {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q("su-email").value.trim())) { err("이메일 주소를 확인해 주세요.", fEmail); q("su-email").focus(); return false; }
+        if (q("su-password").value.length < 6) { err("비밀번호는 6자 이상이어야 합니다.", fPw); q("su-password").focus(); return false; }
+      }
+      return true;
+    }
+    signup.addEventListener("click", function (e) {
+      if (!e.target.closest("#btn-signup")) return;
+      if (waiting) { e.stopPropagation(); e.preventDefault(); return; }
+      if (!valid(cur)) { e.stopPropagation(); e.preventDefault(); return; }
+      if (cur < 2) { e.stopPropagation(); e.preventDefault(); go(cur + 1, true); return; }
+      waiting = true; sBtn.classList.add("busy");   // 마지막 단계: 실제 가입 처리(auth.js)로 넘김
+    }, true);
+    signup.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" || e.target.tagName !== "INPUT") return;
+      e.preventDefault();
+      if (e.target.id === "su-email") { q("su-password").focus(); return; }
+      sBtn.click();
+    });
+    back.addEventListener("click", function () { if (!waiting) go(cur - 1, true); });
+    signup.addEventListener("input", function () { if (!waiting && sMsg.classList.contains("error")) { sMsg.textContent = ""; sMsg.className = "form-msg"; } });
+    signup.addEventListener("change", function () { if (!waiting && sMsg.classList.contains("error")) { sMsg.textContent = ""; sMsg.className = "form-msg"; } });
+    new MutationObserver(function () {
+      if (!waiting) return;
+      if (sMsg.classList.contains("error")) { waiting = false; sBtn.classList.remove("busy"); shake(sBtn); }
+      else if (sMsg.classList.contains("ok") && !/처리 중/.test(sMsg.textContent)) { waiting = false; sBtn.classList.remove("busy"); go(N - 1); }
+    }).observe(sMsg, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    go(0);
+    return { reset: function () { waiting = false; sBtn.classList.remove("busy"); cur = -1; go(0, true); } };
+  })();
+  var a1 = document.getElementById("link-signup"); if (a1 && sg) a1.addEventListener("click", function () { setTimeout(sg.reset, 0); });
+  var a2 = document.getElementById("link-back-login"); if (a2) a2.addEventListener("click", function () { setTimeout(function () { email.focus(); }, 60); });
 
   // 키보드가 올라오면 버튼이 그 위에 오도록 보이는 높이에 맞춤
   var vv = window.visualViewport;
@@ -169,5 +302,4 @@
   fit();
 
   setStep("email");
-  sync();
 })();

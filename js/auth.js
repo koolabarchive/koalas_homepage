@@ -68,10 +68,9 @@ if (isConfigured) {
 
       // 휴대폰 몰입형 로그인(js/login-flow.js)이 있으면 성공 모션을 보여 준 뒤 이동합니다.
       const go = (url) => (window.__loginDone ? window.__loginDone(url) : (location.href = url));
-      if (role === "admin") {
-        go("admin.html");
-      } else if (role === "member") {
-        go("dashboard.html");
+      // 로그인하면 관리자·멤버 모두 홈으로 (관리자 화면·마이페이지는 메뉴와 하단 바에서 이동)
+      if (role === "admin" || role === "member") {
+        go("index.html");
       } else if (role === "rejected") {
         await signOut(auth);
         showMsg(msgEl, "가입이 거절된 계정입니다. 관리자에게 문의해 주세요.", "error");
@@ -162,7 +161,7 @@ if (isConfigured) {
             });
           }
         } catch (_) { /* 프로필 생성 실패해도 가입은 유지 — 관리자가 수동 생성 가능 */ }
-        location.href = role === "admin" ? "admin.html" : "dashboard.html";
+        location.href = "index.html";
       }
     } catch (e) {
       showMsg(msgEl, koError(e), "error");
