@@ -66,10 +66,12 @@ if (isConfigured) {
         return;
       }
 
+      // 휴대폰 몰입형 로그인(js/login-flow.js)이 있으면 성공 모션을 보여 준 뒤 이동합니다.
+      const go = (url) => (window.__loginDone ? window.__loginDone(url) : (location.href = url));
       if (role === "admin") {
-        location.href = "admin.html";
+        go("admin.html");
       } else if (role === "member") {
-        location.href = "dashboard.html";
+        go("dashboard.html");
       } else if (role === "rejected") {
         await signOut(auth);
         showMsg(msgEl, "가입이 거절된 계정입니다. 관리자에게 문의해 주세요.", "error");
