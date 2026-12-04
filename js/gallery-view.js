@@ -4,7 +4,8 @@
 // 앨범(album): { id, name, createdByUid, legacy? }  — 사진 하나가 여러 앨범(태그)에 속할 수 있음
 import { esc } from "./notice-ui.js";
 
-export const NONE_ID = "__none";   // 앨범이 없는 사진을 모아 보는 가상 칩
+export const NONE_ID = "__none";
+export const ALL_ID = "__all";     // 앨범 격자(모바일)에서 "전체 사진"을 여는 가상 앨범   // 앨범이 없는 사진을 모아 보는 가상 칩
 
 // 앨범별 사진 수 (앨범 목록 순서 유지, 사진이 없는 앨범도 0으로 포함)
 export function countByAlbum(photos, albums) {
@@ -20,7 +21,7 @@ export function countByAlbum(photos, albums) {
 
 // 필터에 맞는 사진만 (filter: '' = 전체, NONE_ID = 미분류, 그 외 = 앨범 id)
 export function filterPhotos(photos, albums, filter) {
-  if (!filter) return photos;
+  if (!filter || filter === ALL_ID) return photos;
   const known = new Set(albums.map((a) => a.id));
   if (filter === NONE_ID) return photos.filter((p) => !(p.albumIds || []).some((id) => known.has(id)));
   return photos.filter((p) => (p.albumIds || []).includes(filter));
@@ -54,10 +55,44 @@ function itemHtml(p, idx, albumsById, canEdit) {
 }
 
 // 칩 줄 + 매스너리. canEdit(p) → 그 사진의 수정·삭제 권한, canManage(album) → 앨범 이름 변경·삭제 권한
-export function buildGallery(photos, albums, { filter = "", canEdit = () => false, canManage = () => false, isMember = false } = {}) {
+// albumGrid(모바일): 첫 화면은 정사각형 표지의 앨범 격자, 앨범을 누르면 그 안의 사진이 정사각형 격자로 열립니다.
+export function buildGallery(photos, albums, { filter = "", canEdit = () => false, canManage = () => false, isMember = false, albumGrid = false } = {}) {
   const albumsById = new Map(albums.map((a) => [a.id, a]));
   const { counts, none } = countByAlbum(photos, albums);
   let html = "";
+
+  if (albumGrid && albums.length) {
+    const icBack = IC('<path d="M15 5l-7 7 7 7"/>');
+    const icPhoto = IC('<rect x="3" y="4" width="18" height="16" rx="3.5"/><circle cx="8.6" cy="9.4" r="1.6"/><path d="M4 17l4.6-4.4 3.4 3.2 2.6-2.4L20 17.6"/>');
+    if (!filter) {
+      // 앨범 격자: 전체 사진 → 앨범들 → 미분류
+      const tile = (id, name, list) => `
+        <button type="button" class="gl-album" data-album="${esc(id)}">
+          <span class="gl-album-cover">${list.length ? `<img src="${list[0].imageData}" alt="" loading="lazy" decoding="async" />` : icPhoto}</span>
+          <span class="gl-album-name">${esc(name)}</span>
+          <span class="gl-album-n">${list.length}장</span>
+        </button>`;
+      return `<div class="gl-albums">
+        ${photos.length ? tile(ALL_ID, "전체 사진", photos) : ""}
+        ${albums.map((a) => tile(a.id, a.name, filterPhotos(photos, albums, a.id))).join("")}
+        ${none ? tile(NONE_ID, "미분류", filterPhotos(photos, albums, NONE_ID)) : ""}
+      </div>`;
+    }
+    // 앨범 안: 뒤로 + 이름 + 장수 (+ 관리) + 정사각형 사진 격자
+    const cur = albumsById.get(filter);
+    const shown = filterPhotos(photos, albums, filter);
+    const name = cur ? cur.name : filter === NONE_ID ? "미분류" : "전체 사진";
+    html += `<div class="gl-in-head">
+      <button type="button" class="gl-back" data-album="" aria-label="앨범 목록으로">${icBack}</button>
+      <h2>${esc(name)}</h2><span class="gl-count">${shown.length}장</span>
+    </div>`;
+    if (cur && canManage(cur)) html += `<div class="gl-album-tools in">
+        <button type="button" class="btn-edit-ghost" data-rename-album="${esc(cur.id)}">${icPen} 이름 바꾸기</button>
+        <button type="button" class="btn-edit-ghost danger" data-del-album="${esc(cur.id)}">${icTrash} 앨범 삭제</button>
+      </div>`;
+    if (!shown.length) return html + `<p class="board-empty">이 앨범에는 아직 사진이 없습니다.${isMember ? ' "사진 올리기"로 첫 사진을 올려 보세요.' : ""}</p>`;
+    return html + `<div class="gl-masonry sq">${shown.map((p, i) => itemHtml(p, i, albumsById, canEdit(p))).join("")}</div>`;
+  }
 
   if (albums.length || none) {
     const chip = (id, label, n, on) => `<button type="button" class="gl-chip${on ? " on" : ""}" data-album="${esc(id)}" role="tab" aria-selected="${on}">${esc(label)} <span class="gl-n">${n}</span></button>`;

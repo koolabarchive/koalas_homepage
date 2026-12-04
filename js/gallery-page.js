@@ -12,7 +12,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { esc } from "./notice-ui.js";
 import { todayIso, isoToDot } from "./notice-form.js";
-import { buildGallery, buildAlbumPicker, filterPhotos, NONE_ID } from "./gallery-view.js";
+import { buildGallery, buildAlbumPicker, filterPhotos, NONE_ID, ALL_ID } from "./gallery-view.js";
 import { attachLightboxSwipe } from "./lightbox-swipe.js";
 
 if (isConfigured) {
@@ -144,9 +144,12 @@ if (isConfigured) {
   function render() {
     const list = allAlbums();
     const all = allPhotos();
-    if (filter && filter !== NONE_ID && !list.some((a) => a.id === filter)) filter = "";
+    // 휴대폰: 첫 화면은 앨범 격자, 앨범을 누르면 그 안의 사진
+    const albumGrid = window.matchMedia("(max-width: 760px)").matches;
+    if (filter === ALL_ID && !(albumGrid && list.length)) filter = "";
+    if (filter && filter !== NONE_ID && filter !== ALL_ID && !list.some((a) => a.id === filter)) filter = "";
     visible = filterPhotos(all, list, filter);
-    box.innerHTML = buildGallery(all, list, { filter, canEdit, canManage, isMember });
+    box.innerHTML = buildGallery(all, list, { filter, canEdit, canManage, isMember, albumGrid });
 
     box.querySelectorAll("[data-album]").forEach((chip) => chip.addEventListener("click", () => {
       filter = chip.dataset.album;
@@ -154,6 +157,7 @@ if (isConfigured) {
       if (filter) url.searchParams.set("album", filter); else url.searchParams.delete("album");
       history.replaceState(null, "", url);
       render();
+      if (albumGrid) window.scrollTo({ top: 0 });
     }));
     box.querySelectorAll("[data-lb]").forEach((fig) => fig.addEventListener("click", (e) => {
       if (e.target.closest(".gl-tools")) return;
