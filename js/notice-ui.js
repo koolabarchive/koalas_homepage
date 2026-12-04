@@ -37,12 +37,15 @@ const badgeBits = (p) =>
   `${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}` +
   `${p.scope === "member" ? `<span class="scope-chip">멤버 전용</span>` : ""}`;
 
+// 올린 지 7일이 안 된 글에는 "새 글" 점을 붙입니다.
+const isNew = (p) => { const t = Date.parse(p.date || ""); return !isNaN(t) && Date.now() - t < 7 * 864e5 && Date.now() >= t - 864e5; };
+
 // 목록: 행을 누르면 상세로 이동합니다 (data-open에 글 id).
 export function buildNoticeList(posts) {
   if (!posts.length) return '<p class="board-empty">등록된 공지가 없습니다.</p>';
   return posts.map((p) => `<div class="board-item">
     <button type="button" class="b-row" data-open="${p.id}">
-      <span class="b-title">${badgeBits(p)}${esc(p.title)}${(p.attachments || []).length ? ` <span class="b-att">${(p.attachments || []).length}</span>` : ""}</span>
+      <span class="b-title">${badgeBits(p) ? `<span class="b-badges">${badgeBits(p)}</span>` : ""}${esc(p.title)}${isNew(p) ? ' <span class="b-new" title="새 글"><span class="sr-only">새 글</span></span>' : ""}${(p.attachments || []).length ? ` <span class="b-att">${(p.attachments || []).length}</span>` : ""}</span>
       <span class="b-meta">${postMeta(p)}</span>
     </button>
   </div>`).join("");
