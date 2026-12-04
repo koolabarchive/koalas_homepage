@@ -23,8 +23,8 @@
   if (email && pw) email.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); pw.focus(); } });
 
   // 비밀번호 보기/숨기기 버튼 (로그인·가입 신청 공통)
-  const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
-  const EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6A17.3 17.3 0 0 0 2 12s3.6 7 10 7a10.3 10.3 0 0 0 4.3-.9"/><path d="M9.9 9.900a3 3 0 0 0 4.2 4.2"/></svg>';
+  // 눈 아이콘: 숨김일 때 사선이 그어지고 눈동자가 작아짐 (css/style.css의 .pw-toggle)
+  const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle class="pw-pupil" cx="12" cy="12" r="2.8"/><path class="pw-slash" d="M4.5 4.5l15 15"/></svg>';
   document.querySelectorAll('.auth-card input[type="password"]').forEach((inp) => {
     const wrap = document.createElement("div");
     wrap.className = "pw-wrap";
@@ -35,7 +35,7 @@
     btn.className = "pw-toggle";
     const set = (shown) => {
       inp.type = shown ? "text" : "password";
-      btn.innerHTML = shown ? EYE_OFF : EYE;
+      if (!btn.firstChild) btn.innerHTML = EYE;
       btn.setAttribute("aria-label", shown ? "비밀번호 숨기기" : "비밀번호 보기");
       btn.setAttribute("aria-pressed", String(shown));
     };

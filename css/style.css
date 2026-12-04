@@ -7276,3 +7276,34 @@ html.composer-open .dock { display: none !important; }
   /* 자리가 모자라도 제목·안내·진행 표시가 눌려 겹치지 않게 (넘치는 링크는 아래로 밀려남) */
   html.login-immersive .auth-card h1, html.login-immersive .auth-card .auth-sub, html.login-immersive .sp, html.login-immersive .auth-card .form-msg, html.login-immersive .auth-links { flex: none; }
 }
+
+/* 비밀번호 눈 아이콘: 숨김이면 사선이 그어지고 눈동자가 작아짐 */
+.pw-toggle .pw-slash { stroke-dasharray: 22; stroke-dashoffset: 0; transition: stroke-dashoffset 0.32s cubic-bezier(0.34, 1.3, 0.64, 1); }
+.pw-toggle .pw-pupil { transform-origin: 12px 12px; transform: scale(0.5); transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.pw-toggle[aria-pressed="true"] .pw-slash { stroke-dashoffset: 22; }
+.pw-toggle[aria-pressed="true"] .pw-pupil { transform: scale(1); }
+@media (prefers-reduced-motion: reduce) { .pw-toggle .pw-slash, .pw-toggle .pw-pupil { transition: none; } }
+
+/* 가입 신청: 비밀번호 강도 (모바일 단계형 화면, js/login-flow.js) */
+.ps { display: none; }
+@media (max-width: 760px) {
+  html.login-immersive .ps { display: block; }
+  .ps { --ps: var(--muted); --ps-text: var(--muted); }
+  .ps[data-score="1"] { --ps: #ff5a5f; --ps-text: #d93036; }
+  .ps[data-score="2"] { --ps: #ff9f0a; --ps-text: #c2660a; }
+  .ps[data-score="3"] { --ps: #f2c200; --ps-text: #8f6f00; }
+  .ps[data-score="4"] { --ps: #34d17a; --ps-text: #15803d; }
+  .ps-bars { display: flex; gap: 6px; margin-top: 10px; }
+  .ps-bars i { position: relative; flex: 1; height: 5px; border-radius: 3px; background: var(--line-soft); overflow: hidden; }
+  .ps-bars b { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 3px; background: var(--ps); transition: background 0.3s ease; will-change: width; }
+  .ps-foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 0.78rem; }
+  .ps-word { font-weight: 700; color: var(--ps-text); white-space: nowrap; will-change: transform, opacity; }
+  .ps-rules { color: var(--muted); text-align: right; white-space: nowrap; }
+  /* 키보드가 떠 있는 3단계는 자리가 모자라 안내 문장을 접음 */
+  html.login-immersive.lf-kb #signup-panel:has(.sg-step.on #su-email) .auth-sub { display: none; }
+  html.login-immersive.lf-kb #signup-panel:has(.sg-step.on #su-email) h1 { margin-bottom: 10px; }
+  html.login-immersive.lf-kb .ps-bars { margin-top: 8px; }
+  html.login-immersive.lf-kb .ps-foot { margin-top: 6px; }
+}
+:root[data-theme="dark"] .ps[data-score="1"] { --ps-text: #ff7a7e; } :root[data-theme="dark"] .ps[data-score="2"] { --ps-text: #ff9f0a; } :root[data-theme="dark"] .ps[data-score="3"] { --ps-text: #ffd23f; } :root[data-theme="dark"] .ps[data-score="4"] { --ps-text: #3ce085; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ps[data-score="1"] { --ps-text: #ff7a7e; } :root:not([data-theme="light"]) .ps[data-score="2"] { --ps-text: #ff9f0a; } :root:not([data-theme="light"]) .ps[data-score="3"] { --ps-text: #ffd23f; } :root:not([data-theme="light"]) .ps[data-score="4"] { --ps-text: #3ce085; } }

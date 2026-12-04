@@ -183,7 +183,40 @@
       return { d: d, num: d.querySelector("b"), path: path, nm: nm, f: Sp(0, 260, 24), c: Sp(0, 140, 20), p: Sp(1, 500, 14), on: Sp(0, 300, 26) };
     });
     var L = Sp(0, 160, 22), raf2 = 0, last2 = 0;
+
+    // 비밀번호 강도: 막대 네 칸이 하나씩 차오르며 빨강 → 초록, 아래 낱말이 따라 바뀜
+    var ps = document.createElement("div");
+    ps.className = "ps";
+    ps.innerHTML = '<div class="ps-bars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="ps-foot"><span class="ps-word" id="su-pw-strength" aria-live="polite"></span><span class="ps-rules">8자 이상 · 대소문자 · 숫자 · 기호</span></div>';
+    fPw.appendChild(ps);
+    q("su-password").setAttribute("aria-describedby", "su-pw-strength");
+    var psBars = Array.prototype.map.call(ps.querySelectorAll(".ps-bars b"), function (el) { return { el: el, s: Sp(0, 260, 24) }; });
+    var psWord = ps.querySelector(".ps-word"), WD = Sp(1, 300, 24), score = -1;
+    var WORDS = ["6자 이상 입력해 주세요", "약해요", "보통이에요", "좋아요", "강해요"];
+    function rate(p) {
+      if (p.length < 6) return 0;
+      var n = 1;
+      if (p.length >= 8 && /[a-z]/.test(p) && /[A-Z]/.test(p)) n++;
+      if (/\d/.test(p)) n++;
+      if (/[^A-Za-z0-9]/.test(p) && p.length >= 10) n++;
+      return n;
+    }
+    function updateStrength() {
+      var v = q("su-password").value, n = rate(v);
+      if (n === score) return;
+      score = n;
+      ps.dataset.score = String(n);
+      psBars.forEach(function (b, i) { setTimeout(function () { b.s.t = i < score ? 1 : 0; kick2(); }, i * 60); });
+      if (!reduce) { WD.x = 0; } WD.t = 1;
+      psWord.textContent = WORDS[n];
+      kick2();
+    }
+    q("su-password").addEventListener("input", updateStrength);
+
     function paint2() {
+      psBars.forEach(function (b) { b.el.style.width = (clamp(b.s.x, 0, 1.05) * 100).toFixed(2) + "%"; });
+      psWord.style.opacity = clamp(WD.x, 0, 1).toFixed(3);
+      psWord.style.transform = "translateY(" + ((1 - clamp(WD.x, 0, 1)) * 6).toFixed(2) + "px)";
       bar.style.width = (clamp(L.x, 0, 1) * 100).toFixed(3) + "%";
       steps.forEach(function (st) {
         var f = clamp(st.f.x, 0, 1), o = clamp(st.on.x, 0, 1);
@@ -199,7 +232,7 @@
       last2 = performance.now();
       raf2 = requestAnimationFrame(function loop(now) {
         var dt = Math.min((now - last2) / 1000, 1 / 30); last2 = now;
-        var springs = [L]; steps.forEach(function (st) { springs.push(st.f, st.c, st.p, st.on); });
+        var springs = [L, WD]; steps.forEach(function (st) { springs.push(st.f, st.c, st.p, st.on); }); psBars.forEach(function (x) { springs.push(x.s); });
         for (var k = 0; k < 4; k++) springs.forEach(function (x) { stepSp(x, dt / 4); });
         paint2();
         raf2 = springs.some(function (x) { return Math.abs(x.v) > 0.005 || Math.abs(x.x - x.t) > 0.002; }) ? requestAnimationFrame(loop) : 0;
@@ -285,6 +318,7 @@
       if (sMsg.classList.contains("error")) { waiting = false; sBtn.classList.remove("busy"); shake(sBtn); }
       else if (sMsg.classList.contains("ok") && !/처리 중/.test(sMsg.textContent)) { waiting = false; sBtn.classList.remove("busy"); go(N - 1); }
     }).observe(sMsg, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    updateStrength();
     go(0);
     return { reset: function () { waiting = false; sBtn.classList.remove("busy"); cur = -1; go(0, true); } };
   })();
