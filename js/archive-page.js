@@ -81,8 +81,7 @@ if (isConfigured) {
       return `<div class="board-item${open ? " open" : ""}">
         <button type="button" class="b-row" data-toggle="${m.id}">
           <span class="b-title">
-            <span class="pub-type" style="margin-right:8px;">${esc(m.category || "기타")}</span>
-            ${m.scope === "member" ? '<span class="scope-chip">🔒 멤버</span>' : ""}
+            <span class="b-badges"><span class="pub-type" style="margin-right:8px;">${esc(m.category || "기타")}</span>${m.scope === "member" ? '<span class="scope-chip">🔒 멤버</span>' : ""}</span>
             ${esc(m.title)}
             ${attCount ? ` <span class="b-att">${attCount}</span>` : ""}
             ${m.link ? ' <span class="b-att link-chip icon-only" title="외부 링크 있음"></span>' : ""}
@@ -94,7 +93,7 @@ if (isConfigured) {
           ${m.link ? `<div class="b-body"><a class="link-chip" href="${esc(m.link)}" target="_blank" rel="noopener noreferrer" style="color:var(--indigo); font-weight:600;">링크 열기</a></div>` : ""}
           ${(m.attachments || []).length ? `<div class="att-list">${m.attachments.map((a, i) =>
             `<span class="att-chip"><button type="button" class="att-dl" data-att="${m.id}:${i}">${esc(a.name)} <small>${fmtStoredSize(a.size)}</small></button></span>`).join("")}</div>` : ""}
-          ${isAdmin ? `<div class="b-actions"><button class="btn-sm danger" data-del="${m.id}">삭제</button></div>` : ""}
+          ${isAdmin ? `<div class="b-actions"><button class="btn-edit-ghost danger" data-del="${m.id}">삭제</button></div>` : ""}
         </div>
       </div>`;
     }).join("");
