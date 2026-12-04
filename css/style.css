@@ -6575,7 +6575,7 @@ html[lang="en"] .hero h1.hero-roll { font-size: clamp(1.5rem, 6.4vw, 3rem); }
 
 /* ================================================================
    모바일 최적화 1단계 — 하위 페이지 공통 틀 (PC는 그대로)
-   머리를 작게·왼쪽 정렬해 본문이 첫 화면에 바로 보이게, 푸터는 한 줄로.
+   머리를 작게·왼쪽 정렬해 본문이 첫 화면에 바로 보이게, 푸터는 없앰.
    ================================================================ */
 @media (max-width: 760px) {
   /* 페이지 머리: 가운데 큰 제목 → 왼쪽 정렬의 앱 화면 제목 */
@@ -6589,10 +6589,6 @@ html[lang="en"] .hero h1.hero-roll { font-size: clamp(1.5rem, 6.4vw, 3rem); }
   .page-head + .section, .page-head ~ .section:first-of-type { padding-top: 28px; }
   .section { padding: 36px 0; }
   .section-head { margin-bottom: 22px; }
-  /* 푸터: 이동은 하단 바·메뉴가 맡으므로 연구실 이름 한 줄만 */
-  .site-footer { padding: 22px 0 calc(22px + env(safe-area-inset-bottom, 0px)); }
-  .footer-inner { gap: 0; }
-  .footer-inner .f-brand { font-size: 0.8rem; font-weight: 400; color: var(--muted); text-align: center; }
-  .footer-inner > div:first-child { width: 100%; }
-  .footer-inner .f-links { display: none; }
+  /* 푸터: 이동은 하단 바·메뉴가 맡으므로 모바일에서는 없앰 */
+  .site-footer { display: none; }
 }
