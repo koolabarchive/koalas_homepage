@@ -490,3 +490,69 @@
     h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(e); } });
   });
 })();
+
+// ---------- 구성원(모바일): 위에 붙는 바로가기 칩 (지도교수 · 박사과정 · 석사과정 · 졸업생) ----------
+// 구성원이 불러와지면 보이는 묶음만으로 칩을 만들고, 누르면 그 묶음으로 내려갑니다.
+(function () {
+  var groups = document.querySelectorAll(".member-group");
+  if (!groups.length || !window.matchMedia("(max-width: 760px)").matches) return;
+  var nav = document.createElement("nav");
+  nav.className = "mg-nav";
+  nav.setAttribute("aria-label", "구성원 묶음 바로가기");
+  groups[0].parentNode.insertBefore(nav, groups[0]);
+  var t = 0;
+  function build() {
+    var html = "";
+    groups.forEach(function (g) {
+      if (g.style.display === "none") return;
+      var h = g.querySelector("h3");
+      var n = g.querySelectorAll("[data-person]").length;
+      html += '<button type="button" data-go="' + g.id + '">' + (h ? h.textContent.replace(/\s*\(.*\)/, "") : "") + (n ? " <small>" + n + "</small>" : "") + "</button>";
+    });
+    nav.innerHTML = html;
+    nav.hidden = !html;
+  }
+  nav.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-go]"); if (!b) return;
+    var g = document.getElementById(b.dataset.go);
+    if (g) window.scrollTo({ top: g.getBoundingClientRect().top + window.scrollY - 118, behavior: "smooth" });
+  });
+  new MutationObserver(function () { clearTimeout(t); t = setTimeout(build, 60); })
+    .observe(groups[0].parentNode, { childList: true, subtree: true, attributes: true, attributeFilter: ["style"] });
+  build();
+})();
+
+// ---------- 자료실(모바일): 분류 버튼 줄 → 필터 버튼을 누르면 열리는 목록 ----------
+// 원래 버튼(#ar-filter)은 숨겨 두고, 목록에서 고르면 그 버튼을 대신 눌러 줍니다.
+(function () {
+  var row = document.getElementById("ar-filter");
+  if (!row || !window.matchMedia("(max-width: 760px)").matches) return;
+  var wrap = document.createElement("div");
+  wrap.className = "pub-pick ar-pick";
+  wrap.innerHTML = '<button type="button" class="pub-pick-btn" aria-haspopup="listbox" aria-expanded="false">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>' +
+    '<span></span></button><ul class="pub-pick-menu" role="listbox" aria-label="자료 분류" hidden></ul>';
+  row.parentNode.appendChild(wrap);
+  row.classList.add("ar-filter-src");
+  var btn = wrap.querySelector("button"), menu = wrap.querySelector("ul"), label = wrap.querySelector("span");
+  var check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+  function sync() {
+    var cur = row.querySelector("button.active") || row.querySelector("button");
+    label.textContent = cur ? cur.textContent : "";
+    btn.classList.toggle("active", !!cur && cur.dataset.cat !== "all");
+    menu.innerHTML = Array.prototype.map.call(row.querySelectorAll("button"), function (b, i) {
+      return '<li role="option" tabindex="0" data-i="' + i + '" aria-selected="' + (b === cur) + '"><span>' + b.textContent + "</span>" + check + "</li>";
+    }).join("");
+  }
+  function open(v) { menu.hidden = !v; btn.setAttribute("aria-expanded", String(v)); }
+  function pick(li) { row.querySelectorAll("button")[+li.dataset.i].click(); sync(); open(false); }
+  btn.addEventListener("click", function (e) { e.stopPropagation(); open(menu.hidden); });
+  menu.addEventListener("click", function (e) { var li = e.target.closest("li"); if (li) pick(li); });
+  menu.addEventListener("keydown", function (e) {
+    var li = e.target.closest("li"); if (!li) return;
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(li); }
+    else if (e.key === "Escape") { open(false); btn.focus(); }
+  });
+  document.addEventListener("click", function (e) { if (!menu.hidden && !e.target.closest(".ar-pick")) open(false); });
+  sync();
+})();

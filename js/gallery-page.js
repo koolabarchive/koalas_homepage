@@ -13,6 +13,7 @@ import {
 import { esc } from "./notice-ui.js";
 import { todayIso, isoToDot } from "./notice-form.js";
 import { buildGallery, buildAlbumPicker, filterPhotos, NONE_ID } from "./gallery-view.js";
+import { attachLightboxSwipe } from "./lightbox-swipe.js";
 
 if (isConfigured) {
   const $ = (id) => document.getElementById(id);
@@ -228,15 +229,13 @@ if (isConfigured) {
     if (e.key === "ArrowLeft" && lbIdx > 0) { lbIdx--; showLb(); }
     if (e.key === "ArrowRight" && lbIdx < visible.length - 1) { lbIdx++; showLb(); }
   });
-  let touchX = null;
-  lb.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener("touchend", (e) => {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    touchX = null;
-    if (Math.abs(dx) < 40) return;
-    if (dx < 0 && lbIdx < visible.length - 1) { lbIdx++; showLb(); }
-    if (dx > 0 && lbIdx > 0) { lbIdx--; showLb(); }
+  // 손가락을 따라 사진이 움직이고, 옆으로 넘기면 이전·다음, 아래로 내리면 닫힘
+  attachLightboxSwipe(lb, $("lb-img"), {
+    canPrev: () => lbIdx > 0,
+    canNext: () => lbIdx < visible.length - 1,
+    onPrev: () => { lbIdx--; showLb(); },
+    onNext: () => { lbIdx++; showLb(); },
+    onClose: closeLightbox,
   });
 
   // ---------- 앨범 만들기 / 이름 바꾸기 ----------
