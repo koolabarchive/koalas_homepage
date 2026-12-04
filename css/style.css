@@ -7071,3 +7071,49 @@ html.composer-open .dock { display: none !important; }
 .gl-masonry.sq .gl-item figcaption { display: none; }
 .gl-masonry.sq .gl-tools { top: 4px; right: 4px; }
 .gl-albums > .gl-album { margin-top: 0; }
+
+/* ================================================================
+   모바일 최적화 6단계 — 멤버 전용 (마이페이지 · 스터디 · 메시지). PC는 그대로.
+   ================================================================ */
+@media (max-width: 760px) {
+  /* ----- 마이페이지 ----- */
+  /* 메뉴 칩은 위에 붙어 따라옴 */
+  .admin-layout > .admin-side { position: sticky; top: var(--header-h, 61px); z-index: 20; margin-inline: -24px; padding-inline: 24px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); }
+  .admin-panel > h2 { font-size: 1.32rem; }
+  .admin-panel .panel-desc { font-size: 0.9rem; line-height: 1.55; }
+  .admin-panel .card.static { padding: 18px 16px !important; border-radius: 18px; }
+  .admin-panel .card.static h3 { margin-bottom: 12px !important; }
+  /* 저장·확인 버튼은 폭 가득 */
+  .admin-panel .card.static .form-actions { margin: 4px 0 0; }
+  .admin-panel .card.static .form-actions .btn-sm { width: 100%; min-height: 48px; }
+  .admin-panel .card.static .hint { font-size: 0.84rem; line-height: 1.5; }
+  .admin-panel .card.static .hint .btn-sm { display: flex; width: fit-content; margin: 8px 0 0 !important; }
+  .admin-panel .panel-toolbar { margin-bottom: 8px; }
+  .admin-panel .pub-item { padding: 14px 2px; }
+
+  /* ----- 스터디 목록 ----- */
+  body:has(#recruit-list) .section-head p { display: none; }
+  body:has(#recruit-list) section.section { padding-top: 26px !important; padding-bottom: 26px !important; scroll-margin-top: 112px; }
+  body:has(#recruit-list) .grid.grid-3 { gap: 10px; }
+  .study-card { padding: 16px 16px; }
+  .study-card h3 { font-size: 1.04rem; line-height: 1.4; word-break: keep-all; }
+  .study-card p { font-size: 0.88rem; }
+  /* ----- 스터디 상세 ----- */
+  body:has(#sd-title) section.section { padding-top: 28px !important; padding-bottom: 28px !important; scroll-margin-top: 112px; }
+  body:has(#sd-title) .section-head p { font-size: 0.88rem; }
+  #sd-actions .btn-sm, #sd-actions a.btn-sm { flex: 1 1 auto; min-height: 46px; justify-content: center; }
+  #sd-manage { padding: 18px 16px; }
+
+  /* ----- 메시지: 대화 목록이 화면을 가득 쓰게 ----- */
+  body:has(#dm-layout) .page-head { padding: 16px 0 10px; border-bottom: 0; }
+  body:has(#dm-layout) .page-head .eyebrow, body:has(#dm-layout) .page-head p { display: none; }
+  body:has(#dm-layout) section.section { padding: 0 !important; }
+  .dm-layout:not(.thread-open) { height: auto; min-height: 58vh; margin-inline: -24px; border: 0; border-radius: 0; box-shadow: none; background: none; }
+  .dm-layout:not(.thread-open) .dm-side { border: 0; background: none; }
+  .dm-layout:not(.thread-open) .dm-side-head { padding: 6px 24px 10px; border-bottom: 1px solid var(--line-soft); background: none; }
+  .dm-layout:not(.thread-open) .dm-side-head strong { display: none; }
+  .dm-layout:not(.thread-open) .dm-side-head .btn-sm { margin-left: auto; }
+  .dm-layout:not(.thread-open) .dm-conv-list { overflow: visible; }
+  .dm-layout:not(.thread-open) .dm-conv { min-height: 72px; padding: 12px 24px; border-bottom: 1px solid var(--line-soft); }
+  .dm-conv-top strong { font-size: 1rem; }
+}
