@@ -7117,3 +7117,36 @@ html.composer-open .dock { display: none !important; }
   .dm-layout:not(.thread-open) .dm-conv { min-height: 72px; padding: 12px 24px; border-bottom: 1px solid var(--line-soft); }
   .dm-conv-top strong { font-size: 1rem; }
 }
+
+/* 비밀번호 보기/숨기기 (로그인·가입 신청) */
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 48px; }
+.pw-toggle { position: absolute; right: 4px; top: 50%; width: 42px; height: 42px; display: grid; place-items: center; border: 0; background: none; color: var(--muted); cursor: pointer; transform: translateY(-50%); border-radius: 50%; }
+.pw-toggle svg { width: 20px; height: 20px; }
+.pw-toggle:hover { color: var(--ink); }
+
+/* ================================================================
+   로그인 · 가입 신청 (모바일): 카드 틀 없이 화면 전체를 쓰는 앱형 화면
+   ================================================================ */
+@media (max-width: 760px) {
+  .auth-wrap { min-height: calc(100dvh - var(--header-h, 61px)); align-items: flex-start; padding: 36px 24px calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .auth-card { max-width: none; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .auth-card h1 { text-align: left; font-size: 1.7rem; line-height: 1.3; margin-bottom: 6px; }
+  .auth-card .auth-sub { text-align: left; font-size: 0.94rem; margin-bottom: 26px; word-break: keep-all; }
+  .auth-card .field { margin-bottom: 16px; }
+  .auth-card .field label { font-size: 0.88rem; margin-bottom: 7px; }
+  .auth-card .field input, .auth-card .field select { width: 100%; min-height: 54px; padding: 0 16px; border-radius: 14px; font-size: 16px !important; }
+  .auth-card .pw-wrap input { padding-right: 52px; }
+  .auth-card .pw-toggle { right: 6px; width: 46px; height: 46px; }
+  .auth-card .btn { min-height: 54px; margin-top: 10px; border-radius: var(--radius-pill); font-size: 1.02rem; font-weight: 700; }
+  .auth-card .form-msg { margin-top: 12px; }
+  /* 가입 신청 · 비밀번호 재설정: 누르기 쉬운 두 칸 버튼 */
+  .auth-links { gap: 10px; margin-top: 18px; font-size: 0.92rem; }
+  .auth-links a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid var(--line-soft); border-radius: var(--radius-pill); color: var(--ink); font-weight: 600; text-decoration: none !important; }
+  .auth-links a:active { background: var(--bg-subtle); }
+  .auth-notice { margin-top: 28px; padding: 0; background: none; font-size: 0.84rem; color: var(--muted); line-height: 1.65; word-break: keep-all; }
+  .auth-notice a { display: inline-block; margin-top: 8px; color: var(--accent); text-decoration: none !important; }
+  /* 로그인 화면에서는 하단의 로그인 버튼·안내가 필요 없음 */
+  html:has(.auth-wrap) .dock { display: none !important; }
+  html:has(.auth-wrap) body { padding-bottom: 0 !important; }
+}
