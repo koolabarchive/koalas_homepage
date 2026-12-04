@@ -7157,18 +7157,17 @@ html.composer-open .dock { display: none !important; }
 .lf-top, .lf-spin, .lf-done { display: none; }
 @media (max-width: 760px) {
   html.login-immersive .site-header, html.login-immersive .menu-dim { display: none !important; }
-  html.login-immersive:not(.lf-signup), html.login-immersive:not(.lf-signup) body { overflow: hidden; height: 100%; }
+  html.login-immersive, html.login-immersive body { overflow: hidden; height: 100%; }
   html.login-immersive .auth-wrap { flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 0 24px; }
-  html.login-immersive:not(.lf-signup) .auth-wrap { position: fixed; left: 0; right: 0; top: var(--lf-top, 0px); height: var(--lf-h, 100dvh); min-height: 0; background: var(--bg); }
-  html.login-immersive.lf-signup .auth-wrap { min-height: 100dvh; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+  html.login-immersive .auth-wrap { position: fixed; left: 0; right: 0; top: var(--lf-top, 0px); height: var(--lf-h, 100dvh); min-height: 0; background: var(--bg); }
   html.login-immersive .lf-top { display: flex; align-items: center; flex: none; height: calc(56px + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); margin-inline: -10px; }
   .lf-close { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--ink); }
   .lf-close:active { background: var(--bg-subtle); }
   .lf-close svg { width: 22px; height: 22px; }
-  html.login-immersive:not(.lf-signup) .auth-card { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-  html.login-immersive:not(.lf-signup) .auth-notice { display: none; }
-  html.login-immersive #login-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-top: 14px; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
-  html.login-immersive #login-panel[style*="none"] { display: none; }
+  html.login-immersive .auth-card { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  html.login-immersive .auth-notice { display: none; }
+  html.login-immersive #login-panel, html.login-immersive #signup-panel { flex: 1; min-height: 0; display: flex !important; flex-direction: column; padding-top: 14px; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  html.login-immersive #login-panel[style*="none"] { display: none !important; }
   html.login-immersive #login-panel h1 { font-size: 1.8rem; animation: lf-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
   html.login-immersive #login-panel .auth-sub { margin-bottom: 22px; font-size: 1rem; animation: lf-in 0.5s 0.06s cubic-bezier(0.22, 1, 0.36, 1) both; }
   html.login-immersive #login-panel .field { flex: none; animation: lf-in 0.5s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -7194,4 +7193,44 @@ html.composer-open .dock { display: none !important; }
   .lf-shake { animation: lf-shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) !important; }
   @keyframes lf-in { from { opacity: 0; transform: translateY(14px); } }
   @keyframes lf-shake { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-7px); } 40%, 60% { transform: translateX(7px); } }
+}
+
+/* ================================================================
+   가입 신청 (모바일, 단계형) — Step Progress 모션 (js/login-flow.js)
+   ================================================================ */
+.sp, .sg-act .sg-back, .sg-done { display: none; }
+@media (max-width: 760px) {
+  html.login-immersive #signup-panel[style*="none"] { display: none !important; }
+  html.login-immersive #signup-panel .form-msg { order: 3; }
+  html.login-immersive #signup-panel .sg-act { order: 4; }
+  html.login-immersive #signup-panel .auth-links { order: 5; }
+  html.login-immersive #signup-panel h1 { font-size: 1.8rem; text-align: left; }
+  html.login-immersive #signup-panel .auth-sub { min-height: 1.5em; margin-bottom: 20px; font-size: 1rem; text-align: left; }
+  /* 진행 표시 */
+  html.login-immersive .sp { display: block; --sp-dot: var(--bg-subtle); margin: 0 0 26px; }
+  .sp-track { position: relative; height: 32px; margin: 0 16px; }
+  .sp-track::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 4px; border-radius: 2px; background: var(--line-soft); }
+  .sp-bar { position: absolute; left: 0; top: 14px; width: 0; height: 4px; border-radius: 2px; background: #34d17a; will-change: width; }
+  .sp-dots { position: absolute; inset: 0; }
+  .sp-dot { position: absolute; top: 0; width: 32px; height: 32px; margin-left: -16px; border-radius: 50%; background: var(--sp-dot); color: var(--muted); display: grid; place-items: center; font-size: 0.82rem; font-weight: 700; will-change: transform; box-shadow: 0 0 0 4px var(--bg); }
+  .sp-dot b { position: absolute; font-weight: inherit; }
+  .sp-dot svg { position: absolute; width: 16px; height: 16px; fill: none; stroke: #04140a; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sp-names { position: relative; height: 18px; margin: 9px 16px 0; }
+  .sp-names span { position: absolute; top: 0; transform: translateX(-50%); font-size: 0.78rem; color: var(--muted); white-space: nowrap; transition: color 0.3s; }
+  .sp-names span.on { color: var(--ink); font-weight: 600; }
+  /* 단계 묶음: 지금 단계만 보이고 옆에서 들어옴 */
+  html.login-immersive .sg-step { display: none; flex: none; }
+  html.login-immersive .sg-step.on { display: block; animation: sg-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  html.login-immersive .sg-done.on { padding: 6px 0 4px; }
+  .sg-done strong { display: block; font-size: 1.14rem; margin-bottom: 8px; }
+  .sg-done p { font-size: 0.94rem; line-height: 1.7; color: var(--muted); word-break: keep-all; }
+  html.login-immersive #signup-panel .form-msg { margin: 0 0 12px; text-align: center; }
+  html.login-immersive .sg-act { display: flex; gap: 10px; flex: none; }
+  html.login-immersive .sg-act .sg-back { display: block; flex: 0 0 32%; min-height: 54px; border: 0; border-radius: var(--radius-pill); background: var(--bg-subtle); color: var(--ink); font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  html.login-immersive .sg-act #btn-signup { flex: 1; margin: 0; transition: opacity 0.2s ease; }
+  html.login-immersive .sg-act #btn-signup.busy { opacity: 0.6; pointer-events: none; }
+  html.login-immersive #signup-panel .auth-links { margin-top: 12px; }
+  html.login-immersive #signup-panel .auth-links a { min-height: 44px; border: 0; color: var(--muted); font-weight: 500; font-size: 0.9rem; }
+  html.login-immersive #signup-panel .auth-links a.primary { min-height: 54px; background: var(--accent-bg); color: #fff; font-weight: 700; font-size: 1.02rem; }
+  @keyframes sg-in { from { opacity: 0; transform: translateX(26px); } }
 }
