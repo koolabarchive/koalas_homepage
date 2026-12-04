@@ -6757,3 +6757,7 @@ html.composer-open .dock { display: none !important; }
 .cmp-field.row small { display: block; margin-top: 2px; font-size: 0.78rem; font-weight: 400; color: var(--muted); }
 .cmp-field.row input { flex: none; width: 22px; height: 22px; accent-color: var(--accent-bg); }
 @media (prefers-reduced-motion: reduce) { .cmp { animation: none; } }
+/* iOS: 날짜 칸이 창 밖으로 넘치고 글자가 가운데로 가는 문제 */
+.cmp-field { min-width: 0; }
+.cmp-field input[type="text"], .cmp-field input[type="date"] { display: block; box-sizing: border-box; min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; text-align: left; line-height: 44px; }
+.cmp-field input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
