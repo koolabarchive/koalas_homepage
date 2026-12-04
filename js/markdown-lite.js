@@ -9,6 +9,8 @@ export function renderMarkdown(src) {
 
   // 인라인 서식 (이미 이스케이프된 텍스트에 적용)
   const inline = (s) => s
+    // 본문에 넣은 첨부 사진: ![이름](att:파일아이디) — 주소는 화면에서 불러와 채움 (hydrateInlineImages)
+    .replace(/!\[([^\]]*)\]\(att:([\w-]+)\)/g, '<img class="md-att" alt="$1" data-att-id="$2">')
     .replace(/!\[([^\]]*)\]\((data:image\/[a-z+]+;base64,[A-Za-z0-9+/=]+|https?:\/\/[^)\s]+)\)/g,
       '<img alt="$1" src="$2" loading="lazy">')
     .replace(/`([^`]+)`/g, "<code>$1</code>")

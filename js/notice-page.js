@@ -10,7 +10,7 @@ import {
   collection, doc, getDoc, deleteDoc, onSnapshot, query, where,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {
-  initNoticeEditor, attachmentChips, bindAttachmentEvents, deleteNoticeAttachments,
+  initNoticeEditor, attachmentChips, bindAttachmentEvents, deleteNoticeAttachments, hydrateInlineImages,
 } from "./notice-form.js";
 import { buildNoticeList, buildNoticeDetail, esc } from "./notice-ui.js";
 
@@ -124,6 +124,7 @@ if (isConfigured) {
     }
 
     bindAttachmentEvents(db, board, { [p.id]: p });
+    hydrateInlineImages(db, board, p.attachments);
   }
 
   // 공유: 링크 복사는 항상, "공유" 버튼은 기기 공유 시트(Web Share)를

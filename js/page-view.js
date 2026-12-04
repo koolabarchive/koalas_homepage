@@ -10,7 +10,7 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/f
 import {
   collection, doc, getDoc, addDoc, deleteDoc, onSnapshot, query, where, serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { initNoticeEditor, bindAttachmentEvents, deleteNoticeAttachments, todayIso, isoToDot } from "./notice-form.js";
+import { initNoticeEditor, hydrateInlineImages, bindAttachmentEvents, deleteNoticeAttachments, todayIso, isoToDot } from "./notice-form.js";
 import { buildNoticeList, buildNoticeDetail, esc } from "./notice-ui.js";
 
 if (isConfigured) {
@@ -129,6 +129,7 @@ if (isConfigured) {
         });
       }
       bindAttachmentEvents(db, box, { [focused.id]: focused });
+      hydrateInlineImages(db, box, focused.attachments);
     } else {
       if (id && posts.length) history.replaceState(null, "", location.pathname + location.search);
       box.classList.remove("focused");

@@ -18,9 +18,12 @@ export const fmtSize = (b) => {
 };
 
 // ---------- 첨부 칩 (게시판·상세 공용) ----------
-export function attachmentChips(atts, key) {
+// skip: 본문에 이미 보이는 사진(fileId 집합)은 칩에서 뺍니다. 번호(data-att)는 원래 순서 그대로.
+export function attachmentChips(atts, key, skip) {
   if (!atts || !atts.length) return "";
+  if (skip && atts.every((a) => skip.has(a.fileId))) return "";
   return `<div class="att-list">` + atts.map((a, i) => {
+    if (skip && skip.has(a.fileId)) return "";
     const isImg = (a.type || "").startsWith("image/");
     return `<span class="att-chip">
       <button type="button" class="att-dl" data-att="${key}:${i}" title="다운로드">${esc(a.name)} <small>${fmtSize(a.size)}</small></button>
@@ -38,7 +41,9 @@ const badgeBits = (p) =>
   `${p.scope === "member" ? `<span class="scope-chip">멤버 전용</span>` : ""}`;
 
 // 올린 지 7일이 안 된 글에는 "새 글" 점을 붙입니다.
-const isNew = (p) => { const t = Date.parse(p.date || ""); return !isNaN(t) && Date.now() - t < 7 * 864e5 && Date.now() >= t - 864e5; };
+// 본문에 넣은 첨부 사진의 파일 아이디들
+export const inlineAttIds = (content) => new Set([...String(content || "").matchAll(/!\[[^\]]*\]\(att:([\w-]+)\)/g)].map((m) => m[1]));
+const isNew = (p) => { const t = Date.parse(String(p.date || "").trim().replaceAll(".", "-")); return !isNaN(t) && Date.now() - t < 7 * 864e5 && Date.now() >= t - 864e5; };
 
 // 목록: 행을 누르면 상세로 이동합니다 (data-open에 글 id).
 export function buildNoticeList(posts) {
@@ -76,7 +81,7 @@ export function buildNoticeDetail(p, others, { isAdmin = false } = {}) {
       </div>
     </header>
     ${p.content ? `<div class="nd-body md-body">${renderMarkdown(p.content)}</div>` : ""}
-    ${attachmentChips(p.attachments, p.id)}
+    ${attachmentChips(p.attachments, p.id, inlineAttIds(p.content))}
     ${isAdmin ? `<div class="nd-actions">
       <button class="btn-sm" data-edit="${p.id}">수정</button>
       <button class="btn-sm danger" data-del="${p.id}">삭제</button>
