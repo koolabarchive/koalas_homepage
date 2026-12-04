@@ -559,15 +559,18 @@
 
 // ---------- 프로젝트 상세(모바일): 위에 붙는 섹션 바로가기 + 달력 아래 일정 목록 ----------
 (function () {
-  if (!document.getElementById("pj-intro") || !window.matchMedia("(max-width: 760px)").matches) return;
-  var head = document.querySelector(".detail-head");
+  // 프로젝트 상세 · 스터디 상세 · 스터디 목록
+  var isList = !!document.getElementById("recruit-list");
+  if (!(document.querySelector(".detail-head") || isList) || !window.matchMedia("(max-width: 760px)").matches) return;
+  var head = document.querySelector(".detail-head") || document.querySelector(".page-head");
   var secs = Array.prototype.filter.call(document.querySelectorAll("section.section"), function (s) { return s.querySelector(".section-head h2"); });
   if (head && secs.length) {
     var nav = document.createElement("nav");
     nav.className = "mg-nav pj-nav";
     nav.setAttribute("aria-label", "이 페이지 바로가기");
     head.parentNode.insertBefore(nav, head.nextSibling);
-    var SHORT = { "프로젝트 소개": "소개", "연구 참가 신청 · 문의": "참가 신청", "프로젝트 달력": "달력", "공지사항": "공지" };
+    var SHORT = { "프로젝트 소개": "소개", "연구 참가 신청 · 문의": "참가 신청", "프로젝트 달력": "달력", "공지사항": "공지",
+      "스터디 모집": "모집", "운영 중인 스터디": "운영 중", "종료된 스터디": "종료", "스터디 공지": "공지", "스터디 자료": "자료", "스터디 달력": "달력" };
     var build = function () {
       nav.innerHTML = secs.map(function (s, i) {
         if (s.style.display === "none") return "";
