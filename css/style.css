@@ -6592,3 +6592,73 @@ html[lang="en"] .hero h1.hero-roll { font-size: clamp(1.5rem, 6.4vw, 3rem); }
   /* 푸터: 이동은 하단 바·메뉴가 맡으므로 모바일에서는 없앰 */
   .site-footer { display: none; }
 }
+
+/* 공지: 새 글 점 (7일 이내) */
+.b-new { display: inline-block; width: 6px; height: 6px; margin-left: 4px; border-radius: 50%; background: var(--accent); vertical-align: 0.5em; }
+
+/* ================================================================
+   모바일 최적화 2단계 — 공지사항 (목록 · 글 보기). PC는 그대로.
+   ================================================================ */
+@media (max-width: 760px) {
+  /* ----- 목록: 말머리는 제목 윗줄, 오른쪽에 > 로 눌러 들어가는 줄임을 표시 ----- */
+  .board-item .b-row[data-open] { position: relative; padding: 14px 30px 14px 4px; gap: 5px; }
+  .board-item .b-row[data-open]::after {
+    content: "";
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-right: 1.8px solid var(--muted);
+    border-bottom: 1.8px solid var(--muted);
+    opacity: 0.55;
+    transform: translateY(-50%) rotate(-45deg);
+  }
+  .board-item .b-row[data-open]:active { background: var(--tint); }
+  .board-item .b-badges { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .board-item .b-badges .badge { margin-right: 0; }
+  .board-item .b-row[data-open] .b-title { font-size: 1.02rem; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  /* 관리자 글쓰기 버튼은 목록 위로 (긴 목록 끝까지 내리지 않아도 되게) */
+  .container:has(> #notice-board) { display: flex; flex-direction: column; }
+  .container:has(> #notice-board) > .board-toolbar { order: -1; margin: 0 0 6px; }
+  #notice-board.focused ~ .board-toolbar { display: none !important; }
+
+  /* ----- 글 보기: 페이지 머리를 접고 본문을 화면 폭 가득 ----- */
+  body:has(#notice-board.focused) .page-head { display: none; }
+  body:has(#notice-board.focused) .page-head + .section { padding-top: 0; }
+  /* 위쪽에 붙어 따라오는 "목록으로" 줄 */
+  #notice-board.focused .nd-top {
+    position: sticky;
+    top: var(--header-h, 61px);
+    z-index: 20;
+    margin: 0 calc(var(--gutter, 24px) * -1) 18px;
+    padding: 0 calc(var(--gutter, 24px) - 10px);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  #notice-board.focused .nd-top .nd-back {
+    min-height: 46px;
+    padding-inline: 10px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  #notice-board.focused .notice-detail { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  #notice-board.focused .nd-head { padding-bottom: 16px; margin-bottom: 20px; }
+  #notice-board.focused .nd-title { font-size: 1.38rem; line-height: 1.4; }
+  #notice-board.focused .nd-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  #notice-board.focused .nd-meta { margin-top: 0; }
+  #notice-board.focused .nd-body { font-size: 1rem; line-height: 1.8; overflow-wrap: anywhere; }
+  #notice-board.focused .nd-body img { max-width: 100%; height: auto; border-radius: 12px; }
+  #notice-board.focused .nd-body pre, #notice-board.focused .nd-body table { display: block; max-width: 100%; overflow-x: auto; }
+  /* 첨부: 한 줄에 하나씩, 화면 폭 가득 */
+  #notice-board.focused .att-list { display: flex; flex-direction: column; gap: 8px; }
+  #notice-board.focused .att-chip { display: flex; width: 100%; }
+  #notice-board.focused .att-chip .att-dl { flex: 1; min-width: 0; min-height: 48px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #notice-board.focused .nd-actions { margin-top: 22px; }
+  #notice-board.focused .nd-more { margin-top: 34px; padding-top: 22px; border-top: 8px solid var(--bg-subtle); margin-inline: calc(var(--gutter, 24px) * -1); padding-inline: var(--gutter, 24px); }
+}
