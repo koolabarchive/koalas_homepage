@@ -7255,3 +7255,24 @@ html.composer-open .dock { display: none !important; }
   html.login-immersive.lf-kb .sp-names { display: none; }
   html.login-immersive.lf-kb .sg-act .sg-back, html.login-immersive.lf-kb .sg-act #btn-signup { min-height: 50px; }
 }
+
+/* 키보드 압축 모드: 자리가 남는 단계는 간격을 넉넉하게 (입력칸이 둘인 가입 3단계만 촘촘하게 유지) */
+@media (max-width: 760px) {
+  html.login-immersive.lf-kb #login-panel, html.login-immersive.lf-kb #signup-panel { padding-top: calc(18px + env(safe-area-inset-top, 0px)); }
+  html.login-immersive.lf-kb #login-panel h1, html.login-immersive.lf-kb #signup-panel h1 { font-size: 1.3rem; margin-bottom: 4px; }
+  html.login-immersive.lf-kb #login-panel .auth-sub, html.login-immersive.lf-kb #signup-panel .auth-sub { margin-bottom: 20px; }
+  html.login-immersive.lf-kb .sp { margin-bottom: 22px; }
+  html.login-immersive.lf-kb .auth-card .field { margin-bottom: 18px; }
+  html.login-immersive.lf-kb .auth-card .field label { margin-bottom: 7px; }
+  html.login-immersive.lf-kb .auth-links { margin-top: 10px; }
+  html.login-immersive.lf-kb #signup-panel:has(.sg-step.on #su-email) { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+  html.login-immersive.lf-kb #signup-panel:has(.sg-step.on #su-email) h1 { font-size: 1.2rem; margin-bottom: 2px; }
+  html.login-immersive.lf-kb #signup-panel:has(.sg-step.on #su-email) .auth-sub { margin-bottom: 12px; }
+  html.login-immersive.lf-kb #signup-panel:has(.sg-step.on #su-email) .sp { margin-bottom: 12px; }
+  html.login-immersive.lf-kb #signup-panel:has(.sg-step.on #su-email) .field { margin-bottom: 10px; }
+  html.login-immersive.lf-kb #signup-panel:has(.sg-step.on #su-email) .field label { margin-bottom: 4px; }
+}
+@media (max-width: 760px) {
+  /* 자리가 모자라도 제목·안내·진행 표시가 눌려 겹치지 않게 (넘치는 링크는 아래로 밀려남) */
+  html.login-immersive .auth-card h1, html.login-immersive .auth-card .auth-sub, html.login-immersive .sp, html.login-immersive .auth-card .form-msg, html.login-immersive .auth-links { flex: none; }
+}
