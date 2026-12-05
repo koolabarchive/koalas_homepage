@@ -3,7 +3,7 @@
 // 화면 전체가 스크롤 없는 로그인 화면이 됩니다.
 //  1) 이메일만 먼저 묻고 "다음"
 //  2) 비밀번호 칸이 아래에서 올라오고 버튼이 "로그인"으로 바뀜
-//  (가입 신청은 이름 → 소속 → 계정 → 완료 네 단계, 위에 진행 표시)
+//  (가입 신청은 이름 → 소속 → 이메일 → 비밀번호 → 완료 다섯 단계, 위에 진행 표시)
 //  3) 로그인을 누르면 글자가 빠지고 버튼이 동그랗게 닫히며 고리가 돎 → 틀리면 원래대로(비밀번호 칸 흔들림),
 //     맞으면 초록 알약으로 열리며 체크가 그려지고 "로그인 완료"가 올라온 뒤 다음 화면으로
 // 실제 인증은 js/auth.js가 그대로 맡고, 여기서는 #login-msg의 변화만 지켜봅니다.
@@ -155,7 +155,7 @@
     setTimeout(function () { location.href = url; }, 1050);
   };
 
-  // ---------- 가입 신청: 단계형 (이름 → 소속 → 계정 → 완료) + Step Progress 모션 ----------
+  // ---------- 가입 신청: 단계형 (이름 → 소속 → 이메일 → 비밀번호 → 완료) + Step Progress 모션 ----------
   // 초록 줄이 지금 단계까지 스프링으로 차오르고, 끝낸 단계는 체크가 그려지며, 지금 단계는 톡 튀어 오릅니다.
   var sg = (function () {
     if (!signup) return null;
@@ -164,8 +164,8 @@
     var fName = q("su-name").closest(".field"), fAffil = q("su-affil").closest(".field"), fEtc = q("su-affil-etc-wrap"),
         fRow = q("su-position").closest(".field-row"), fEmail = q("su-email").closest(".field"), fPw = q("su-password").closest(".field");
     if (!sBtn || !fName || !fAffil || !fRow || !fEmail || !fPw) return null;
-    var NAMES = ["이름", "소속", "계정", "완료"], N = NAMES.length;
-    var SUBS = ["이름을 알려 주세요.", "소속과 과정을 선택해 주세요.", "로그인에 쓸 이메일과 비밀번호를 정해 주세요.", ""];
+    var NAMES = ["이름", "소속", "이메일", "비밀번호", "완료"], N = NAMES.length, LAST = N - 2;   // LAST = 마지막 입력 단계
+    var SUBS = ["이름을 알려 주세요.", "소속과 과정을 선택해 주세요.", "로그인에 쓸 이메일을 입력해 주세요.", "비밀번호를 정해 주세요.", ""];
 
     // 진행 표시
     var sp = document.createElement("div");
@@ -240,7 +240,7 @@
     }
 
     // 입력칸을 단계별 묶음으로
-    var panes = [[fName], [fAffil, fEtc, fRow], [fEmail, fPw]].map(function (list) {
+    var panes = [[fName], [fAffil, fEtc, fRow], [fEmail], [fPw]].map(function (list) {
       var pane = document.createElement("div"); pane.className = "sg-step";
       list[0].parentNode.insertBefore(pane, list[0]);
       list.forEach(function (el) { if (el) pane.appendChild(el); });
@@ -249,7 +249,7 @@
     var donePane = document.createElement("div");
     donePane.className = "sg-step sg-done";
     donePane.innerHTML = '<strong>가입 신청이 접수되었어요</strong><p>관리자가 승인하면 로그인할 수 있습니다. 승인 관련 문의는 연구실 이메일로 연락해 주세요.</p>';
-    panes[2].parentNode.insertBefore(donePane, panes[2].nextSibling);
+    panes[LAST].parentNode.insertBefore(donePane, panes[LAST].nextSibling);
     panes.push(donePane);
     // 이전 · 다음 버튼 줄
     var act = document.createElement("div"); act.className = "sg-act";
@@ -274,7 +274,7 @@
       panes.forEach(function (pn, k) { pn.classList.toggle("on", k === i); });
       sp.setAttribute("aria-valuenow", String(i + 1)); sp.setAttribute("aria-valuetext", NAMES[i]);
       if (sSub) sSub.textContent = SUBS[i];
-      sBtn.textContent = i === 2 ? submitText : "다음";
+      sBtn.textContent = i === LAST ? submitText : "다음";
       back.style.display = i === 0 || i === N - 1 ? "none" : "";
       sBtn.style.display = i === N - 1 ? "none" : "";
       if (backLink) backLink.classList.toggle("primary", i === N - 1);
@@ -293,6 +293,8 @@
       }
       if (i === 2) {
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q("su-email").value.trim())) { err("이메일 주소를 확인해 주세요.", fEmail); q("su-email").focus(); return false; }
+      }
+      if (i === 3) {
         if (q("su-password").value.length < 6) { err("비밀번호는 6자 이상이어야 합니다.", fPw); q("su-password").focus(); return false; }
       }
       return true;
@@ -301,13 +303,12 @@
       if (!e.target.closest("#btn-signup")) return;
       if (waiting) { e.stopPropagation(); e.preventDefault(); return; }
       if (!valid(cur)) { e.stopPropagation(); e.preventDefault(); return; }
-      if (cur < 2) { e.stopPropagation(); e.preventDefault(); go(cur + 1, true); return; }
+      if (cur < LAST) { e.stopPropagation(); e.preventDefault(); go(cur + 1, true); return; }
       waiting = true; sBtn.classList.add("busy");   // 마지막 단계: 실제 가입 처리(auth.js)로 넘김
     }, true);
     signup.addEventListener("keydown", function (e) {
       if (e.key !== "Enter" || e.target.tagName !== "INPUT") return;
       e.preventDefault();
-      if (e.target.id === "su-email") { q("su-password").focus(); return; }
       sBtn.click();
     });
     back.addEventListener("click", function () { if (!waiting) go(cur - 1, true); });
