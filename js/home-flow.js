@@ -2,7 +2,6 @@
 //
 // - 첫 화면(히어로)만 화면 높이에 맞추고, 아래 섹션은 내용만큼 이어서 스크롤
 // - 섹션이 화면에 들어오면 내용이 아래에서 차례로 올라옴 (토스 실측: 80px · 흐림 없이)
-// - 첫 화면 아래 가운데 화살표: 누르면 다음 섹션으로 부드럽게 이동, 조금 내리면 사라짐
 (function () {
   var html = document.documentElement;
   if (!html.classList.contains("home-flow")) return;
@@ -32,33 +31,7 @@
   var sections = function () {
     return Array.prototype.filter.call(document.querySelectorAll(".snap-panel"), function (s) { return getComputedStyle(s).display !== "none"; });
   };
-  var headerH = function () { return header ? header.offsetHeight : 0; };
-
-  // ---------- 첫 화면 아래 화살표 ----------
-  var hint = document.createElement("button");
-  hint.type = "button";
-  hint.className = "snap-hint";
-  hint.setAttribute("aria-label", "다음 섹션으로");
-  hint.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-  document.body.appendChild(hint);
-  hint.addEventListener("click", function () {
-    var next = sections()[1];
-    if (next) window.scrollTo({ top: next.getBoundingClientRect().top + window.scrollY - headerH(), behavior: reduce ? "auto" : "smooth" });
-  });
-
   // (상단 바가 내리면 숨고 올리면 나타나는 동작은 모든 페이지 공통으로 js/main.js에)
-  var ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      ticking = false;
-      var y = window.scrollY;
-      hint.classList.toggle("show", y < 40 && sections().length > 1);
-    });
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
 
   // ---------- 섹션 내용이 아래에서 차례로 올라옴 ----------
   if (reduce || !("IntersectionObserver" in window)) return;

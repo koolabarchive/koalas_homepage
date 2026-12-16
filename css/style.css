@@ -7521,7 +7521,15 @@ html.hero-in .hero-card h1.hero-line > span:nth-child(2) { transition-delay: 0.5
 html.hero-in .hero-card h1.hero-line > span:nth-child(3) { transition-delay: 0.65s; }
 @media (min-width: 900px) {
   .hero-card .hero-photo { object-position: 50% 40%; }
-  html .hero .hero-card h1.hero-line { align-items: flex-start; font-size: clamp(2.6rem, 4.4vw, 3.6rem); }
+  /* 토스 PC 첫 화면처럼: 구절을 한 줄에 가운데로, 구절 사이를 넓게 */
+  html .hero .hero-card h1.hero-line { flex-direction: row; flex-wrap: nowrap; justify-content: center; align-items: baseline; column-gap: 0.7em; row-gap: 0; font-size: clamp(1.9rem, 3.5vw, 3.4rem); }
+  .hero-card:has(.hero-photo) .hero-inner { align-self: flex-end; width: 100%; max-width: none; padding: 0 48px 56px; text-align: center; }
   .hero-card:has(.hero-photo) .hero-inner { flex: 1 1 auto; }
-  .hero-card:has(.hero-photo)::after { height: 66%; background: linear-gradient(to top right, rgba(8, 14, 28, 0.6), rgba(8, 14, 28, 0) 70%); }
+  .hero-card:has(.hero-photo)::after { height: 50%; background: linear-gradient(to top, rgba(8, 14, 28, 0.6), rgba(8, 14, 28, 0)); }
 }
+
+/* 홈 첫 화면: 아래로 내리라는 화살표는 쓰지 않음 (토스처럼) */
+html.home-flow .snap-hint { display: none !important; }
+/* 하단 바가 없으니 문장을 조금 아래로 */
+html.home-flow.has-dock .hero-card:has(.hero-photo) .hero-inner { padding-bottom: calc(var(--dock-h, 64px) + 40px); }
+@media (min-width: 900px) { html.home-flow.has-dock .hero-card:has(.hero-photo) .hero-inner { padding-bottom: 56px; } }
