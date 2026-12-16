@@ -1,0 +1,4481 @@
+{
+ "mobile": {
+  "shots": 32,
+  "data": {
+   "vars": {},
+   "fontFaces": [],
+   "bodyFont": "\"Toss Product Sans OTF\", sans-serif",
+   "bodyBg": "rgba(0, 0, 0, 0)",
+   "bodyColor": "rgb(0, 0, 0)",
+   "header": {
+    "tag": "NAV",
+    "cls": "_1wyxn11",
+    "height": 0,
+    "position": "relative",
+    "top": "auto",
+    "background": "rgba(0, 0, 0, 0)",
+    "backdrop": "none",
+    "boxShadow": "none",
+    "borderBottom": "0px none rgb(0, 0, 0)",
+    "zIndex": "1",
+    "links": []
+   },
+   "sections": [
+    {
+     "index": 1,
+     "tag": "section",
+     "cls": "agx6f00",
+     "top": 0,
+     "height": 3683,
+     "background": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "padding": "0px",
+     "position": "relative",
+     "label": null,
+     "heading": {
+      "tag": "h2",
+      "cls": "_2xqi922",
+      "text": "금융부터 일상까지\n마침내\n토스 하나로",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "700",
+      "lineHeight": "46px",
+      "letterSpacing": "normal",
+      "color": "rgb(255, 255, 255)",
+      "textAlign": "center",
+      "whiteSpace": "pre-wrap",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "headings": [
+      "금융부터 일상까지\n마침내\n토스 하나로",
+      "자산을 관리하는 일은 한껏 단순하게"
+     ],
+     "sub": {
+      "tag": "span",
+      "cls": "_1bxz3zh5 _5jkbx05",
+      "text": "몇 번만 누르면 끝나는 송금",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "24px",
+      "fontWeight": "700",
+      "lineHeight": "33.6px",
+      "letterSpacing": "-0.48px",
+      "color": "rgb(255, 255, 255)",
+      "textAlign": "start",
+      "whiteSpace": "normal",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "buttons": [],
+     "cards": [
+      {
+       "tag": "div",
+       "cls": "_1bxz3zh1",
+       "w": 362,
+       "h": 460,
+       "radius": "32px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "div",
+       "cls": "sktwvi4",
+       "w": 362,
+       "h": 281,
+       "radius": "32px",
+       "shadow": "none",
+       "bg": "rgb(242, 244, 246)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "img",
+       "cls": "sktwvi5",
+       "w": 326,
+       "h": 269,
+       "radius": "19px",
+       "shadow": "rgba(99, 109, 131, 0) 0px 193px 54px 0px, rgba(99, 109, 131, 0.01) 0px 123px 49px 0px, rgba(99, 109, 131, 0.05) 0px 69px 42px 0px, rgba(99, 109, 131, 0.09) 0px 31px 31px 0px, rgba(99, 109, 131, 0.1) 0px 8px 17px 0px",
+       "bg": "rgba(251, 251, 252, 0.9)",
+       "overflow": "clip"
+      },
+      {
+       "tag": "div",
+       "cls": "_1ct9ihb0 _1ct9ihb1",
+       "w": 108,
+       "h": 48,
+       "radius": "136px",
+       "shadow": "none",
+       "bg": "rgba(7, 25, 76, 0.05)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "div",
+       "cls": "sktwvi4",
+       "w": 362,
+       "h": 281,
+       "radius": "32px",
+       "shadow": "none",
+       "bg": "rgb(242, 244, 246)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "img",
+       "cls": "sktwvi5",
+       "w": 308,
+       "h": 136,
+       "radius": "19px",
+       "shadow": "rgba(99, 109, 131, 0) 0px 193px 54px 0px, rgba(99, 109, 131, 0.01) 0px 123px 49px 0px, rgba(99, 109, 131, 0.05) 0px 69px 42px 0px, rgba(99, 109, 131, 0.09) 0px 31px 31px 0px, rgba(99, 109, 131, 0.1) 0px 8px 17px 0px",
+       "bg": "rgba(251, 251, 252, 0.9)",
+       "overflow": "clip"
+      }
+     ],
+     "gaps": [
+      "8px",
+      "60px",
+      "14px"
+     ]
+    },
+    {
+     "index": 2,
+     "tag": "section",
+     "cls": "_1s59b400",
+     "top": 3683,
+     "height": 4581,
+     "background": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "padding": "160px 20px",
+     "position": "relative",
+     "label": null,
+     "heading": {
+      "tag": "h2",
+      "cls": "_5jkbx01 _1s59b401",
+      "text": "공부할 필요 없이\n누구나 금융 전문가로",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "36px",
+      "fontWeight": "700",
+      "lineHeight": "46.08px",
+      "letterSpacing": "-0.72px",
+      "color": "rgb(28, 31, 37)",
+      "textAlign": "center",
+      "whiteSpace": "pre-line",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "headings": [
+      "공부할 필요 없이\n누구나 금융 전문가로",
+      "지금 바로 받을 수 있는\n대출 금리와 한도만 보여드려요",
+      "내가 자주 쓰는 카드보다\n더 혜택 좋은 카드가 있는지 찾아드려요",
+      "전문가가 내 보험을 분석하고\n나에게 필요 없는 보장을 알려드려요",
+      "토스증권 AI로\n실적발표・어닝콜 실시간 분석",
+      "신경 쓰지 않아도\n자동으로 주식 모으기"
+     ],
+     "sub": {
+      "tag": "span",
+      "cls": "subtitle1-left",
+      "text": "수많은",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "28px",
+      "fontWeight": "700",
+      "lineHeight": "39.2px",
+      "letterSpacing": "-0.56px",
+      "color": "rgb(28, 31, 37)",
+      "textAlign": "center",
+      "whiteSpace": "normal",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "buttons": [
+      {
+       "text": "",
+       "height": 26,
+       "width": 62.03125,
+       "padding": "3px 10px",
+       "radius": "20px",
+       "background": "rgba(217, 217, 217, 0.03)",
+       "color": "rgb(0, 0, 0)",
+       "fontSize": "16px",
+       "fontWeight": "400",
+       "border": "1px solid rgba(78, 77, 76, 0.44)"
+      },
+      {
+       "text": "",
+       "height": 34.560546875,
+       "width": 144,
+       "padding": "8px 12px",
+       "radius": "12px",
+       "background": "rgba(0, 0, 0, 0)",
+       "color": "rgb(0, 0, 0)",
+       "fontSize": "16px",
+       "fontWeight": "400",
+       "border": "0px none rgb(0, 0, 0)"
+      },
+      {
+       "text": "",
+       "height": 34.5595703125,
+       "width": 144,
+       "padding": "8px 12px",
+       "radius": "12px",
+       "background": "rgba(0, 0, 0, 0)",
+       "color": "rgb(0, 0, 0)",
+       "fontSize": "16px",
+       "fontWeight": "400",
+       "border": "0px none rgb(0, 0, 0)"
+      },
+      {
+       "text": "",
+       "height": 22,
+       "width": 298,
+       "padding": "0px",
+       "radius": "0px",
+       "background": "rgba(0, 0, 0, 0)",
+       "color": "rgb(0, 0, 0)",
+       "fontSize": "16px",
+       "fontWeight": "400",
+       "border": "0px none rgb(0, 0, 0)"
+      }
+     ],
+     "cards": [
+      {
+       "tag": "span",
+       "cls": "c7nhwzk",
+       "w": 104,
+       "h": 108,
+       "radius": "100%",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "span",
+       "cls": "c7nhwzk",
+       "w": 104,
+       "h": 108,
+       "radius": "100%",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "span",
+       "cls": "c7nhwzk",
+       "w": 104,
+       "h": 108,
+       "radius": "100%",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "div",
+       "cls": "va7kyf0",
+       "w": 362,
+       "h": 434,
+       "radius": "32px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "div",
+       "cls": "jvhjhm3",
+       "w": 266,
+       "h": 340,
+       "radius": "36px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "li",
+       "cls": "jvhjhm5",
+       "w": 240,
+       "h": 40,
+       "radius": "16px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "hidden"
+      }
+     ],
+     "gaps": [
+      "160px",
+      "32px",
+      "4px",
+      "60px",
+      "18px",
+      "6px",
+      "10px",
+      "8px"
+     ]
+    },
+    {
+     "index": 3,
+     "tag": "section",
+     "cls": "srcxvq0 srcxvqc",
+     "top": 10354,
+     "height": 228,
+     "background": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "padding": "0px",
+     "position": "relative",
+     "label": {
+      "tag": "p",
+      "cls": "srcxvqa srcxvqj",
+      "text": "Toss Shopping",
+      "fontFamily": "\"Geist Mono\", \"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "22.4px",
+      "letterSpacing": "normal",
+      "color": "rgb(78, 83, 92)",
+      "textAlign": "start",
+      "whiteSpace": "normal",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "heading": {
+      "tag": "h2",
+      "cls": "srcxvqb srcxvqk",
+      "text": "매달 800만명이 방문하는\n또 하나의 강력한 상권,\n토스쇼핑.",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "28px",
+      "fontWeight": "700",
+      "lineHeight": "40.6px",
+      "letterSpacing": "normal",
+      "color": "rgb(51, 56, 64)",
+      "textAlign": "start",
+      "whiteSpace": "pre-line",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "headings": [
+      "매달 800만명이 방문하는\n또 하나의 강력한 상권,\n토스쇼핑."
+     ],
+     "sub": null,
+     "buttons": [],
+     "cards": [
+      {
+       "tag": "div",
+       "cls": "srcxvq1 srcxvqd",
+       "w": 402,
+       "h": 789,
+       "radius": "13px",
+       "shadow": "rgba(7, 25, 76, 0.05) 0px 3.561px 17.804px 0px",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "div",
+       "cls": "_74gl4o0 srcxvq6 srcxvqh",
+       "w": 322,
+       "h": 224,
+       "radius": "20px",
+       "shadow": "rgba(0, 27, 55, 0.1) 0px 24px 60px -30px, rgba(0, 27, 55, 0.1) 0px 28px 120px -12px",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "hidden"
+      }
+     ],
+     "gaps": [
+      "3.86141px",
+      "9.92933px",
+      "6.61955px",
+      "2.09619px",
+      "22px"
+     ]
+    },
+    {
+     "index": 4,
+     "tag": "section",
+     "cls": "oj035k0 oj035ke",
+     "top": 11019,
+     "height": 493,
+     "background": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "padding": "0px",
+     "position": "relative",
+     "label": null,
+     "heading": {
+      "tag": "h2",
+      "cls": "oj035k3 oj035kk",
+      "text": "안정적인 현금 흐름을 위해\n구매가 확정되면\n2일 안에 정산해드려요.",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "28px",
+      "fontWeight": "700",
+      "lineHeight": "40.6px",
+      "letterSpacing": "normal",
+      "color": "rgb(51, 56, 64)",
+      "textAlign": "start",
+      "whiteSpace": "pre-line",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "headings": [
+      "안정적인 현금 흐름을 위해\n구매가 확정되면\n2일 안에 정산해드려요."
+     ],
+     "sub": {
+      "tag": "span",
+      "cls": "_1ct9ihb8",
+      "text": "토",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "lineHeight": "22.4px",
+      "letterSpacing": "-0.28px",
+      "color": "rgb(28, 31, 37)",
+      "textAlign": "start",
+      "whiteSpace": "pre",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "buttons": [],
+     "cards": [
+      {
+       "tag": "div",
+       "cls": "oj035kb oj035kg",
+       "w": 263,
+       "h": 263,
+       "radius": "20px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "div",
+       "cls": "oj035kc oj035kh",
+       "w": 263,
+       "h": 263,
+       "radius": "20px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "div",
+       "cls": "_1ct9ihb0 _1ct9ihb1",
+       "w": 167,
+       "h": 48,
+       "radius": "136px",
+       "shadow": "none",
+       "bg": "rgba(7, 25, 76, 0.05)",
+       "overflow": "hidden"
+      }
+     ],
+     "gaps": [
+      "24px",
+      "14px"
+     ]
+    },
+    {
+     "index": 5,
+     "tag": "section",
+     "cls": "_1wr7bfo0 _1wr7bfo1",
+     "top": 11672,
+     "height": 461,
+     "background": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "padding": "0px",
+     "position": "relative",
+     "label": null,
+     "heading": {
+      "tag": "h2",
+      "cls": "_1wr7bfo9 _5jkbx04",
+      "text": "상품마다 판매 전략이 다르듯\n광고 노출 전략도 다르게\nAds",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "28px",
+      "fontWeight": "700",
+      "lineHeight": "39.2px",
+      "letterSpacing": "-0.56px",
+      "color": "rgb(28, 31, 37)",
+      "textAlign": "start",
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "headings": [
+      "상품마다 판매 전략이 다르듯\n광고 노출 전략도 다르게\nAds"
+     ],
+     "sub": {
+      "tag": "span",
+      "cls": "_17p9b8ne",
+      "text": "토스 AI",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "10px",
+      "fontWeight": "700",
+      "lineHeight": "13.5px",
+      "letterSpacing": "normal",
+      "color": "rgb(255, 255, 255)",
+      "textAlign": "start",
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "buttons": [],
+     "cards": [
+      {
+       "tag": "div",
+       "cls": "_1wr7bfoe",
+       "w": 240,
+       "h": 343,
+       "radius": "32px",
+       "shadow": "none",
+       "bg": "rgb(255, 255, 255)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "div",
+       "cls": "_1wr7bfog",
+       "w": 240,
+       "h": 271,
+       "radius": "22px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "img",
+       "cls": "_17p9b8n9",
+       "w": 149,
+       "h": 128,
+       "radius": "12px 12px 0px 0px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "clip"
+      },
+      {
+       "tag": "div",
+       "cls": "_17p9b8na",
+       "w": 149,
+       "h": 128,
+       "radius": "16px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "img",
+       "cls": "_1wr7bfof",
+       "w": 216,
+       "h": 244,
+       "radius": "32px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "clip"
+      },
+      {
+       "tag": "div",
+       "cls": "_1wr7bfoe",
+       "w": 240,
+       "h": 343,
+       "radius": "32px",
+       "shadow": "none",
+       "bg": "rgb(255, 255, 255)",
+       "overflow": "hidden"
+      }
+     ],
+     "gaps": [
+      "6px",
+      "16px",
+      "2px",
+      "4px"
+     ]
+    },
+    {
+     "index": 6,
+     "tag": "section",
+     "cls": "_1gz69il1",
+     "top": 12133,
+     "height": 3367,
+     "background": "rgb(243, 243, 243)",
+     "backgroundImage": "none",
+     "padding": "0px",
+     "position": "relative",
+     "label": {
+      "tag": "p",
+      "cls": "nsaeak3",
+      "text": "Toss Ads",
+      "fontFamily": "\"Geist Mono\", \"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "22.4px",
+      "letterSpacing": "-0.28px",
+      "color": "rgb(78, 83, 92)",
+      "textAlign": "center",
+      "whiteSpace": "normal",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "heading": {
+      "tag": "h2",
+      "cls": "nsaeak2 _5jkbx01",
+      "text": "토스의\n3,000만 고객이\n내 고객이 될 때까지",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "36px",
+      "fontWeight": "700",
+      "lineHeight": "46.08px",
+      "letterSpacing": "-0.72px",
+      "color": "rgb(28, 31, 37)",
+      "textAlign": "center",
+      "whiteSpace": "pre-line",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "headings": [
+      "토스의\n3,000만 고객이\n내 고객이 될 때까지",
+      "우리 상품을 좋아할\n고객만 찾아서\n비용은 최소화・효과는 극대화",
+      "함께 매출을 만드는\n든든한 비즈니스 파트너로서"
+     ],
+     "sub": {
+      "tag": "p",
+      "cls": "nsaeaka _5jkbx0d content-body",
+      "text": "토스애즈는 고객이 동의한 데이터로 브랜드의 잠재 고객을 찾아내요. 평소 어디에 돈을 쓰는지 보면 다음엔 뭘 살지도 예상할 수 있거든요. 맞춤형 광고로 보여주니 고객 입장에서는 유용한 정보라고 느끼죠.",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "25.6px",
+      "letterSpacing": "-0.32px",
+      "color": "rgb(78, 83, 92)",
+      "textAlign": "start",
+      "whiteSpace": "normal",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "buttons": [],
+     "cards": [
+      {
+       "tag": "div",
+       "cls": "_1ct9ihb0 _1ct9ihb1 nsaeakb arrow-button",
+       "w": 167,
+       "h": 48,
+       "radius": "136px",
+       "shadow": "none",
+       "bg": "rgba(7, 25, 76, 0.05)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "div",
+       "cls": "dlzx4pp dlzx4po",
+       "w": 362,
+       "h": 378,
+       "radius": "32px",
+       "shadow": "none",
+       "bg": "rgb(245, 245, 245)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "div",
+       "cls": "dlzx4pq dlzx4po",
+       "w": 362,
+       "h": 378,
+       "radius": "32px",
+       "shadow": "none",
+       "bg": "rgb(245, 245, 245)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "img",
+       "cls": "_1iy70yb0",
+       "w": 360,
+       "h": 376,
+       "radius": "18px",
+       "shadow": "none",
+       "bg": "rgba(13, 25, 74, 0.04)",
+       "overflow": "clip"
+      },
+      {
+       "tag": "div",
+       "cls": "_1ct9ihb0 _1ct9ihb1",
+       "w": 132,
+       "h": 48,
+       "radius": "136px",
+       "shadow": "none",
+       "bg": "rgba(7, 25, 76, 0.05)",
+       "overflow": "hidden"
+      }
+     ],
+     "gaps": [
+      "24px",
+      "14px",
+      "20px",
+      "16px",
+      "60px",
+      "12px"
+     ]
+    },
+    {
+     "index": 7,
+     "tag": "section",
+     "cls": "fajyp30",
+     "top": 15712,
+     "height": 3233,
+     "background": "rgb(0, 0, 0)",
+     "backgroundImage": "none",
+     "padding": "38px 20px 0px",
+     "position": "static",
+     "label": null,
+     "heading": null,
+     "headings": [],
+     "sub": null,
+     "buttons": [],
+     "cards": [
+      {
+       "tag": "div",
+       "cls": "fajyp37",
+       "w": 362,
+       "h": 420,
+       "radius": "32px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "img",
+       "cls": "fajyp38",
+       "w": 362,
+       "h": 420,
+       "radius": "32px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "clip"
+      },
+      {
+       "tag": "div",
+       "cls": "fajyp3a",
+       "w": 89,
+       "h": 36,
+       "radius": "40px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "div",
+       "cls": "fajyp37",
+       "w": 362,
+       "h": 420,
+       "radius": "32px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "img",
+       "cls": "fajyp38",
+       "w": 362,
+       "h": 420,
+       "radius": "32px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "clip"
+      },
+      {
+       "tag": "div",
+       "cls": "fajyp3a",
+       "w": 89,
+       "h": 36,
+       "radius": "40px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "visible"
+      }
+     ],
+     "gaps": [
+      "60px",
+      "32px",
+      "24px",
+      "26px",
+      "8px",
+      "14px"
+     ]
+    }
+   ],
+   "sticky": [
+    {
+     "tag": "div",
+     "cls": "_1wyxn10 ",
+     "position": "fixed",
+     "top": "0px",
+     "h": 0,
+     "parentH": 0
+    },
+    {
+     "tag": "div",
+     "cls": "_1dl9ag80",
+     "position": "fixed",
+     "top": "0px",
+     "h": 56,
+     "parentH": 0
+    },
+    {
+     "tag": "button",
+     "cls": "cj5pkvk",
+     "position": "fixed",
+     "top": "0px",
+     "h": 0,
+     "parentH": 180
+    },
+    {
+     "tag": "button",
+     "cls": "l2mt4h",
+     "position": "fixed",
+     "top": "0px",
+     "h": 0,
+     "parentH": 275
+    },
+    {
+     "tag": "div",
+     "cls": "_1wr7bfo2",
+     "position": "sticky",
+     "top": "auto",
+     "h": 461,
+     "parentH": 461
+    }
+   ],
+   "motion": [
+    {
+     "rule": "transition: height, background-color, opacity 0.4s, 0.3s, 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1), ease, ease 0s | ",
+     "count": 166,
+     "examples": [
+      "div._74gl4oj",
+      "div._74gl4oj",
+      "div._74gl4oj"
+     ]
+    },
+    {
+     "rule": "transition: color 0.15s ease 0s | ",
+     "count": 38,
+     "examples": [
+      "span.cj5pkvg cj5pkvh",
+      "span.cj5pkvg",
+      "span.l2mt4d"
+     ]
+    },
+    {
+     "rule": "transition: background-color 0.2s ease 0s | ",
+     "count": 11,
+     "examples": [
+      "div._1ct9ihb0 _1ct9ihb1",
+      "div._1ct9ihb0 _1ct9ihb1",
+      "div._1ct9ihb0 _1ct9ihb1"
+     ]
+    },
+    {
+     "rule": "transition: background 0.15s ease 0s | ",
+     "count": 7,
+     "examples": [
+      "button.cj5pkvf",
+      "button.cj5pkvf",
+      "button.l2mt4c"
+     ]
+    },
+    {
+     "rule": "transition: opacity, transform, bottom 0.3s, 0.3s, 0.8s ease, cubic-bezier(0.34, 1.56, 0.64, 1), cubic-bezier(0.45, 0.05, 0.55, 0.95) 0s, 0s, 0s | ",
+     "count": 7,
+     "examples": [
+      "div._74gl4oe _74gl4of",
+      "div._74gl4oe _74gl4of",
+      "div._74gl4oe _74gl4of"
+     ]
+    },
+    {
+     "rule": "transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) 0s | ",
+     "count": 7,
+     "examples": [
+      "div._74gl4oi",
+      "div._74gl4oi",
+      "div._74gl4oi"
+     ]
+    },
+    {
+     "rule": "transition: color, font-weight 0.3s, 0.3s ease, ease 0s, 0s | ",
+     "count": 7,
+     "examples": [
+      "span._74gl4oh",
+      "span._74gl4oh",
+      "span._74gl4oh"
+     ]
+    },
+    {
+     "rule": "transition: opacity 0.2s ease 0s | ",
+     "count": 6,
+     "examples": [
+      "button._1wyxn1d  ",
+      "button._1wyxn1d  ",
+      "a. _1wyxn1d "
+     ]
+    },
+    {
+     "rule": " | animation: m2bvsb0 2s ease-out infinite",
+     "count": 6,
+     "examples": [
+      "div.m2bvsbb m2bvsbf",
+      "div.m2bvsbb m2bvsbd",
+      "div.m2bvsbb m2bvsbf"
+     ]
+    },
+    {
+     "rule": "transition: opacity, transform 0.2s, 0.2s ease, cubic-bezier(0.34, 1.56, 0.64, 1) 0s, 0s | ",
+     "count": 5,
+     "examples": [
+      "svg.[object SVGAnimatedString]",
+      "svg.[object SVGAnimatedString]",
+      "svg.[object SVGAnimatedString]"
+     ]
+    },
+    {
+     "rule": "transition: color, opacity 0.2s, 0.2s ease, ease 0s, 0s | ",
+     "count": 3,
+     "examples": [
+      "span.c7nhwz1 c7nhwz4  ",
+      "span.c7nhwz1 c7nhwz6  ",
+      "span.c7nhwz1 c7nhwz5  "
+     ]
+    },
+    {
+     "rule": "transition: opacity 0.3s ease 0s | ",
+     "count": 3,
+     "examples": [
+      "span.c7nhwzk",
+      "span.c7nhwzk",
+      "span.c7nhwzk"
+     ]
+    },
+    {
+     "rule": "transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0s | ",
+     "count": 2,
+     "examples": [
+      "span.cj5pkvb",
+      "span.l2mt48"
+     ]
+    },
+    {
+     "rule": "transition: opacity, transform 0.25s, 0.25s cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0.4, 0, 0.2, 1) 0s, 0s | ",
+     "count": 2,
+     "examples": [
+      "div.cj5pkvd",
+      "div.l2mt4a"
+     ]
+    },
+    {
+     "rule": "transition: opacity 0.15s ease 0s | ",
+     "count": 2,
+     "examples": [
+      "button.cj5pkvq",
+      "button.l2mt47"
+     ]
+    },
+    {
+     "rule": "transition: background-color, backdrop-filter, -webkit-backdrop-filter 0.4s, 0.4s, 0.4s ease, ease, ease 0s, 0s, 0s | ",
+     "count": 1,
+     "examples": [
+      "div._1wyxn10 "
+     ]
+    },
+    {
+     "rule": "transition: background-color, backdrop-filter, -webkit-backdrop-filter 0.3s, 0.3s, 0.3s ease, ease, ease 0s, 0s, 0s | ",
+     "count": 1,
+     "examples": [
+      "nav._1wyxn11"
+     ]
+    },
+    {
+     "rule": "transition: opacity 0.3s ease 0s | animation: ky6p8k0 0.35s ease 1",
+     "count": 1,
+     "examples": [
+      "video.ky6p8k7"
+     ]
+    },
+    {
+     "rule": "transition: background, border-color 0.2s, 0.2s ease, ease 0s, 0s | ",
+     "count": 1,
+     "examples": [
+      "button.cj5pkv7"
+     ]
+    },
+    {
+     "rule": "transition: color 0.2s ease 0s | ",
+     "count": 1,
+     "examples": [
+      "span.cj5pkv9"
+     ]
+    },
+    {
+     "rule": "transition: opacity, transform 0.25s, 0.25s ease, cubic-bezier(0.4, 0, 0.2, 1) 0s, 0s | ",
+     "count": 1,
+     "examples": [
+      "span.cj5pkvt cj5pkvv"
+     ]
+    },
+    {
+     "rule": "transition: opacity, transform 0.25s, 0.25s ease, cubic-bezier(0.34, 1.56, 0.64, 1) 0s, 0s | ",
+     "count": 1,
+     "examples": [
+      "span.cj5pkvx cj5pkvy"
+     ]
+    },
+    {
+     "rule": "transition: background, border-color 0.3s, 0.3s ease, ease 0s, 0s | ",
+     "count": 1,
+     "examples": [
+      "button.l2mt4j"
+     ]
+    },
+    {
+     "rule": "transition: left, background 0.3s, 0.3s cubic-bezier(0.4, 0, 0.2, 1), ease 0s, 0s | ",
+     "count": 1,
+     "examples": [
+      "span.l2mt4l"
+     ]
+    },
+    {
+     "rule": "transition: opacity 0.2s ease-out 0s | ",
+     "count": 1,
+     "examples": [
+      "div.l2mt4n"
+     ]
+    },
+    {
+     "rule": "transition: opacity, transform 0.2s, 0.2s cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0.4, 0, 0.2, 1) 0s, 0s | ",
+     "count": 1,
+     "examples": [
+      "div.l2mt4r"
+     ]
+    },
+    {
+     "rule": "transition: opacity 0.3s ease-out 0s | ",
+     "count": 1,
+     "examples": [
+      "div.l2mt414"
+     ]
+    },
+    {
+     "rule": "transition: transform 0.6s cubic-bezier(0.22, 1.15, 0.36, 1) 0s | ",
+     "count": 1,
+     "examples": [
+      "span.m2bvsbw"
+     ]
+    },
+    {
+     "rule": "transition: transform 0.72s cubic-bezier(0.22, 1.15, 0.36, 1) 0.08s | ",
+     "count": 1,
+     "examples": [
+      "span.m2bvsbw"
+     ]
+    },
+    {
+     "rule": "transition: transform 0.84s cubic-bezier(0.22, 1.15, 0.36, 1) 0.16s | ",
+     "count": 1,
+     "examples": [
+      "span.m2bvsbw"
+     ]
+    },
+    {
+     "rule": "transition: transform 0.96s cubic-bezier(0.22, 1.15, 0.36, 1) 0.24s | ",
+     "count": 1,
+     "examples": [
+      "span.m2bvsbw"
+     ]
+    },
+    {
+     "rule": "transition: all 0.3s ease 0s | ",
+     "count": 1,
+     "examples": [
+      "div._74gl4o1"
+     ]
+    },
+    {
+     "rule": "transition: height, background-color, opacity 0.45s, 0.3s, 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), ease, ease 0.48s | ",
+     "count": 1,
+     "examples": [
+      "div._74gl4oj _74gl4ok"
+     ]
+    },
+    {
+     "rule": "transition: height, background-color, opacity 0.45s, 0.3s, 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), ease, ease 0.485s | ",
+     "count": 1,
+     "examples": [
+      "div._74gl4oj _74gl4ok"
+     ]
+    },
+    {
+     "rule": "transition: height, background-color, opacity 0.45s, 0.3s, 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), ease, ease 0.49s | ",
+     "count": 1,
+     "examples": [
+      "div._74gl4oj _74gl4ok"
+     ]
+    },
+    {
+     "rule": "transition: height, background-color, opacity 0.45s, 0.3s, 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), ease, ease 0.495s | ",
+     "count": 1,
+     "examples": [
+      "div._74gl4oj _74gl4ok"
+     ]
+    },
+    {
+     "rule": "transition: height, background-color, opacity 0.45s, 0.3s, 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), ease, ease 0.5s | ",
+     "count": 1,
+     "examples": [
+      "div._74gl4oj _74gl4ok"
+     ]
+    },
+    {
+     "rule": "transition: height, background-color, opacity 0.45s, 0.3s, 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), ease, ease 0.505s | ",
+     "count": 1,
+     "examples": [
+      "div._74gl4oj _74gl4ok"
+     ]
+    },
+    {
+     "rule": "transition: height, background-color, opacity 0.45s, 0.3s, 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), ease, ease 0.51s | ",
+     "count": 1,
+     "examples": [
+      "div._74gl4oj _74gl4ok"
+     ]
+    },
+    {
+     "rule": "transition: height, background-color, opacity 0.45s, 0.3s, 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), ease, ease 0.515s | ",
+     "count": 1,
+     "examples": [
+      "div._74gl4oj _74gl4ok"
+     ]
+    }
+   ],
+   "keyframes": [],
+   "footer": {
+    "background": "rgba(0, 0, 0, 0)",
+    "color": "rgb(0, 0, 0)",
+    "padding": "402px 0px 20px",
+    "textSample": {
+     "tag": "p",
+     "cls": "_1slshhf7 _1slshhf5 _5jkbx05",
+     "text": "금융부터 일상까지\n마침내 토스 하나로.",
+     "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+     "fontSize": "24px",
+     "fontWeight": "700",
+     "lineHeight": "33.6px",
+     "letterSpacing": "-0.48px",
+     "color": "rgba(255, 255, 255, 0.89)",
+     "textAlign": "start",
+     "whiteSpace": "normal",
+     "wordBreak": "keep-all",
+     "margin": "0px"
+    },
+    "links": [
+     {
+      "tag": "a",
+      "cls": "_6ez2et8 _6ez2et6 _5jkbx0i",
+      "text": "토스뱅크",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "lineHeight": "22.4px",
+      "letterSpacing": "-0.28px",
+      "color": "rgba(255, 255, 255, 0.75)",
+      "textAlign": "start",
+      "whiteSpace": "normal",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     {
+      "tag": "a",
+      "cls": "_6ez2et8 _6ez2et6 _5jkbx0i",
+      "text": "토스증권",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "lineHeight": "22.4px",
+      "letterSpacing": "-0.28px",
+      "color": "rgba(255, 255, 255, 0.75)",
+      "textAlign": "start",
+      "whiteSpace": "normal",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     {
+      "tag": "a",
+      "cls": "_6ez2et8 _6ez2et6 _5jkbx0i",
+      "text": "토스페이먼츠",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "lineHeight": "22.4px",
+      "letterSpacing": "-0.28px",
+      "color": "rgba(255, 255, 255, 0.75)",
+      "textAlign": "start",
+      "whiteSpace": "normal",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     {
+      "tag": "a",
+      "cls": "_6ez2et8 _6ez2et6 _5jkbx0i",
+      "text": "토스플레이스",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "lineHeight": "22.4px",
+      "letterSpacing": "-0.28px",
+      "color": "rgba(255, 255, 255, 0.75)",
+      "textAlign": "start",
+      "whiteSpace": "normal",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     {
+      "tag": "a",
+      "cls": "_6ez2et8 _6ez2et6 _5jkbx0i",
+      "text": "토스모바일",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "lineHeight": "22.4px",
+      "letterSpacing": "-0.28px",
+      "color": "rgba(255, 255, 255, 0.75)",
+      "textAlign": "start",
+      "whiteSpace": "normal",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     }
+    ]
+   }
+  },
+  "changed": [
+   {
+    "el": "nav._1dl9ag81 _1dl9ag82",
+    "text": "",
+    "opacity": "1 -> 1",
+    "transform": "(same)",
+    "filter": "",
+    "classChange": "_1dl9ag81  -> _1dl9ag81 _1dl9ag82",
+    "transition": "none 0s ease 0s"
+   },
+   {
+    "el": "div.ky6p8k6",
+    "text": "",
+    "opacity": "1 -> 1",
+    "transform": "(same)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "video.ky6p8k7",
+    "text": "",
+    "opacity": "1 -> 1",
+    "transform": "matrix(1.2, 0, 0, 1.2, -201, -437) -> matrix(1, 0, 0, 1, -201, -437)",
+    "filter": "",
+    "classChange": "",
+    "transition": "opacity 0.3s ease 0s"
+   },
+   {
+    "el": "span.mobile-hero-line",
+    "text": "금융부터 일상까지",
+    "opacity": "1 -> 0",
+    "transform": "none -> matrix(1, 0, 0, 1, 0, -40)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "span.mobile-hero-line",
+    "text": "마침내",
+    "opacity": "1 -> 0",
+    "transform": "none -> matrix(1, 0, 0, 1, 0, -40)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "span.mobile-hero-line",
+    "text": "토스 하나로",
+    "opacity": "1 -> 0",
+    "transform": "none -> matrix(1, 0, 0, 1, 0, -40)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div._1bxz3zh3",
+    "text": "몇 번만 누르면 끝나는 송금\n계좌번호를 물어보고 입력하는 \n번거로운 과정",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 80) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "li.sktwvi3",
+    "text": "내 자산 모아보기\n입출금계좌와 예적금은 물론 주식 투자금까지.\n여러 금융",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 80) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "li.sktwvi3",
+    "text": "내 자산 관리하기\n카드값이나 대출금이 나가기 전에,\n계좌 잔액이 부족하면",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 80) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "li.sktwvi3",
+    "text": "매일 이자 받기\n이자 받는 날까지 기다릴 필요 없어요.\n토스뱅크는 이자를",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 80) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "li.sktwvi3",
+    "text": "외화 환전하기\n토스뱅크는 살 때도, 팔 때도 환전 수수료 평생 무료.\n2",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 80) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "span.rjjjx71",
+    "text": "공부할",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 24) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "blur(16px) -> blur(0px)",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "span.rjjjx71",
+    "text": "필요",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 24) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "blur(16px) -> blur(0px)",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "span.rjjjx71",
+    "text": "없이",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 24) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "blur(16px) -> blur(0px)",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "span.rjjjx71",
+    "text": "누구나",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 24) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "blur(16px) -> blur(0px)",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "span.rjjjx71",
+    "text": "금융",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 24) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "blur(16px) -> blur(0px)",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "span.rjjjx71",
+    "text": "전문가로",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 24) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "blur(16px) -> blur(0px)",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "p._5jkbx04 _1s59b404 subtitle1",
+    "text": "수많은\n대출\n카드\n보험\n앞에서 망설임은 사라지고",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 40) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div.va7kyf5 finance-card-item",
+    "text": "금리 분석 중...\n5\n.\n5\n2\n%\nA 은행\n4.60%\nB 은행\n8.0",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 120) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div.va7kyf5 finance-card-item",
+    "text": "A은행 카드\n포인트 2% 적립\nB은행 카드\n포인트 3% 적립\n내가 자주 ",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 120) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div.va7kyf5 finance-card-item",
+    "text": "보험 분석 중...\n내 보험 리포트\n수술비\n실손 의료비\n입원비\n질병\n응급",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 120) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "p._5jkbx04 _1s59b404 subtitle2",
+    "text": "처음 보는 주식 용어 앞에서 자신감이 생기죠",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 40) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div.va7kyf5 invest-card-item",
+    "text": "토스증권 AI로\n실적발표・어닝콜 실시간 분석\n\n정보 격차를 없애 누구나 ",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 120) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div.va7kyf5 invest-card-item",
+    "text": "신경 쓰지 않아도\n자동으로 주식 모으기\n\n원하는 금액과 기간을 설정하면 ",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 120) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div.",
+    "text": ".0주",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div.",
+    "text": ".0주",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div.va7kyf5 invest-card-item",
+    "text": "수백만 명이 모여있는\n토스증권 커뮤니티\n\n다른 투자자들과 실시간으로 의견",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 120) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div.m2bvsbg m2bvsbj",
+    "text": "",
+    "opacity": "0 -> 0",
+    "transform": "none -> matrix(1, 0, 0, 1, 176.3, 98.5)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div.m2bvsbg m2bvsbi",
+    "text": "",
+    "opacity": "0 -> 0",
+    "transform": "none -> matrix(1, 0, 0, 1, 246.4, 285.6)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div.m2bvsbg m2bvsbj",
+    "text": "",
+    "opacity": "0 -> 0",
+    "transform": "none -> matrix(1, 0, 0, 1, 233, 155.5)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div.m2bvsbg m2bvsbi",
+    "text": "",
+    "opacity": "0 -> 0",
+    "transform": "none -> matrix(1, 0, 0, 1, 246.4, 387.5)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div.m2bvsbg m2bvsbj",
+    "text": "",
+    "opacity": "0 -> 0",
+    "transform": "none -> matrix(1, 0, 0, 1, 228.8, 132.3)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div.m2bvsbg m2bvsbj",
+    "text": "",
+    "opacity": "0 -> 0",
+    "transform": "none -> matrix(1, 0, 0, 1, 247.3, 362.8)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div.m2bvsbq m2bvsbr",
+    "text": "",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, -64.0391, 0) -> matrix(1, 0, 0, 1, -93.1953, 0)",
+    "filter": "",
+    "classChange": "m2bvsbq -> m2bvsbq m2bvsbr",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "li._1fw8fid2",
+    "text": "최저가는 알아서 찾아주고\n가장 저렴한 상품을 제일 먼저 보여줘서 수많은 ",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 80) -> none",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "li._1fw8fid2",
+    "text": "할인 쿠폰・적립도 알아서 척척\n쓸 수 있는 할인 쿠폰은 자동으로 적용되고",
+    "opacity": "0 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 80) -> none",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div._88gyji8 _88gyji7",
+    "text": "프리미엄 고양이 사료₩17,300상품코드MWU3KD98재고 관리730/2",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyji9 _88gyjia",
+    "text": "프리미엄 고양이 사료₩17,300상품코드MWU3KD98재고 관리730/2",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjig",
+    "text": "프리미엄 고양이 사료₩17,300상품코드MWU3KD98재고 관리730/2",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjih",
+    "text": "",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "img._88gyjii",
+    "text": "",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjij",
+    "text": "프리미엄 고양이 사료₩17,300상품코드MWU3KD98재고 관리730/2",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjik",
+    "text": "프리미엄 고양이 사료₩17,300",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "p._88gyjil",
+    "text": "프리미엄 고양이 사료",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "p._88gyjim",
+    "text": "₩17,300",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjin",
+    "text": "상품코드MWU3KD98재고 관리730/2080개노출 상태판매중",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjio",
+    "text": "상품코드MWU3KD98",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjip",
+    "text": "상품코드",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjio",
+    "text": "재고 관리730/2080개",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjip",
+    "text": "재고 관리",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjio",
+    "text": "노출 상태판매중",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjip",
+    "text": "노출 상태",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjir _88gyjis",
+    "text": "판매중",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyji9 _88gyjib",
+    "text": "토마토 파스타 소스₩4,120상품코드DKP972KD0재고 관리2200/2",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjig",
+    "text": "토마토 파스타 소스₩4,120상품코드DKP972KD0재고 관리2200/2",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjih",
+    "text": "",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "img._88gyjii",
+    "text": "",
+    "opacity": "1 -> ",
+    "transform": "matrix(0.7, 0, 0, 0.7, 0, 0) -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjij",
+    "text": "토마토 파스타 소스₩4,120상품코드DKP972KD0재고 관리2200/2",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjik",
+    "text": "토마토 파스타 소스₩4,120",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "p._88gyjil",
+    "text": "토마토 파스타 소스",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "p._88gyjim",
+    "text": "₩4,120",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjin",
+    "text": "상품코드DKP972KD0재고 관리2200/2200개노출 상태판매 중단",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjio",
+    "text": "상품코드DKP972KD0",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjip",
+    "text": "상품코드",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjio",
+    "text": "재고 관리2200/2200개",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjip",
+    "text": "재고 관리",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjio",
+    "text": "노출 상태판매 중단",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjip",
+    "text": "노출 상태",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjir _88gyjiu",
+    "text": "판매 중단",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyji9 _88gyjic",
+    "text": "블루투스 아이보리 스피커₩127,200상품코드DPKW83LW재고 관리80",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjig",
+    "text": "블루투스 아이보리 스피커₩127,200상품코드DPKW83LW재고 관리80",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjih",
+    "text": "",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "img._88gyjii",
+    "text": "",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjij",
+    "text": "블루투스 아이보리 스피커₩127,200상품코드DPKW83LW재고 관리80",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjik",
+    "text": "블루투스 아이보리 스피커₩127,200",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "p._88gyjil",
+    "text": "블루투스 아이보리 스피커",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "p._88gyjim",
+    "text": "₩127,200",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjin",
+    "text": "상품코드DPKW83LW재고 관리800/2200개노출 상태판매중",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjio",
+    "text": "상품코드DPKW83LW",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjip",
+    "text": "상품코드",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjio",
+    "text": "재고 관리800/2200개",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjip",
+    "text": "재고 관리",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjio",
+    "text": "노출 상태판매중",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjip",
+    "text": "노출 상태",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjir _88gyjis",
+    "text": "판매중",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyji9 _88gyjid",
+    "text": "어성초 바하 앰플₩25,000상품코드DKW047D7재고 관리900/250",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjig",
+    "text": "어성초 바하 앰플₩25,000상품코드DKW047D7재고 관리900/250",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjih",
+    "text": "",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "img._88gyjii",
+    "text": "",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjij",
+    "text": "어성초 바하 앰플₩25,000상품코드DKW047D7재고 관리900/250",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjik",
+    "text": "어성초 바하 앰플₩25,000",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "p._88gyjil",
+    "text": "어성초 바하 앰플",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "p._88gyjim",
+    "text": "₩25,000",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjin",
+    "text": "상품코드DKW047D7재고 관리900/2500개노출 상태판매중",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjio",
+    "text": "상품코드DKW047D7",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjip",
+    "text": "상품코드",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjio",
+    "text": "재고 관리900/2500개",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjip",
+    "text": "재고 관리",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjio",
+    "text": "노출 상태판매중",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjip",
+    "text": "노출 상태",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjir _88gyjit",
+    "text": "판매중",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyji9 _88gyjie",
+    "text": "휴대용 카메라₩45,200상품코드KDOWJ808K재고 관리650/1500",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjig",
+    "text": "휴대용 카메라₩45,200상품코드KDOWJ808K재고 관리650/1500",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjih",
+    "text": "",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "img._88gyjii",
+    "text": "",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjij",
+    "text": "휴대용 카메라₩45,200상품코드KDOWJ808K재고 관리650/1500",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjik",
+    "text": "휴대용 카메라₩45,200",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "p._88gyjil",
+    "text": "휴대용 카메라",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "p._88gyjim",
+    "text": "₩45,200",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjin",
+    "text": "상품코드KDOWJ808K재고 관리650/1500개노출 상태판매 중단",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjio",
+    "text": "상품코드KDOWJ808K",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjip",
+    "text": "상품코드",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjio",
+    "text": "재고 관리650/1500개",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjip",
+    "text": "재고 관리",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjio",
+    "text": "노출 상태판매 중단",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjip",
+    "text": "노출 상태",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "span._88gyjir _88gyjiu",
+    "text": "판매 중단",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyji9 _88gyjif",
+    "text": "초음파 미니 가습기₩23,400상품코드SIU9230LA재고 관리600/1",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjig",
+    "text": "초음파 미니 가습기₩23,400상품코드SIU9230LA재고 관리600/1",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   },
+   {
+    "el": "div._88gyjih",
+    "text": "",
+    "opacity": "1 -> ",
+    "transform": "none -> ",
+    "filter": "none -> ",
+    "classChange": "",
+    "transition": "   "
+   }
+  ],
+  "changedTotal": 146,
+  "mutations": [
+   [
+    "class: div _74gl4oj -> _74gl4oj _74gl4ok",
+    79
+   ],
+   [
+    "style: g display: none; -> display: block;",
+    40
+   ],
+   [
+    "style: div position: absolute; top: 50%; mask-image: linear-gradient(rgba(0, 0, 0, 0) 0%, r -> position: absolute; top: 50%; mask-image: linear-gradient(rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 15%, rgb(0, 0, 0) 75%, rgba(",
+    40
+   ],
+   [
+    "style: span  -> color: rgb(115, 115, 115);",
+    37
+   ],
+   [
+    "style: div height: calc(2.6 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(1 -> height: calc(2.6 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opacity: 1; transit",
+    21
+   ],
+   [
+    "style: div height: calc(1 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100 -> height: calc(1 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opacity: 1; transitio",
+    20
+   ],
+   [
+    "style: div  -> opacity: 1;",
+    13
+   ],
+   [
+    "style: div height: 7px; transition: none; transform: scaleY(1); opacity: 1; -> height: 7px; transition: none; transform: scaleY(0); opacity: 1;",
+    12
+   ],
+   [
+    "style: div height: 17px; transition: none; transform: scaleY(1); opacity: 1; -> height: 17px; transition: none; transform: scaleY(0); opacity: 1;",
+    10
+   ],
+   [
+    "style: div height: 24px; transition: none; transform: scaleY(1); opacity: 1; -> height: 24px; transition: none; transform: scaleY(0); opacity: 1;",
+    10
+   ],
+   [
+    "style: div height: calc(1.5333333333333332 * var(--shop-graph-layout-scale, min(calc(100vw  -> height: calc(1.5333333333333332 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opac",
+    9
+   ],
+   [
+    "style: div height: calc(1.8 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(1 -> height: calc(1.8 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opacity: 1; transit",
+    9
+   ],
+   [
+    "style: div height: calc(2.0666666666666664 * var(--shop-graph-layout-scale, min(calc(100vw  -> height: calc(2.0666666666666664 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opac",
+    9
+   ],
+   [
+    "class: div m2bvsbg m2bvsbj -> m2bvsbg m2bvsbj",
+    7
+   ],
+   [
+    "class: div _74gl4oe -> _74gl4oe _74gl4of",
+    7
+   ],
+   [
+    "style: div height: 0px; opacity: 0; transition-delay: 0ms; background-color: transparent; -> height: calc(1 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opacity: 1; transitio",
+    7
+   ],
+   [
+    "style: div height: 0px; opacity: 0; transition-delay: 0ms; background-color: transparent; -> height: calc(2.6 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opacity: 1; transit",
+    7
+   ],
+   [
+    "style: g  -> transform: none; transform-origin: 50% 50%; transform-box: fill-box;",
+    6
+   ],
+   [
+    "style: g transform: none; -> transform: none; transform-origin: 50% 50%; transform-box: fill-box;",
+    6
+   ],
+   [
+    "style: g transform: none; transform-origin: 50% 50%; -> transform: none; transform-origin: 50% 50%; transform-box: fill-box;",
+    6
+   ],
+   [
+    "style: div  -> opacity: 0; transform: matrix(1, 0, 0, 1, 0, 120);",
+    6
+   ],
+   [
+    "style: div opacity: 0; -> opacity: 0; transform: matrix(1, 0, 0, 1, 0, 120);",
+    6
+   ],
+   [
+    "style: span display: inline-block; -> display: inline-block; opacity: 1;",
+    6
+   ],
+   [
+    "style: span display: inline-block; opacity: 1; -> display: inline-block; opacity: 1; transform: translateY(0px);",
+    6
+   ],
+   [
+    "style: span display: inline-block; opacity: 1; transform: translateY(0px); -> display: inline-block; opacity: 1; transform: translateY(0px); filter: blur(0px);",
+    6
+   ],
+   [
+    "style: div opacity: 0; transform: matrix(1, 0, 0, 1, 0, 120); -> opacity: 1; transform: matrix(1, 0, 0, 1, 0, 120);",
+    6
+   ],
+   [
+    "style: div opacity: 1; transform: matrix(1, 0, 0, 1, 0, 120); -> opacity: 1; transform: translateY(0px);",
+    6
+   ],
+   [
+    "style: span width: 89.5154%; -> width: 89.45%;",
+    6
+   ],
+   [
+    "style: span width: 89.0308%; -> width: 88.9%;",
+    6
+   ],
+   [
+    "style: span width: 88.5461%; -> width: 88.35%;",
+    6
+   ],
+   [
+    "style: span width: 88.0615%; -> width: 87.8%;",
+    6
+   ],
+   [
+    "style: span width: 87.7846%; -> width: 87.7192%;",
+    6
+   ],
+   [
+    "style: span width: 85.5692%; -> width: 85.4385%;",
+    6
+   ],
+   [
+    "style: span width: 83.3538%; -> width: 83.1577%;",
+    6
+   ],
+   [
+    "style: span width: 81.1385%; -> width: 80.8769%;",
+    6
+   ],
+   [
+    "style: div height: 7px; transition: none; transform: scaleY(0); opacity: 1; -> height: 7px; transition: none; transform: scaleY(0); opacity: 1;",
+    6
+   ],
+   [
+    "style: div height: 9px; transition: none; transform: scaleY(1); opacity: 1; -> height: 9px; transition: none; transform: scaleY(0); opacity: 1;",
+    6
+   ],
+   [
+    "style: div height: 13px; transition: none; transform: scaleY(1); opacity: 1; -> height: 13px; transition: none; transform: scaleY(0); opacity: 1;",
+    6
+   ],
+   [
+    "style: div height: 7px; transition: none; transform: scaleY(1); opacity: 1; -> height: 7px; transition: none; transform: scaleY(1); opacity: 1;",
+    6
+   ],
+   [
+    "style: span width: 81.8885%; -> width: 81.8231%;",
+    6
+   ],
+   [
+    "style: span width: 73.7769%; -> width: 73.6462%;",
+    6
+   ],
+   [
+    "style: span width: 65.6654%; -> width: 65.4692%;",
+    6
+   ],
+   [
+    "style: span width: 57.5538%; -> width: 57.2923%;",
+    6
+   ],
+   [
+    "style: div height: calc(1.1333333333333333 * var(--shop-graph-layout-scale, min(calc(100vw  -> height: calc(1.1333333333333333 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opac",
+    6
+   ],
+   [
+    "style: div height: calc(1.2666666666666666 * var(--shop-graph-layout-scale, min(calc(100vw  -> height: calc(1.2666666666666666 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opac",
+    6
+   ],
+   [
+    "style: div height: calc(1.4 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(1 -> height: calc(1.4 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opacity: 1; transit",
+    6
+   ],
+   [
+    "style: div height: calc(1.6666666666666667 * var(--shop-graph-layout-scale, min(calc(100vw  -> height: calc(1.6666666666666667 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opac",
+    6
+   ],
+   [
+    "style: div height: calc(1.9333333333333336 * var(--shop-graph-layout-scale, min(calc(100vw  -> height: calc(1.9333333333333336 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opac",
+    6
+   ],
+   [
+    "style: div height: calc(2.2 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(1 -> height: calc(2.2 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opacity: 1; transit",
+    6
+   ],
+   [
+    "style: div height: calc(2.3333333333333335 * var(--shop-graph-layout-scale, min(calc(100vw  -> height: calc(2.3333333333333335 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opac",
+    6
+   ],
+   [
+    "style: div height: calc(2.466666666666667 * var(--shop-graph-layout-scale, min(calc(100vw / -> height: calc(2.466666666666667 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opaci",
+    6
+   ],
+   [
+    "style: div height: calc(1.1454545454545455 * var(--shop-graph-layout-scale, min(calc(100vw  -> height: calc(1.1454545454545455 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opac",
+    6
+   ],
+   [
+    "style: div height: calc(1.290909090909091 * var(--shop-graph-layout-scale, min(calc(100vw / -> height: calc(1.290909090909091 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opaci",
+    6
+   ],
+   [
+    "style: div height: calc(1.4363636363636363 * var(--shop-graph-layout-scale, min(calc(100vw  -> height: calc(1.4363636363636363 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opac",
+    6
+   ],
+   [
+    "style: div height: calc(1.581818181818182 * var(--shop-graph-layout-scale, min(calc(100vw / -> height: calc(1.581818181818182 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opaci",
+    6
+   ],
+   [
+    "style: div height: calc(1.7272727272727273 * var(--shop-graph-layout-scale, min(calc(100vw  -> height: calc(1.7272727272727273 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opac",
+    6
+   ],
+   [
+    "style: div height: calc(1.8727272727272726 * var(--shop-graph-layout-scale, min(calc(100vw  -> height: calc(1.8727272727272726 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opac",
+    6
+   ],
+   [
+    "style: div height: calc(2.0181818181818185 * var(--shop-graph-layout-scale, min(calc(100vw  -> height: calc(2.0181818181818185 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opac",
+    6
+   ],
+   [
+    "style: div height: calc(2.163636363636364 * var(--shop-graph-layout-scale, min(calc(100vw / -> height: calc(2.163636363636364 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opaci",
+    6
+   ],
+   [
+    "style: div height: calc(2.3090909090909095 * var(--shop-graph-layout-scale, min(calc(100vw  -> height: calc(2.3090909090909095 * var(--shop-graph-layout-scale, min(calc(100vw / 1600), calc(100vh / 900), 1px))); opac",
+    6
+   ]
+  ],
+  "headerTop": null,
+  "headerScrolled": null
+ },
+ "desktop": {
+  "shots": 71,
+  "data": {
+   "vars": {},
+   "fontFaces": [],
+   "bodyFont": "\"Toss Product Sans OTF\", sans-serif",
+   "bodyBg": "rgba(0, 0, 0, 0)",
+   "bodyColor": "rgb(0, 0, 0)",
+   "header": {
+    "tag": "NAV",
+    "cls": "_1wyxn11",
+    "height": 64,
+    "position": "relative",
+    "top": "0px",
+    "background": "rgba(0, 0, 0, 0)",
+    "backdrop": "none",
+    "boxShadow": "none",
+    "borderBottom": "0px none rgb(0, 0, 0)",
+    "zIndex": "1",
+    "links": [
+     {
+      "text": "",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(0, 0, 0)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "padding": "0px",
+      "height": 22
+     },
+     {
+      "text": "서비스",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(51, 56, 64)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "padding": "0px",
+      "height": 64
+     },
+     {
+      "text": "비즈니스",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(51, 56, 64)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "padding": "0px",
+      "height": 64
+     },
+     {
+      "text": "회사소개",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(51, 56, 64)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "padding": "0px",
+      "height": 64
+     },
+     {
+      "text": "뉴스룸",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(51, 56, 64)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "padding": "0px",
+      "height": 64
+     },
+     {
+      "text": "채용",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(51, 56, 64)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "padding": "0px",
+      "height": 64
+     },
+     {
+      "text": "KOR",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(51, 56, 64)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "padding": "10px 8px 10px 12px",
+      "height": 36
+     },
+     {
+      "text": "앱\n다\n운\n로\n드\n앱\n다\n운\n로\n드",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(51, 56, 64)",
+      "bg": "rgba(7, 25, 76, 0.05)",
+      "radius": "12px",
+      "padding": "10px 12px",
+      "height": 36
+     }
+    ]
+   },
+   "sections": [
+    {
+     "index": 1,
+     "tag": "section",
+     "cls": "_1if07wo0",
+     "top": 8865,
+     "height": 900,
+     "background": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "padding": "0px",
+     "position": "relative",
+     "label": null,
+     "heading": {
+      "tag": "h2",
+      "cls": "_5jkbx01",
+      "text": "자산을 관리하는 일은\n한껏 단순하게",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "48px",
+      "fontWeight": "700",
+      "lineHeight": "61.44px",
+      "letterSpacing": "-0.96px",
+      "color": "rgb(28, 31, 37)",
+      "textAlign": "start",
+      "whiteSpace": "pre-line",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "headings": [
+      "자산을 관리하는 일은\n한껏 단순하게"
+     ],
+     "sub": {
+      "tag": "p",
+      "cls": "_5jkbx0d",
+      "text": "입출금계좌와 예적금은 물론 주식 투자금까지.\n여러 금융사에 흩어진 모든 자산을 모아서 보여드려요.",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "25.6px",
+      "letterSpacing": "-0.32px",
+      "color": "rgb(114, 119, 128)",
+      "textAlign": "start",
+      "whiteSpace": "pre-line",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "buttons": [
+      {
+       "text": "내 자산 모아보기",
+       "height": 69.59375,
+       "width": 383.140625,
+       "padding": "20px 0px",
+       "radius": "0px",
+       "background": "rgba(0, 0, 0, 0)",
+       "color": "rgba(51, 56, 64, 0.2)",
+       "fontSize": "20px",
+       "fontWeight": "700",
+       "border": "0px none rgba(51, 56, 64, 0.2)"
+      },
+      {
+       "text": "내 자산 관리하기",
+       "height": 69.59375,
+       "width": 383.140625,
+       "padding": "20px 0px",
+       "radius": "0px",
+       "background": "rgba(0, 0, 0, 0)",
+       "color": "rgba(51, 56, 64, 0.2)",
+       "fontSize": "20px",
+       "fontWeight": "700",
+       "border": "0px none rgba(51, 56, 64, 0.2)"
+      },
+      {
+       "text": "매일 이자 받기",
+       "height": 69.59375,
+       "width": 383.140625,
+       "padding": "20px 0px",
+       "radius": "0px",
+       "background": "rgba(0, 0, 0, 0)",
+       "color": "rgba(51, 56, 64, 0.2)",
+       "fontSize": "20px",
+       "fontWeight": "700",
+       "border": "0px none rgba(51, 56, 64, 0.2)"
+      },
+      {
+       "text": "외화 환전하기",
+       "height": 53.59375,
+       "width": 383.140625,
+       "padding": "20px 0px 4px",
+       "radius": "0px",
+       "background": "rgba(0, 0, 0, 0)",
+       "color": "rgb(51, 56, 64)",
+       "fontSize": "20px",
+       "fontWeight": "700",
+       "border": "0px none rgb(51, 56, 64)"
+      }
+     ],
+     "cards": [
+      {
+       "tag": "div",
+       "cls": "_1ct9ihb0 _1ct9ihb1",
+       "w": 114,
+       "h": 48,
+       "radius": "136px",
+       "shadow": "none",
+       "bg": "rgba(7, 25, 76, 0.05)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "div",
+       "cls": "_1ct9ihb0 _1ct9ihb1",
+       "w": 114,
+       "h": 48,
+       "radius": "136px",
+       "shadow": "none",
+       "bg": "rgba(7, 25, 76, 0.05)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "div",
+       "cls": "_1ct9ihb0 _1ct9ihb1",
+       "w": 124,
+       "h": 48,
+       "radius": "136px",
+       "shadow": "none",
+       "bg": "rgba(7, 25, 76, 0.05)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "div",
+       "cls": "_1ct9ihb0 _1ct9ihb1",
+       "w": 124,
+       "h": 48,
+       "radius": "136px",
+       "shadow": "none",
+       "bg": "rgba(7, 25, 76, 0.05)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "div",
+       "cls": "_1il1hjw4",
+       "w": 398,
+       "h": 635,
+       "radius": "48px",
+       "shadow": "none",
+       "bg": "rgb(242, 244, 246)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "div",
+       "cls": "_1il1hjw7",
+       "w": 291,
+       "h": 241,
+       "radius": "24px",
+       "shadow": "rgba(2, 32, 71, 0) 0px 0px 0px 0px",
+       "bg": "rgba(251, 251, 252, 0.99)",
+       "overflow": "hidden"
+      }
+     ],
+     "gaps": [
+      "24px",
+      "14px",
+      "12px"
+     ]
+    },
+    {
+     "index": 2,
+     "tag": "section",
+     "cls": "_1s59b400",
+     "top": 9765,
+     "height": 2381,
+     "background": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "padding": "200px 48px 100px",
+     "position": "relative",
+     "label": null,
+     "heading": {
+      "tag": "h2",
+      "cls": "_5jkbx01 _1s59b401",
+      "text": "공부할 필요 없이\n누구나 금융 전문가로",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "48px",
+      "fontWeight": "700",
+      "lineHeight": "61.44px",
+      "letterSpacing": "-0.96px",
+      "color": "rgb(28, 31, 37)",
+      "textAlign": "center",
+      "whiteSpace": "pre-line",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "headings": [
+      "공부할 필요 없이\n누구나 금융 전문가로",
+      "지금 바로 받을 수 있는\n대출 금리와 한도만 보여드려요",
+      "내가 자주 쓰는 카드보다\n더 혜택 좋은 카드가 있는지 찾아드려요",
+      "전문가가 내 보험을 분석하고\n나에게 필요 없는 보장을 알려드려요",
+      "토스증권 AI로\n실적발표・어닝콜 실시간 분석",
+      "신경 쓰지 않아도\n자동으로 주식 모으기"
+     ],
+     "sub": {
+      "tag": "span",
+      "cls": "subtitle1-left",
+      "text": "수많은",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "32px",
+      "fontWeight": "700",
+      "lineHeight": "44.8px",
+      "letterSpacing": "-0.64px",
+      "color": "rgb(28, 31, 37)",
+      "textAlign": "center",
+      "whiteSpace": "normal",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "buttons": [
+      {
+       "text": "",
+       "height": 31.15625,
+       "width": 85.171875,
+       "padding": "4px 12px",
+       "radius": "20px",
+       "background": "rgba(217, 217, 217, 0.03)",
+       "color": "rgb(0, 0, 0)",
+       "fontSize": "16px",
+       "fontWeight": "400",
+       "border": "1px solid rgba(78, 77, 76, 0.44)"
+      },
+      {
+       "text": "",
+       "height": 34.55859375,
+       "width": 144,
+       "padding": "8px 12px",
+       "radius": "12px",
+       "background": "rgba(0, 0, 0, 0)",
+       "color": "rgb(0, 0, 0)",
+       "fontSize": "16px",
+       "fontWeight": "400",
+       "border": "0px none rgb(0, 0, 0)"
+      },
+      {
+       "text": "",
+       "height": 34.5625,
+       "width": 144,
+       "padding": "8px 12px",
+       "radius": "12px",
+       "background": "rgba(0, 0, 0, 0)",
+       "color": "rgb(0, 0, 0)",
+       "fontSize": "16px",
+       "fontWeight": "400",
+       "border": "0px none rgb(0, 0, 0)"
+      },
+      {
+       "text": "",
+       "height": 44.9375,
+       "width": 356.03125,
+       "padding": "7.5px 0px 8.5px",
+       "radius": "0px",
+       "background": "rgba(0, 0, 0, 0)",
+       "color": "rgb(0, 0, 0)",
+       "fontSize": "16px",
+       "fontWeight": "400",
+       "border": "0px none rgb(0, 0, 0)"
+      }
+     ],
+     "cards": [
+      {
+       "tag": "span",
+       "cls": "c7nhwzk",
+       "w": 104,
+       "h": 108,
+       "radius": "100%",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "span",
+       "cls": "c7nhwzk",
+       "w": 104,
+       "h": 108,
+       "radius": "100%",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "span",
+       "cls": "c7nhwzk",
+       "w": 104,
+       "h": 108,
+       "radius": "100%",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "div",
+       "cls": "jvhjhm3",
+       "w": 358,
+       "h": 456,
+       "radius": "36px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "li",
+       "cls": "jvhjhm5",
+       "w": 322,
+       "h": 54,
+       "radius": "16px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "span",
+       "cls": "jvhjhm6",
+       "w": 290,
+       "h": 54,
+       "radius": "16px",
+       "shadow": "none",
+       "bg": "rgb(255, 255, 255)",
+       "overflow": "visible"
+      }
+     ],
+     "gaps": [
+      "200px",
+      "60px",
+      "4px",
+      "28px",
+      "6px",
+      "10px",
+      "8px",
+      "2px"
+     ]
+    },
+    {
+     "index": 3,
+     "tag": "section",
+     "cls": "_1fdwyhx2",
+     "top": 19598,
+     "height": 900,
+     "background": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "padding": "0px",
+     "position": "relative",
+     "label": null,
+     "heading": null,
+     "headings": [],
+     "sub": null,
+     "buttons": [],
+     "cards": [
+      {
+       "tag": "div",
+       "cls": "_1fdwyhxb _1fdwyhxa",
+       "w": 170,
+       "h": 202,
+       "radius": "33px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "div",
+       "cls": "_1fdwyhxc _1fdwyhxa",
+       "w": 170,
+       "h": 202,
+       "radius": "33px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "div",
+       "cls": "_5brlnu0",
+       "w": 277,
+       "h": 296,
+       "radius": "31px",
+       "shadow": "none",
+       "bg": "rgb(242, 244, 247)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "div",
+       "cls": "_5brlnu5",
+       "w": 250,
+       "h": 126,
+       "radius": "27px",
+       "shadow": "none",
+       "bg": "rgba(255, 255, 255, 0.7)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "div",
+       "cls": "_5brlnuj",
+       "w": 250,
+       "h": 51,
+       "radius": "31px",
+       "shadow": "none",
+       "bg": "rgb(49, 130, 246)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "div",
+       "cls": "_1sbmwsm6",
+       "w": 250,
+       "h": 308,
+       "radius": "40px",
+       "shadow": "rgba(3, 31, 63, 0.09) 0px 12px 40px -14px",
+       "bg": "rgb(255, 255, 255)",
+       "overflow": "hidden"
+      }
+     ],
+     "gaps": [
+      "17px",
+      "9px",
+      "8px",
+      "7px",
+      "20px",
+      "12px",
+      "4px",
+      "60px"
+     ]
+    },
+    {
+     "index": 4,
+     "tag": "section",
+     "cls": "srcxvq0",
+     "top": 23113,
+     "height": 364,
+     "background": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "padding": "0px",
+     "position": "relative",
+     "label": {
+      "tag": "p",
+      "cls": "srcxvqa",
+      "text": "Toss Shopping",
+      "fontFamily": "\"Geist Mono\", \"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "25.6px",
+      "letterSpacing": "-0.32px",
+      "color": "rgb(78, 83, 92)",
+      "textAlign": "start",
+      "whiteSpace": "normal",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "heading": {
+      "tag": "h2",
+      "cls": "srcxvqb _5jkbx05",
+      "text": "매달 800만명이 방문하는\n또 하나의 강력한 상권,\n토스쇼핑.",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "28px",
+      "fontWeight": "700",
+      "lineHeight": "39.2px",
+      "letterSpacing": "-0.56px",
+      "color": "rgb(51, 56, 64)",
+      "textAlign": "start",
+      "whiteSpace": "pre-line",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "headings": [
+      "매달 800만명이 방문하는\n또 하나의 강력한 상권,\n토스쇼핑."
+     ],
+     "sub": null,
+     "buttons": [],
+     "cards": [
+      {
+       "tag": "div",
+       "cls": "srcxvq1",
+       "w": 983,
+       "h": 915,
+       "radius": "20px",
+       "shadow": "rgba(2, 32, 71, 0.05) 0px 7.1px 35.6px 0px",
+       "bg": "rgba(255, 255, 255, 0.2)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "div",
+       "cls": "_74gl4o0 srcxvq6",
+       "w": 516,
+       "h": 364,
+       "radius": "40px",
+       "shadow": "rgba(0, 27, 55, 0.1) 0px 24px 60px -30px, rgba(0, 27, 55, 0.1) 0px 28px 120px -12px",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "hidden"
+      }
+     ],
+     "gaps": [
+      "6.3px",
+      "16.2px",
+      "10.8px",
+      "3.42px",
+      "24px"
+     ]
+    },
+    {
+     "index": 5,
+     "tag": "section",
+     "cls": "oj035k0",
+     "top": 23801,
+     "height": 439,
+     "background": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "padding": "0px",
+     "position": "relative",
+     "label": null,
+     "heading": {
+      "tag": "h2",
+      "cls": "oj035k3 _5jkbx05",
+      "text": "안정적인 현금 흐름을 위해\n구매가 확정되면\n2일 안에 정산해드려요.",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "28px",
+      "fontWeight": "700",
+      "lineHeight": "39.2px",
+      "letterSpacing": "-0.56px",
+      "color": "rgb(51, 56, 64)",
+      "textAlign": "start",
+      "whiteSpace": "pre-line",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "headings": [
+      "안정적인 현금 흐름을 위해\n구매가 확정되면\n2일 안에 정산해드려요."
+     ],
+     "sub": {
+      "tag": "span",
+      "cls": "_1ct9ihb8",
+      "text": "토",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "600",
+      "lineHeight": "25.6px",
+      "letterSpacing": "-0.32px",
+      "color": "rgb(28, 31, 37)",
+      "textAlign": "start",
+      "whiteSpace": "pre",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "buttons": [],
+     "cards": [
+      {
+       "tag": "div",
+       "cls": "oj035k9",
+       "w": 439,
+       "h": 439,
+       "radius": "36px",
+       "shadow": "rgba(3, 31, 63, 0.09) 0px 68px 120px 0px",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "div",
+       "cls": "oj035kb",
+       "w": 439,
+       "h": 439,
+       "radius": "36px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "div",
+       "cls": "oj035kc",
+       "w": 438,
+       "h": 438,
+       "radius": "36px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "div",
+       "cls": "_1ct9ihb0 _1ct9ihb1",
+       "w": 181,
+       "h": 48,
+       "radius": "136px",
+       "shadow": "none",
+       "bg": "rgba(7, 25, 76, 0.05)",
+       "overflow": "hidden"
+      }
+     ],
+     "gaps": [
+      "24px",
+      "14px"
+     ]
+    },
+    {
+     "index": 6,
+     "tag": "section",
+     "cls": "_1wr7bfo0 ",
+     "top": 24564,
+     "height": 2299,
+     "background": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "padding": "0px",
+     "position": "relative",
+     "label": null,
+     "heading": {
+      "tag": "h2",
+      "cls": "_1wr7bfo9 _5jkbx04",
+      "text": "상품마다 판매 전략이 다르듯\n광고 노출 전략도 다르게\nAds",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "32px",
+      "fontWeight": "700",
+      "lineHeight": "44.8px",
+      "letterSpacing": "-0.64px",
+      "color": "rgb(28, 31, 37)",
+      "textAlign": "start",
+      "whiteSpace": "nowrap",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "headings": [
+      "상품마다 판매 전략이 다르듯\n광고 노출 전략도 다르게\nAds"
+     ],
+     "sub": {
+      "tag": "p",
+      "cls": "_1wr7bfom _5jkbx0j",
+      "text": "자연스러운 구매를 유도하려면",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "lineHeight": "22.4px",
+      "letterSpacing": "-0.14px",
+      "color": "rgb(114, 119, 128)",
+      "textAlign": "start",
+      "whiteSpace": "normal",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "buttons": [],
+     "cards": [
+      {
+       "tag": "img",
+       "cls": "_17p9b8n9",
+       "w": 213,
+       "h": 182,
+       "radius": "20px 20px 0px 0px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "clip"
+      },
+      {
+       "tag": "div",
+       "cls": "_17p9b8na",
+       "w": 213,
+       "h": 182,
+       "radius": "16px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "div",
+       "cls": "_17p9b8nc",
+       "w": 85,
+       "h": 27,
+       "radius": "35px",
+       "shadow": "none",
+       "bg": "rgba(255, 255, 255, 0.2)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "div",
+       "cls": "_1wr7bfoe",
+       "w": 332,
+       "h": 464,
+       "radius": "36px",
+       "shadow": "none",
+       "bg": "rgb(255, 255, 255)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "div",
+       "cls": "_1wr7bfog",
+       "w": 332,
+       "h": 375,
+       "radius": "26px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "visible"
+      },
+      {
+       "tag": "img",
+       "cls": "_1wr7bfof",
+       "w": 308,
+       "h": 347,
+       "radius": "32px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "clip"
+      }
+     ],
+     "gaps": [
+      "4px",
+      "6px",
+      "20px",
+      "8px"
+     ]
+    },
+    {
+     "index": 7,
+     "tag": "section",
+     "cls": "_1gz69il1",
+     "top": 26953,
+     "height": 4023,
+     "background": "rgb(243, 243, 243)",
+     "backgroundImage": "none",
+     "padding": "0px",
+     "position": "relative",
+     "label": {
+      "tag": "p",
+      "cls": "nsaeak3",
+      "text": "Toss Ads",
+      "fontFamily": "\"Geist Mono\", \"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "25.6px",
+      "letterSpacing": "-0.32px",
+      "color": "rgb(78, 83, 92)",
+      "textAlign": "center",
+      "whiteSpace": "normal",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "heading": {
+      "tag": "h2",
+      "cls": "nsaeak2 _5jkbx01",
+      "text": "토스의 3,000만 고객이\n내 고객이 될 때까지",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "48px",
+      "fontWeight": "700",
+      "lineHeight": "61.44px",
+      "letterSpacing": "-0.96px",
+      "color": "rgb(28, 31, 37)",
+      "textAlign": "center",
+      "whiteSpace": "pre-line",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "headings": [
+      "토스의 3,000만 고객이\n내 고객이 될 때까지",
+      "우리 상품을 좋아할 고객만 찾아서\n비용은 최소화・효과는 극대화",
+      "함께 매출을 만드는\n든든한 비즈니스 파트너로서"
+     ],
+     "sub": {
+      "tag": "p",
+      "cls": "nsaeaka _5jkbx0d content-body",
+      "text": "토스애즈는 고객이 동의한 데이터로 브랜드의 잠재 고객을 찾아내요.\n평소 어디에 돈을 쓰는지 보면 다음엔 뭘 살지도 예상할 수 있거든요.\n맞춤형 광고로 보여주니 고객 입장에서는 유용한 정보라고 느끼죠.",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "25.6px",
+      "letterSpacing": "-0.32px",
+      "color": "rgb(78, 83, 92)",
+      "textAlign": "start",
+      "whiteSpace": "pre-line",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     "buttons": [],
+     "cards": [
+      {
+       "tag": "div",
+       "cls": "_1ct9ihb0 _1ct9ihb1 nsaeakb arrow-button",
+       "w": 181,
+       "h": 48,
+       "radius": "136px",
+       "shadow": "none",
+       "bg": "rgba(7, 25, 76, 0.05)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "video",
+       "cls": "dlzx4ph",
+       "w": 1000,
+       "h": 650,
+       "radius": "32px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "video",
+       "cls": "dlzx4ph dlzx4pi",
+       "w": 1000,
+       "h": 650,
+       "radius": "32px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "video",
+       "cls": "dlzx4ph dlzx4pj",
+       "w": 1000,
+       "h": 650,
+       "radius": "32px",
+       "shadow": "none",
+       "bg": "rgba(0, 0, 0, 0)",
+       "overflow": "hidden"
+      },
+      {
+       "tag": "div",
+       "cls": "_1ct9ihb0 _1ct9ihb1",
+       "w": 141,
+       "h": 48,
+       "radius": "136px",
+       "shadow": "none",
+       "bg": "rgba(7, 25, 76, 0.05)",
+       "overflow": "hidden"
+      }
+     ],
+     "gaps": [
+      "24px",
+      "64px",
+      "14px",
+      "12px",
+      "4px"
+     ]
+    }
+   ],
+   "sticky": [
+    {
+     "tag": "div",
+     "cls": "_1wyxn10 ",
+     "position": "fixed",
+     "top": "0px",
+     "h": 64,
+     "parentH": 0
+    },
+    {
+     "tag": "div",
+     "cls": "_1dl9ag80",
+     "position": "fixed",
+     "top": "0px",
+     "h": 0,
+     "parentH": 0
+    },
+    {
+     "tag": "nav",
+     "cls": "_1us5cvn2 _1us5cvn4",
+     "position": "fixed",
+     "top": "450px",
+     "h": 132,
+     "parentH": 50718
+    },
+    {
+     "tag": "div",
+     "cls": "_1qfyx5k1",
+     "position": "sticky",
+     "top": "0px",
+     "h": 900,
+     "parentH": 2700
+    },
+    {
+     "tag": "div",
+     "cls": "_1bn828u1",
+     "position": "sticky",
+     "top": "0px",
+     "h": 900,
+     "parentH": 8550
+    },
+    {
+     "tag": "div",
+     "cls": "_1uqa1wc0",
+     "position": "sticky",
+     "top": "0px",
+     "h": 900,
+     "parentH": 5850
+    },
+    {
+     "tag": "div",
+     "cls": "xpfnii9",
+     "position": "sticky",
+     "top": "0px",
+     "h": 900,
+     "parentH": 4838
+    },
+    {
+     "tag": "button",
+     "cls": "cj5pkvk",
+     "position": "fixed",
+     "top": "0px",
+     "h": 0,
+     "parentH": 215
+    },
+    {
+     "tag": "button",
+     "cls": "l2mt4h",
+     "position": "fixed",
+     "top": "0px",
+     "h": 0,
+     "parentH": 340
+    },
+    {
+     "tag": "div",
+     "cls": "_8n2srk1",
+     "position": "sticky",
+     "top": "0px",
+     "h": 900,
+     "parentH": 4500
+    },
+    {
+     "tag": "div",
+     "cls": "_1fdwyhx1",
+     "position": "sticky",
+     "top": "0px",
+     "h": 900,
+     "parentH": 4752
+    },
+    {
+     "tag": "div",
+     "cls": "_1w6z8z74 _5jkbx01",
+     "position": "fixed",
+     "top": "250.781px",
+     "h": 221,
+     "parentH": 502
+    },
+    {
+     "tag": "div",
+     "cls": "_126fsd90",
+     "position": "fixed",
+     "top": "0px",
+     "h": 900,
+     "parentH": 14717
+    },
+    {
+     "tag": "div",
+     "cls": "_1w6z8z72",
+     "position": "sticky",
+     "top": "0px",
+     "h": 900,
+     "parentH": 2250
+    },
+    {
+     "tag": "div",
+     "cls": "_1wr7bfo2",
+     "position": "sticky",
+     "top": "141.609px",
+     "h": 617,
+     "parentH": 2299
+    },
+    {
+     "tag": "div",
+     "cls": "dlzx4p2",
+     "position": "sticky",
+     "top": "0px",
+     "h": 900,
+     "parentH": 2581
+    },
+    {
+     "tag": "div",
+     "cls": "_67wbg91",
+     "position": "sticky",
+     "top": "0px",
+     "h": 900,
+     "parentH": 2900
+    },
+    {
+     "tag": "div",
+     "cls": "_8w2pwz1",
+     "position": "sticky",
+     "top": "0px",
+     "h": 900,
+     "parentH": 9300
+    },
+    {
+     "tag": "div",
+     "cls": "_8w2pwz3",
+     "position": "sticky",
+     "top": "0px",
+     "h": 720,
+     "parentH": 9300
+    },
+    {
+     "tag": "div",
+     "cls": "b5857i3",
+     "position": "fixed",
+     "top": "0px",
+     "h": 900,
+     "parentH": 11300
+    },
+    {
+     "tag": "div",
+     "cls": "_1r4q1bi2",
+     "position": "sticky",
+     "top": "0px",
+     "h": 900,
+     "parentH": 5400
+    },
+    {
+     "tag": "div",
+     "cls": "_1hlyzb21",
+     "position": "sticky",
+     "top": "0px",
+     "h": 900,
+     "parentH": 3600
+    },
+    {
+     "tag": "div",
+     "cls": "_1vjs4vz0",
+     "position": "fixed",
+     "top": "0px",
+     "h": 180,
+     "parentH": 8442
+    }
+   ],
+   "motion": [
+    {
+     "rule": "transition: height, background-color, opacity 0.4s, 0.3s, 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1), ease, ease 0s | ",
+     "count": 143,
+     "examples": [
+      "div._74gl4oj",
+      "div._74gl4oj",
+      "div._74gl4oj"
+     ]
+    },
+    {
+     "rule": "transition: color 0.15s ease 0s | ",
+     "count": 38,
+     "examples": [
+      "span.cj5pkvg cj5pkvh",
+      "span.cj5pkvg",
+      "span.l2mt4d"
+     ]
+    },
+    {
+     "rule": "transition: background-color 0.2s ease 0s | ",
+     "count": 13,
+     "examples": [
+      "div._1ct9ihb0 _1ct9ihb1",
+      "div._1ct9ihb0 _1ct9ihb1",
+      "div._1ct9ihb0 _1ct9ihb1"
+     ]
+    },
+    {
+     "rule": "transition: height, background-color, opacity 0.4s, 0.3s, 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1), ease, ease 0.24s | ",
+     "count": 12,
+     "examples": [
+      "div._74gl4oj",
+      "div._74gl4oj",
+      "div._74gl4oj"
+     ]
+    },
+    {
+     "rule": "transition: height, background-color, opacity 0.4s, 0.3s, 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1), ease, ease 0.08s | ",
+     "count": 12,
+     "examples": [
+      "div._74gl4oj",
+      "div._74gl4oj",
+      "div._74gl4oj"
+     ]
+    },
+    {
+     "rule": "transition: background 0.3s ease 0s | ",
+     "count": 11,
+     "examples": [
+      "span._1us5cvn6 ",
+      "span._1us5cvn6 ",
+      "span._1us5cvn6 "
+     ]
+    },
+    {
+     "rule": "transition: height, background-color, opacity 0.4s, 0.3s, 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1), ease, ease 0.4s | ",
+     "count": 11,
+     "examples": [
+      "div._74gl4oj",
+      "div._74gl4oj",
+      "div._74gl4oj"
+     ]
+    },
+    {
+     "rule": "transition: height, background-color, opacity 0.4s, 0.3s, 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1), ease, ease 0.16s | ",
+     "count": 10,
+     "examples": [
+      "div._74gl4oj",
+      "div._74gl4oj",
+      "div._74gl4oj"
+     ]
+    },
+    {
+     "rule": "transition: height, background-color, opacity 0.4s, 0.3s, 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1), ease, ease 0.32s | ",
+     "count": 8,
+     "examples": [
+      "div._74gl4oj",
+      "div._74gl4oj",
+      "div._74gl4oj"
+     ]
+    },
+    {
+     "rule": "transition: opacity 0.3s ease 0s | ",
+     "count": 7,
+     "examples": [
+      "img._1il1hjw8 _1il1hjw9",
+      "img._1il1hjw8 _1il1hjw9",
+      "img._1il1hjw8 _1il1hjw9"
+     ]
+    },
+    {
+     "rule": "transition: background 0.15s ease 0s | ",
+     "count": 7,
+     "examples": [
+      "button.cj5pkvf",
+      "button.cj5pkvf",
+      "button.l2mt4c"
+     ]
+    },
+    {
+     "rule": "transition: opacity, transform, bottom 0.3s, 0.3s, 0.8s ease, cubic-bezier(0.34, 1.56, 0.64, 1), cubic-bezier(0.45, 0.05, 0.55, 0.95) 0s, 0s, 0s | ",
+     "count": 7,
+     "examples": [
+      "div._74gl4oe _74gl4of",
+      "div._74gl4oe _74gl4of",
+      "div._74gl4oe _74gl4of"
+     ]
+    },
+    {
+     "rule": "transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) 0s | ",
+     "count": 7,
+     "examples": [
+      "div._74gl4oi",
+      "div._74gl4oi",
+      "div._74gl4oi"
+     ]
+    },
+    {
+     "rule": "transition: height, background-color, opacity 0.4s, 0.3s, 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1), ease, ease 0.48s | ",
+     "count": 7,
+     "examples": [
+      "div._74gl4oj",
+      "div._74gl4oj",
+      "div._74gl4oj"
+     ]
+    },
+    {
+     "rule": "transition: color, font-weight 0.3s, 0.3s ease, ease 0s, 0s | ",
+     "count": 7,
+     "examples": [
+      "span._74gl4oh",
+      "span._74gl4oh",
+      "span._74gl4oh"
+     ]
+    },
+    {
+     "rule": "transition: opacity 0.2s ease 0s | ",
+     "count": 6,
+     "examples": [
+      "button._1wyxn1d  ",
+      "button._1wyxn1d  ",
+      "a. _1wyxn1d "
+     ]
+    },
+    {
+     "rule": " | animation: m2bvsb0 2s ease-out infinite",
+     "count": 6,
+     "examples": [
+      "div.m2bvsbb m2bvsbf",
+      "div.m2bvsbb m2bvsbd",
+      "div.m2bvsbb m2bvsbf"
+     ]
+    },
+    {
+     "rule": "transition: opacity, transform 0.2s, 0.2s ease, cubic-bezier(0.34, 1.56, 0.64, 1) 0s, 0s | ",
+     "count": 5,
+     "examples": [
+      "svg.[object SVGAnimatedString]",
+      "svg.[object SVGAnimatedString]",
+      "svg.[object SVGAnimatedString]"
+     ]
+    },
+    {
+     "rule": "transition: padding-bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0s | ",
+     "count": 4,
+     "examples": [
+      "button._5jkbx09 _1if07wob",
+      "button._5jkbx09 _1if07wob",
+      "button._5jkbx09 _1if07wob"
+     ]
+    },
+    {
+     "rule": "transition: color, opacity 0.2s, 0.2s ease, ease 0s, 0s | ",
+     "count": 3,
+     "examples": [
+      "span.c7nhwz1 c7nhwz4  ",
+      "span.c7nhwz1 c7nhwz6  ",
+      "span.c7nhwz1 c7nhwz5  "
+     ]
+    },
+    {
+     "rule": "transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0s | ",
+     "count": 2,
+     "examples": [
+      "span.cj5pkvb",
+      "span.l2mt48"
+     ]
+    },
+    {
+     "rule": "transition: opacity, transform 0.25s, 0.25s cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0.4, 0, 0.2, 1) 0s, 0s | ",
+     "count": 2,
+     "examples": [
+      "div.cj5pkvd",
+      "div.l2mt4a"
+     ]
+    },
+    {
+     "rule": "transition: opacity 0.15s ease 0s | ",
+     "count": 2,
+     "examples": [
+      "button.cj5pkvq",
+      "button.l2mt47"
+     ]
+    },
+    {
+     "rule": "transition: background-color, backdrop-filter, -webkit-backdrop-filter 0.4s, 0.4s, 0.4s ease, ease, ease 0s, 0s, 0s | ",
+     "count": 1,
+     "examples": [
+      "div._1wyxn10 "
+     ]
+    },
+    {
+     "rule": "transition: background-color, backdrop-filter, -webkit-backdrop-filter 0.3s, 0.3s, 0.3s ease, ease, ease 0s, 0s, 0s | ",
+     "count": 1,
+     "examples": [
+      "nav._1wyxn11"
+     ]
+    },
+    {
+     "rule": "transition: opacity, top, color 0.18s, 0.18s, 0.3s ease, ease-out, ease 0s, 0s, 0s | ",
+     "count": 1,
+     "examples": [
+      "span._1us5cvn8 "
+     ]
+    },
+    {
+     "rule": "transition: background, border-color 0.2s, 0.2s ease, ease 0s, 0s | ",
+     "count": 1,
+     "examples": [
+      "button.cj5pkv7"
+     ]
+    },
+    {
+     "rule": "transition: color 0.2s ease 0s | ",
+     "count": 1,
+     "examples": [
+      "span.cj5pkv9"
+     ]
+    },
+    {
+     "rule": "transition: opacity, transform 0.25s, 0.25s ease, cubic-bezier(0.4, 0, 0.2, 1) 0s, 0s | ",
+     "count": 1,
+     "examples": [
+      "span.cj5pkvt cj5pkvv"
+     ]
+    },
+    {
+     "rule": "transition: opacity, transform 0.25s, 0.25s ease, cubic-bezier(0.34, 1.56, 0.64, 1) 0s, 0s | ",
+     "count": 1,
+     "examples": [
+      "span.cj5pkvx cj5pkvy"
+     ]
+    },
+    {
+     "rule": "transition: background, border-color 0.3s, 0.3s ease, ease 0s, 0s | ",
+     "count": 1,
+     "examples": [
+      "button.l2mt4j"
+     ]
+    },
+    {
+     "rule": "transition: left, background 0.3s, 0.3s cubic-bezier(0.4, 0, 0.2, 1), ease 0s, 0s | ",
+     "count": 1,
+     "examples": [
+      "span.l2mt4l"
+     ]
+    },
+    {
+     "rule": "transition: opacity 0.2s ease-out 0s | ",
+     "count": 1,
+     "examples": [
+      "div.l2mt4n"
+     ]
+    },
+    {
+     "rule": "transition: opacity, transform 0.2s, 0.2s cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0.4, 0, 0.2, 1) 0s, 0s | ",
+     "count": 1,
+     "examples": [
+      "div.l2mt4r"
+     ]
+    },
+    {
+     "rule": "transition: opacity 0.3s ease-out 0s | ",
+     "count": 1,
+     "examples": [
+      "div.l2mt414"
+     ]
+    },
+    {
+     "rule": "transition: transform 0.6s cubic-bezier(0.22, 1.15, 0.36, 1) 0s | ",
+     "count": 1,
+     "examples": [
+      "span.m2bvsbw"
+     ]
+    },
+    {
+     "rule": "transition: transform 0.72s cubic-bezier(0.22, 1.15, 0.36, 1) 0.08s | ",
+     "count": 1,
+     "examples": [
+      "span.m2bvsbw"
+     ]
+    },
+    {
+     "rule": "transition: transform 0.84s cubic-bezier(0.22, 1.15, 0.36, 1) 0.16s | ",
+     "count": 1,
+     "examples": [
+      "span.m2bvsbw"
+     ]
+    },
+    {
+     "rule": "transition: transform 0.96s cubic-bezier(0.22, 1.15, 0.36, 1) 0.24s | ",
+     "count": 1,
+     "examples": [
+      "span.m2bvsbw"
+     ]
+    },
+    {
+     "rule": "transition: all 0.3s ease 0s | ",
+     "count": 1,
+     "examples": [
+      "div._74gl4o1"
+     ]
+    }
+   ],
+   "keyframes": [],
+   "footer": {
+    "background": "rgba(0, 0, 0, 0)",
+    "color": "rgb(0, 0, 0)",
+    "padding": "648px 0px 48px",
+    "textSample": {
+     "tag": "p",
+     "cls": "_1slshhf7 _1slshhf5 _5jkbx05",
+     "text": "금융부터 일상까지\n마침내 토스 하나로.",
+     "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+     "fontSize": "28px",
+     "fontWeight": "700",
+     "lineHeight": "39.2px",
+     "letterSpacing": "-0.56px",
+     "color": "rgba(255, 255, 255, 0.89)",
+     "textAlign": "start",
+     "whiteSpace": "normal",
+     "wordBreak": "keep-all",
+     "margin": "0px"
+    },
+    "links": [
+     {
+      "tag": "a",
+      "cls": "_6ez2et8 _6ez2et6 _5jkbx0i",
+      "text": "토스뱅크",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "600",
+      "lineHeight": "25.6px",
+      "letterSpacing": "-0.32px",
+      "color": "rgba(255, 255, 255, 0.75)",
+      "textAlign": "start",
+      "whiteSpace": "normal",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     {
+      "tag": "a",
+      "cls": "_6ez2et8 _6ez2et6 _5jkbx0i",
+      "text": "토스증권",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "600",
+      "lineHeight": "25.6px",
+      "letterSpacing": "-0.32px",
+      "color": "rgba(255, 255, 255, 0.75)",
+      "textAlign": "start",
+      "whiteSpace": "normal",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     {
+      "tag": "a",
+      "cls": "_6ez2et8 _6ez2et6 _5jkbx0i",
+      "text": "토스페이먼츠",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "600",
+      "lineHeight": "25.6px",
+      "letterSpacing": "-0.32px",
+      "color": "rgba(255, 255, 255, 0.75)",
+      "textAlign": "start",
+      "whiteSpace": "normal",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     {
+      "tag": "a",
+      "cls": "_6ez2et8 _6ez2et6 _5jkbx0i",
+      "text": "토스플레이스",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "600",
+      "lineHeight": "25.6px",
+      "letterSpacing": "-0.32px",
+      "color": "rgba(255, 255, 255, 0.75)",
+      "textAlign": "start",
+      "whiteSpace": "normal",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     },
+     {
+      "tag": "a",
+      "cls": "_6ez2et8 _6ez2et6 _5jkbx0i",
+      "text": "토스모바일",
+      "fontFamily": "\"Toss Product Sans OTF\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "600",
+      "lineHeight": "25.6px",
+      "letterSpacing": "-0.32px",
+      "color": "rgba(255, 255, 255, 0.75)",
+      "textAlign": "start",
+      "whiteSpace": "normal",
+      "wordBreak": "keep-all",
+      "margin": "0px"
+     }
+    ]
+   }
+  },
+  "changed": [
+   {
+    "el": "div._1wyxn10 ",
+    "text": "서비스\n비즈니스\n회사소개\n뉴스룸\n채용\nKOR\n앱\n \n다\n운\n로\n드\n앱\n ",
+    "opacity": "1 -> 1",
+    "transform": "none -> matrix(1, 0, 0, 1, 0, -64)",
+    "filter": "",
+    "classChange": "",
+    "transition": "background-color, backdrop-filter, -webkit-backdrop-filter 0.4s, 0.4s, 0.4s ease, ease, ease 0s, 0s, 0s"
+   },
+   {
+    "el": "div._1wyxn19 _1wyxn17 _5jkbx0h",
+    "text": "서비스\n비즈니스\n회사소개\n뉴스룸\n채용\nKOR\n앱\n \n다\n운\n로\n드\n앱\n ",
+    "opacity": "1 -> 1",
+    "transform": "(same)",
+    "filter": "",
+    "classChange": "_1wyxn18 _1wyxn17 _5jkbx0h -> _1wyxn19 _1wyxn17 _5jkbx0h",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "button._1wyxn1l _1wyxn1j",
+    "text": "앱\n \n다\n운\n로\n드\n앱\n \n다\n운\n로\n드",
+    "opacity": "1 -> 1",
+    "transform": "(same)",
+    "filter": "",
+    "classChange": "_1wyxn1k _1wyxn1j -> _1wyxn1l _1wyxn1j",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div._1qfyx5k2",
+    "text": "",
+    "opacity": "1 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0) -> matrix(1, 0, 0, 1, -16, -64)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div._1qfyx5k3",
+    "text": "",
+    "opacity": "1 -> 1",
+    "transform": "matrix(0.751852, 0, 0, 0.751852, -23.1111, 0) -> matrix(0.833333, 0, 0, 0.833333, -104, 0)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div._1qfyx5k5",
+    "text": "",
+    "opacity": "1 -> 1",
+    "transform": "matrix(1.2, 0, 0, 1.2, 0, 0) -> matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "span.hero-line hero-word",
+    "text": "금융부터 일상까지",
+    "opacity": "1 -> 0",
+    "transform": "matrix(1, 0, 0, 1, 0, 0) -> matrix(1, 0, 0, 1, 0, -40)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "span.hero-word hero-b",
+    "text": "마침내",
+    "opacity": "1 -> 0",
+    "transform": "matrix(1, 0, 0, 1, 0, 0) -> matrix(1, 0, 0, 1, 0, -40)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "span.hero-word hero-b",
+    "text": "토스 하나로",
+    "opacity": "1 -> 0",
+    "transform": "matrix(1, 0, 0, 1, 0, 0) -> matrix(1, 0, 0, 1, 0, -40)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div._1uqa1wc1",
+    "text": "몇 번만 누르면\n끝나는 송금\n\n계좌번호를 물어보고 입력하는 번거로운 과정",
+    "opacity": "1 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0) -> matrix(1, 0, 0, 1, 0, -752)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "div._1uqa1wc2",
+    "text": "몇 번만 누르면\n끝나는 송금\n\n계좌번호를 물어보고 입력하는 번거로운 과정",
+    "opacity": "1 -> 1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0) -> matrix(1, 0, 0, 1, 0, 752)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "span.title1 _1uqa1wc5",
+    "text": "몇 번만 누르면",
+    "opacity": "0 -> 1",
+    "transform": "(same)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "span.title2 _1uqa1wc5",
+    "text": "끝나는 송금",
+    "opacity": "0 -> 1",
+    "transform": "(same)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   },
+   {
+    "el": "p.subtitle _5jkbx0d _1uqa1wc5",
+    "text": "계좌번호를 물어보고 입력하는 번거로운 과정 없이,\n이젠 연락처에서 친구를",
+    "opacity": "0 -> 1",
+    "transform": "(same)",
+    "filter": "",
+    "classChange": "",
+    "transition": "all 0s ease 0s"
+   }
+  ],
+  "changedTotal": 14,
+  "mutations": [
+   [
+    "class: div _74gl4oj -> _74gl4oj _74gl4ok",
+    116
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(8.086deg); -> width: 32px; height: 32px; display: flex; transform: rotate(7.865deg);",
+    100
+   ],
+   [
+    "style: g display: none; -> display: block;",
+    77
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(3.315deg); -> width: 32px; height: 32px; display: flex; transform: rotate(3.094deg);",
+    75
+   ],
+   [
+    "class: div _74gl4oj _74gl4ok -> _74gl4oj",
+    74
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(4.186deg); -> width: 32px; height: 32px; display: flex; transform: rotate(3.965deg);",
+    70
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(8.515deg); -> width: 32px; height: 32px; display: flex; transform: rotate(8.294deg);",
+    65
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(11.986deg); -> width: 32px; height: 32px; display: flex; transform: rotate(11.765deg);",
+    65
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(2.886deg); -> width: 32px; height: 32px; display: flex; transform: rotate(2.665deg);",
+    65
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(9.386deg); -> width: 32px; height: 32px; display: flex; transform: rotate(9.165deg);",
+    65
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(8.736deg); -> width: 32px; height: 32px; display: flex; transform: rotate(8.515deg);",
+    65
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(14.157deg); -> width: 32px; height: 32px; display: flex; transform: rotate(13.936deg);",
+    65
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(8.294deg); -> width: 32px; height: 32px; display: flex; transform: rotate(8.086deg);",
+    60
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(4.836deg); -> width: 32px; height: 32px; display: flex; transform: rotate(4.615deg);",
+    60
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(10.036deg); -> width: 32px; height: 32px; display: flex; transform: rotate(9.815deg);",
+    60
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(3.536deg); -> width: 32px; height: 32px; display: flex; transform: rotate(3.315deg);",
+    60
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(6.786deg); -> width: 32px; height: 32px; display: flex; transform: rotate(6.565deg);",
+    60
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(13.286deg); -> width: 32px; height: 32px; display: flex; transform: rotate(13.065deg);",
+    60
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(12.636deg); -> width: 32px; height: 32px; display: flex; transform: rotate(12.415deg);",
+    60
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(6.357deg); -> width: 32px; height: 32px; display: flex; transform: rotate(6.136deg);",
+    60
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(11.557deg); -> width: 32px; height: 32px; display: flex; transform: rotate(11.336deg);",
+    60
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(8.957deg); -> width: 32px; height: 32px; display: flex; transform: rotate(8.736deg);",
+    60
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(3.965deg); -> width: 32px; height: 32px; display: flex; transform: rotate(3.744deg);",
+    55
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(1.365deg); -> width: 32px; height: 32px; display: flex; transform: rotate(1.144deg);",
+    55
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(7.215deg); -> width: 32px; height: 32px; display: flex; transform: rotate(6.994deg);",
+    55
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(7.865deg); -> width: 32px; height: 32px; display: flex; transform: rotate(7.644deg);",
+    55
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(13.936deg); -> width: 32px; height: 32px; display: flex; transform: rotate(13.715deg);",
+    55
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(2.236deg); -> width: 32px; height: 32px; display: flex; transform: rotate(2.015deg);",
+    55
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(1.586deg); -> width: 32px; height: 32px; display: flex; transform: rotate(1.365deg);",
+    55
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(15.236deg); -> width: 32px; height: 32px; display: flex; transform: rotate(15.015deg);",
+    55
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(10.686deg); -> width: 32px; height: 32px; display: flex; transform: rotate(10.465deg);",
+    55
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(13.507deg); -> width: 32px; height: 32px; display: flex; transform: rotate(13.286deg);",
+    55
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(9.607deg); -> width: 32px; height: 32px; display: flex; transform: rotate(9.386deg);",
+    55
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(2.665deg); -> width: 32px; height: 32px; display: flex; transform: rotate(2.444deg);",
+    50
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(9.165deg); -> width: 32px; height: 32px; display: flex; transform: rotate(8.944deg);",
+    50
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(6.565deg); -> width: 32px; height: 32px; display: flex; transform: rotate(6.344deg);",
+    50
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(6.136deg); -> width: 32px; height: 32px; display: flex; transform: rotate(5.915deg);",
+    50
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(5.486deg); -> width: 32px; height: 32px; display: flex; transform: rotate(5.265deg);",
+    50
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(5.044deg); -> width: 32px; height: 32px; display: flex; transform: rotate(4.836deg);",
+    50
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(4.615deg); -> width: 32px; height: 32px; display: flex; transform: rotate(4.394deg);",
+    50
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(15.015deg); -> width: 32px; height: 32px; display: flex; transform: rotate(14.794deg);",
+    50
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(3.094deg); -> width: 32px; height: 32px; display: flex; transform: rotate(2.886deg);",
+    50
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(7.436deg); -> width: 32px; height: 32px; display: flex; transform: rotate(7.215deg);",
+    50
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(0.936deg); -> width: 32px; height: 32px; display: flex; transform: rotate(0.715deg);",
+    50
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(11.336deg); -> width: 32px; height: 32px; display: flex; transform: rotate(11.115deg);",
+    50
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(5.707deg); -> width: 32px; height: 32px; display: flex; transform: rotate(5.486deg);",
+    50
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(12.857deg); -> width: 32px; height: 32px; display: flex; transform: rotate(12.636deg);",
+    50
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(2.457deg); -> width: 32px; height: 32px; display: flex; transform: rotate(2.236deg);",
+    50
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(10.257deg); -> width: 32px; height: 32px; display: flex; transform: rotate(10.036deg);",
+    50
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(8.307deg); -> width: 32px; height: 32px; display: flex; transform: rotate(8.086deg);",
+    50
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(7.657deg); -> width: 32px; height: 32px; display: flex; transform: rotate(7.436deg);",
+    50
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(12.207deg); -> width: 32px; height: 32px; display: flex; transform: rotate(11.986deg);",
+    50
+   ],
+   [
+    "style: div position: absolute; top: 50%; mask-image: linear-gradient(rgba(0, 0, 0, 0) 0%, r -> position: absolute; top: 50%; mask-image: linear-gradient(rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 15%, rgb(0, 0, 0) 75%, rgba(",
+    46
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(10.465deg); -> width: 32px; height: 32px; display: flex; transform: rotate(10.244deg);",
+    45
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(12.415deg); -> width: 32px; height: 32px; display: flex; transform: rotate(12.194deg);",
+    45
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(0.715deg); -> width: 32px; height: 32px; display: flex; transform: rotate(0.494deg);",
+    45
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(3.757deg); -> width: 32px; height: 32px; display: flex; transform: rotate(3.536deg);",
+    45
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(3.107deg); -> width: 32px; height: 32px; display: flex; transform: rotate(2.886deg);",
+    45
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(0.286deg); -> width: 32px; height: 32px; display: flex; transform: rotate(0.0649999deg);",
+    45
+   ],
+   [
+    "style: div width: 32px; height: 32px; display: flex; transform: rotate(14.365deg); -> width: 32px; height: 32px; display: flex; transform: rotate(14.157deg);",
+    45
+   ]
+  ],
+  "headerTop": null,
+  "headerScrolled": null
+ },
+ "darkBodyBg": "rgba(0, 0, 0, 0)"
+}
