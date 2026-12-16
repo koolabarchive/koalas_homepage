@@ -7500,7 +7500,17 @@ html.hdr-hide .site-header .header-inner { height: 56px; }
   .site-header .gnb { flex: 1; display: flex; align-items: center; margin-left: 32px; }
   .site-header .gnb > :first-child { margin-left: auto; }
   .site-header .gnb .btn-login { display: inline-flex; align-items: center; margin-left: auto; line-height: 1; }
+  /* 로그인 후 "이름 님 ▾" 버튼도 로그인 버튼과 같은 자리·같은 모양 */
+  .site-header .gnb .gnb-member { margin-left: auto; }
+  .site-header .gnb .gnb-member-btn { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 12px; background: rgba(7, 25, 76, 0.05); color: var(--ink); font-size: 0.94rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1; box-shadow: none; transition: background 0.15s ease; }
+  .site-header .gnb .gnb-member-btn:hover, .site-header .gnb .gnb-member.open .gnb-member-btn { background: rgba(7, 25, 76, 0.09); }
+  .site-header .gnb .gnb-dropdown { top: calc(100% + 8px); min-width: 168px; padding: 8px; border: none; border-radius: 16px; box-shadow: 0 0 1px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.06), 0 16px 40px rgba(0, 0, 0, 0.1); }
+  .site-header .gnb .gnb-dropdown a { font-weight: 500; font-size: 0.94rem; border-radius: 10px; }
+  .site-header .gnb .gnb-dropdown a.gnb-logout { border-top: none; margin-top: 9px; position: relative; overflow: visible; }
+  .site-header .gnb .gnb-dropdown a.gnb-logout::before { content: ""; position: absolute; left: 10px; right: 10px; top: -5px; height: 1px; background: var(--line); }
 }
+:root[data-theme="dark"] .site-header .gnb .gnb-member-btn { background: rgba(255, 255, 255, 0.08); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-header .gnb .gnb-member-btn { background: rgba(255, 255, 255, 0.08); } }
 
 /* ================================================================
    홈 첫 화면: 사진 + 핵심 문장 한 줄 (토스 홈 첫 화면 방식)
