@@ -7600,3 +7600,70 @@ html .hero .hero-card h1.hero-line { font-size: clamp(1.9rem, 9.6vw, 2.5rem); li
 }
 @media (min-width: 901px) and (hover: hover) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-header .gnb-sub-menu a { color: #d1d6db; } }
 @media (prefers-reduced-motion: reduce) { .site-header::after, .site-header .gnb-sub-menu { transition: none !important; } }
+
+/* ================================================================
+   홈 나머지 섹션: 토스 방식
+   - 배경은 모두 흰색, 섹션 사이는 넉넉한 여백으로만 구분
+   - 제목은 가운데, 단어가 하나씩 흐림에서 또렷하게 올라옴 (js/home-flow.js)
+   - 영문 라벨은 작은 회색 고정폭 글자 (토스의 "Toss Shopping" 라벨)
+   - 카드는 테두리 없는 회색 둥근 카드 / 떠 있는 흰 카드는 아주 옅은 그림자
+   ================================================================ */
+:root { --toss-card: #f2f4f6; --toss-card-hover: #e8ebee; --toss-ghost: rgba(7, 25, 76, 0.05); --toss-ghost-hover: rgba(7, 25, 76, 0.09); }
+:root[data-theme="dark"] { --toss-card: rgba(255, 255, 255, 0.06); --toss-card-hover: rgba(255, 255, 255, 0.1); --toss-ghost: rgba(255, 255, 255, 0.08); --toss-ghost-hover: rgba(255, 255, 255, 0.14); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --toss-card: rgba(255, 255, 255, 0.06); --toss-card-hover: rgba(255, 255, 255, 0.1); --toss-ghost: rgba(255, 255, 255, 0.08); --toss-ghost-hover: rgba(255, 255, 255, 0.14); } }
+
+/* 배경·여백 */
+html.home-flow .snap-panel.section:not(.hero), html.home-flow .snap-panel.section.alt:not(.hero) { background: var(--bg); }
+html.home-flow .snap-panel:not(.hero) { padding-top: 112px !important; padding-bottom: 112px !important; }
+@media (min-width: 901px) { html.home-flow .snap-panel:not(.hero) { padding-top: 180px !important; padding-bottom: 120px !important; } }
+html.home-flow.has-dock .home-contact { padding-bottom: calc(var(--dock-h, 64px) + 80px) !important; }
+
+/* 제목 묶음: 가운데 */
+html.home-snap.home-flow .snap-panel:not(.hero) .section-head { text-align: center; margin: 0 auto 44px; max-width: 680px; }
+@media (min-width: 901px) { html.home-snap.home-flow .snap-panel:not(.hero) .section-head { margin-bottom: 64px; } }
+html.home-snap.home-flow .snap-panel:not(.hero) .section-head p { margin-left: auto; margin-right: auto; margin-top: 16px; color: #6b7684; }
+html.home-snap.home-flow .snap-panel:not(.hero) .section-head .eyebrow { display: inline-block; margin-bottom: 14px; font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; font-weight: 500; letter-spacing: 0; color: #8b95a1; }
+html[data-theme="dark"].home-flow .snap-panel:not(.hero) .section-head p { color: #8b95a1; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]).home-flow .snap-panel:not(.hero) .section-head p { color: #8b95a1; } }
+
+/* 단어별 등장 */
+html.home-flow h2.wr .w { display: inline-block; opacity: 0; transform: translateY(24px); filter: blur(8px); transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), filter 0.7s cubic-bezier(0.4, 0, 0.2, 1); transition-delay: calc(var(--i, 0) * 80ms); will-change: transform, opacity, filter; }
+html.home-flow h2.wr.in .w { opacity: 1; transform: none; filter: none; }
+html.home-flow .section-head.rv:has(h2.wr) { transform: none; opacity: 1; }
+html.home-flow .section-head:has(h2.wr) > :not(h2) { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.25s, transform 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.25s; }
+html.home-flow .section-head:has(h2.wr.in) > :not(h2) { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { html.home-flow h2.wr .w, html.home-flow .section-head:has(h2.wr) > :not(h2) { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; } }
+
+/* 연구: 종류 선택은 가운데, 카드는 테두리 없이 옅은 그림자 */
+html.home-flow .home-research .rx-bar { justify-content: center; flex-wrap: wrap; gap: 12px 16px; margin-bottom: 28px; }
+html.home-flow .home-research .rx-chips { background: var(--toss-card); border: 0; box-shadow: none; }
+html.home-flow .home-research .rx-chip { font-weight: 600; letter-spacing: -0.02em; }
+html.home-flow .home-research .rx-more { font-weight: 600; color: #4e5968; }
+html.home-flow .home-research .rx-more:hover { color: var(--ink); }
+html.home-flow .home-research .rx-card { border: 0; box-shadow: 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(99, 109, 131, 0.06), 0 16px 40px -14px rgba(3, 31, 63, 0.14); }
+html.home-flow .home-research .rx-deck > .rx-slot:not(:first-child) .rx-card, html.home-flow .home-research .rx-deck > .rx-card.rx-sk:not(:first-child) { box-shadow: 0 0 1px rgba(0, 0, 0, 0.06); }
+
+/* 사람들: 인원 문장 가운데, 버튼은 토스 알약 */
+html.home-flow .home-people .people-count { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 36px; font-size: 16px; font-weight: 500; color: #4e5968; }
+html.home-flow .home-people .people-actions { display: flex; justify-content: center; margin-top: 28px; }
+html.home-flow .section-more, html.home-snap.home-flow .section-more { display: inline-flex; align-items: center; gap: 6px; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--toss-ghost); color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; transition: background-color 0.2s ease; }
+html.home-flow .section-more:hover { background: var(--toss-ghost-hover); text-decoration: none; }
+
+/* 자주 묻는 질문: 넓은 줄, 큰 질문 글자 */
+html.home-flow .home-faq .faq-list { max-width: 760px; margin: 0 auto; border-top: 0; }
+html.home-flow .home-faq .faq-item { border-top: 0; border-bottom: 1px solid var(--line-soft, rgba(0, 0, 0, 0.06)); }
+html.home-flow .home-faq .faq-item summary { padding: 22px 4px; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+html.home-flow .home-faq .faq-a { font-size: 16px; line-height: 1.7; color: #4e5968; padding: 0 4px 24px; }
+html[data-theme="dark"].home-flow .home-faq .faq-a, html[data-theme="dark"].home-flow .home-contact .cc-body > span, html[data-theme="dark"].home-flow .home-people .people-count { color: #b0b8c1; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]).home-flow .home-faq .faq-a, html:not([data-theme="light"]).home-flow .home-contact .cc-body > span, html:not([data-theme="light"]).home-flow .home-people .people-count { color: #b0b8c1; } }
+@media (min-width: 901px) { html.home-flow .home-faq .faq-item summary { padding: 28px 4px; font-size: 20px; } html.home-flow .home-faq .faq-a { font-size: 17px; } }
+
+/* 연락: 테두리 없는 회색 둥근 카드 */
+html.home-flow .home-contact .contact-cards { max-width: 760px; margin-left: auto; margin-right: auto; }
+html.home-flow .home-contact .contact-card { border: 0; border-radius: 28px; background: var(--toss-card); box-shadow: none; transition: background-color 0.2s ease, transform 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+html.home-flow .home-contact .contact-card:hover { background: var(--toss-card-hover); box-shadow: none; transform: none; }
+html.home-flow .home-contact .contact-card:active { transform: scale(0.98); }
+html.home-flow .home-contact .contact-card strong { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+html.home-flow .home-contact .cc-body > span { color: #6b7684; font-size: 15px; line-height: 1.55; }
+html.home-flow .home-contact .cc-ic { border-radius: 50%; }
+@media (min-width: 901px) { html.home-flow .home-contact .contact-card { padding: 28px 32px; } html.home-flow .home-contact .contact-card strong { font-size: 20px; } }
