@@ -7582,15 +7582,21 @@ html .hero .hero-card h1.hero-line { font-size: clamp(1.9rem, 9.6vw, 2.5rem); li
    - 떠 있는 작은 상자 대신, 바 배경이 내려오고 하위 메뉴는 그 메뉴 바로 아래 세로 정렬
    ================================================================ */
 @media (min-width: 901px) and (hover: hover) {
-  .site-header::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--header-h, 64px) + var(--sub-h, 0px)); background: var(--bg); z-index: -1; opacity: 0; pointer-events: none; box-shadow: 0 32px 48px -32px rgba(0, 27, 55, 0.14); transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  /* 토스: 단단한 상자가 아니라 흰 막이 아래로 갈수록 점점 투명해짐 (그림자 없음) */
+  .site-header::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--header-h, 64px) + var(--sub-h, 0px) + 220px); background: linear-gradient(to bottom, var(--bg) 0, var(--bg) calc(var(--header-h, 64px) + var(--sub-h, 0px)), transparent 100%); z-index: -1; opacity: 0; pointer-events: none; transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  .site-header.sub-open::after { opacity: 0.96; }
+  /* 열려 있는 동안: 지금 메뉴만 진하게, 나머지는 흐리게 / 화살표 없음 */
+  .site-header .gnb-caret { display: none; }
+  .site-header.sub-open .gnb > a:not(.btn-login), .site-header.sub-open .gnb > .gnb-sub > a { color: #8b95a1; }
+  .site-header.sub-open .gnb > .gnb-sub:hover > a, .site-header.sub-open .gnb > .gnb-sub:focus-within > a { color: var(--ink); font-weight: 600; }
   .site-header.sub-open::after { opacity: 1; }
   .site-header .gnb-sub > a:hover { background: none; }
-  .site-header .gnb-sub-menu { left: 0; top: calc(100% + 12px); min-width: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transform: translateY(-8px); transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.2s; }
-  .site-header .gnb-sub-menu::before { content: ""; position: absolute; left: 0; right: -24px; top: -16px; height: 16px; }
+  .site-header .gnb-sub-menu { left: 0; top: calc(100% + 40px); min-width: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transform: translateY(-8px); transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.2s; }
+  .site-header .gnb-sub-menu::before { content: ""; position: absolute; left: 0; right: -40px; top: -44px; height: 44px; }
   .site-header .gnb-sub:hover .gnb-sub-menu, .site-header .gnb-sub:focus-within .gnb-sub-menu { transform: translateY(0); }
-  .site-header .gnb-sub-menu a { padding: 8px 14px; font-size: 15px; font-weight: 500; letter-spacing: -0.02em; color: #6b7684; background: none; border-radius: 0; transition: color 0.15s ease; }
+  .site-header .gnb-sub-menu a { padding: 9px 14px; margin-bottom: 14px; font-size: 18px; font-weight: 500; letter-spacing: -0.02em; color: #333d4b; background: none; border-radius: 0; transition: color 0.15s ease; }
   .site-header .gnb-sub-menu a:hover { background: none; color: var(--ink); }
-  :root[data-theme="dark"] .site-header .gnb-sub-menu a { color: #8b95a1; }
+  :root[data-theme="dark"] .site-header .gnb-sub-menu a { color: #d1d6db; }
 }
-@media (min-width: 901px) and (hover: hover) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-header .gnb-sub-menu a { color: #8b95a1; } }
+@media (min-width: 901px) and (hover: hover) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-header .gnb-sub-menu a { color: #d1d6db; } }
 @media (prefers-reduced-motion: reduce) { .site-header::after, .site-header .gnb-sub-menu { transition: none !important; } }
