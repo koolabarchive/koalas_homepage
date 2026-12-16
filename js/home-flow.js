@@ -45,6 +45,29 @@
       items.push(el);
     });
   });
+
+  // ---------- 섹션 제목: 단어가 하나씩 흐림에서 또렷하게 올라옴 (토스 실측: 24px + blur, 차례로) ----------
+  sections().slice(1).forEach(function (sec) {
+    var h2 = sec.querySelector(".section-head h2");
+    if (!h2 || h2.classList.contains("wr")) return;
+    var n = 0;
+    Array.prototype.slice.call(h2.childNodes).forEach(function (node) {
+      if (node.nodeType !== 3) return;
+      var frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+        var w = document.createElement("span");
+        w.className = "w";
+        w.style.setProperty("--i", n++);
+        w.textContent = part;
+        frag.appendChild(w);
+      });
+      h2.replaceChild(frag, node);
+    });
+    h2.classList.add("wr");
+    items.push(h2);
+  });
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
