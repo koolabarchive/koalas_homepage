@@ -7501,3 +7501,27 @@ html.hdr-hide .site-header .header-inner { height: 56px; }
   .site-header .gnb > :first-child { margin-left: auto; }
   .site-header .gnb .btn-login { display: inline-flex; align-items: center; margin-left: auto; line-height: 1; }
 }
+
+/* ================================================================
+   홈 첫 화면: 사진 + 핵심 문장 한 줄 (토스 홈 첫 화면 방식)
+   ================================================================ */
+.hero-card .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; z-index: 0; will-change: transform; }
+.hero-card:has(.hero-photo)::after { height: 62%; background: linear-gradient(to top, rgba(8, 14, 28, 0.7), rgba(8, 14, 28, 0.34) 55%, rgba(8, 14, 28, 0)); z-index: 1; }
+.hero-card:has(.hero-photo)::before { display: none; }
+.hero-card .hero-inner { z-index: 2; }
+html .hero .hero-card h1.hero-line { display: flex; flex-direction: column; align-items: center; margin: 0; color: #fff; font-size: clamp(1.55rem, 8.2vw, 2.5rem); font-weight: 700; line-height: 1.28; letter-spacing: -0.02em; word-break: keep-all; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25); }
+.hero-card h1.hero-line > span { display: block; white-space: nowrap; }
+/* 처음 등장 */
+html.hero-intro .hero-card .hero-photo { transform: scale(1.12); }
+html.hero-in .hero-card .hero-photo { transform: none; transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1); }
+html.hero-intro .hero-card h1.hero-line > span { opacity: 0; translate: 0 24px; filter: blur(6px); }
+html.hero-in .hero-card h1.hero-line > span { opacity: 1; translate: 0 0; filter: blur(0); transition: opacity 0.7s ease, translate 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease; }
+html.hero-in .hero-card h1.hero-line > span:nth-child(1) { transition-delay: 0.35s; }
+html.hero-in .hero-card h1.hero-line > span:nth-child(2) { transition-delay: 0.5s; }
+html.hero-in .hero-card h1.hero-line > span:nth-child(3) { transition-delay: 0.65s; }
+@media (min-width: 900px) {
+  .hero-card .hero-photo { object-position: 50% 40%; }
+  html .hero .hero-card h1.hero-line { align-items: flex-start; font-size: clamp(2.6rem, 4.4vw, 3.6rem); }
+  .hero-card:has(.hero-photo) .hero-inner { flex: 1 1 auto; }
+  .hero-card:has(.hero-photo)::after { height: 66%; background: linear-gradient(to top right, rgba(8, 14, 28, 0.6), rgba(8, 14, 28, 0) 70%); }
+}

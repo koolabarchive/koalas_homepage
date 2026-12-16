@@ -81,8 +81,7 @@
   function fillSiteForm() {
     const cfg = ContentStore.load();
     $("site-eyebrow").value = cfg.hero.eyebrow;
-    $("site-topics").value = (cfg.hero.topics || []).join("\n");
-    $("site-traits").value = (cfg.hero.traits || []).join("\n");
+    $("site-headline").value = cfg.hero.headline || "";
     $("site-desc").value = cfg.hero.desc;
     $("site-programs").value = cfg.hero.programs || "";
     $("site-prof-email").value = (cfg.apply || {}).profEmail || "";
@@ -94,9 +93,8 @@
   $("site-save").addEventListener("click", () => {
     const cfg = ContentStore.load();
     cfg.hero.eyebrow = $("site-eyebrow").value.trim();
-    const topics = lines($("site-topics").value), traits = lines($("site-traits").value);
-    if (topics.length) cfg.hero.topics = topics;
-    if (traits.length) cfg.hero.traits = traits;
+    const headline = lines($("site-headline").value);
+    if (headline.length) cfg.hero.headline = headline.join("\n");
     cfg.hero.desc = $("site-desc").value.trim();
     cfg.hero.programs = $("site-programs").value.trim();
     cfg.apply = {

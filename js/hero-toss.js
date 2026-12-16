@@ -1,10 +1,9 @@
 // 홈 히어로 (토스 홈 참고)
 //
-// - 둥근 파란 무대 위에 흰 카드 세 장(최근 연구, 함께하는 사람들, 신청 열림)이 떠 있음
-// - 처음 열면: 무대가 살짝 크게(1.08)에서 제자리로, 카드가 아래에서 하나씩 올라오고,
-//   제목 줄이 흐림에서 선명해지며 한 줄씩 올라옴 (토스의 단어 등장과 같은 값: 24px·blur)
-// - 아래로 내리면 제목은 위로 흩어지며(−40px) 사라지고 무대는 살짝 작아짐
-// - 데이터: home-research.js가 "lab:pubs", firebase-public.js가 "lab:people"을 알려 줌
+// - 둥근 무대에 사진 한 장, 아래쪽에 핵심 문장 한 줄(2–3줄 구절)
+// - 처음 열면: 사진이 살짝 크게(1.12)에서 제자리로, 문장은 줄마다 흐림에서 선명해지며 올라옴
+//   (토스 실측: 24px · blur, 영상 scale 1.2 → 1)
+// - 아래로 내리면 문장은 위로 흩어지며(−40px) 사라지고 무대는 살짝 작아짐
 (function () {
   var hero = document.querySelector(".hero .hero-card");
   if (!hero) return;
@@ -21,29 +20,9 @@
     html.classList.add("hero-done");
   }
 
-  // ---------- 데이터 채우기 ----------
-  var paper = hero.querySelector(".hf-paper"), people = hero.querySelector(".hf-people");
-  document.addEventListener("lab:pubs", function (e) {
-    var list = (e.detail && e.detail.pubs) || [];
-    var p = list[0];
-    if (!p || !paper) return;
-    var img = paper.querySelector(".hf-cover");
-    // 실적에 표지 사진이 있으면 그 사진, 없으면 히어로용 그림(img/hero/research-soft.webp) 그대로
-    if (p.thumb && e.detail.coverOf) img.src = e.detail.coverOf(p);
-    var short = (e.detail.typeShort && e.detail.typeShort[p.type]) || p.type || "연구";
-    paper.querySelector(".hf-tag").textContent = [short, p.year].filter(Boolean).join(" · ");
-    paper.querySelector(".hf-title").textContent = p.title || "";
-  });
-  document.addEventListener("lab:people", function (e) {
-    var d = e.detail || {};
-    if (!people || !d.now) return;
-    if (d.faces && d.faces.length) people.querySelector(".hf-faces").innerHTML = d.faces.map(function (f) { return "<span>" + f + "</span>"; }).join("");
-    people.querySelector(".hf-people-text").innerHTML = "<b>" + esc(d.now) + "명</b>이 함께 연구해요";
-  });
-
   // ---------- 스크롤: 제목은 위로 흩어지고 무대는 살짝 작아짐 ----------
   if (reduce) return;
-  var inner = hero.querySelector(".hero-inner"), floatBox = hero.querySelector(".hero-float");
+  var inner = hero.querySelector(".hero-inner"), photo = hero.querySelector(".hero-photo");
   var raf = 0;
   function onScroll() {
     if (raf) return;
@@ -51,10 +30,10 @@
       raf = 0;
       var h = hero.offsetHeight || window.innerHeight;
       var k = Math.max(0, Math.min(1, window.scrollY / (h * 0.55)));
-      if (k <= 0.001) { inner.style.cssText = ""; floatBox.style.transform = ""; hero.style.transform = ""; return; }
+      if (k <= 0.001) { inner.style.cssText = ""; if (photo) photo.style.transform = ""; hero.style.transform = ""; return; }
       inner.style.opacity = (1 - k).toFixed(3);
       inner.style.transform = "translateY(" + (-40 * k).toFixed(1) + "px)";
-      floatBox.style.transform = "translateY(" + (-24 * k).toFixed(1) + "px)";
+      if (photo) photo.style.transform = "scale(" + (1 + 0.06 * k).toFixed(4) + ")";
       hero.style.transform = "scale(" + (1 - 0.04 * k).toFixed(4) + ")";
     });
   }
