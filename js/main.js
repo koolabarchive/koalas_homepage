@@ -642,7 +642,7 @@
     var menu = sub && sub.querySelector(".gnb-sub-menu");
     if (!menu || !mq.matches) { close(); return; }
     current = sub;
-    header.style.setProperty("--sub-h", (menu.offsetHeight + 36) + "px");
+    header.style.setProperty("--sub-h", (menu.offsetHeight + 64) + "px");
     header.classList.add("sub-open");
   }
   header.addEventListener("mouseover", function (e) {
