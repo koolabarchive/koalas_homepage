@@ -4997,7 +4997,7 @@ select:focus-visible, textarea:focus-visible,
    뒤 글자가 비치지 않게 불투명 배경. */
 @media (max-width: 900px) {
   .admin-side {
-    top: 61px;
+    top: var(--header-h, 56px);
     background: var(--bg);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -5759,7 +5759,7 @@ html.home-snap.has-dock .snap-gauge { bottom: calc(var(--dock-h, 64px) + 34px + 
 html.home-snap .snap-gauge.show { opacity: 1; transform: none; }
 /* 아래로 더 있다는 힌트 화살표 (첫 섹션에서만 · 끌어 넘기는 중·메뉴 열림에는 숨김) */
 .snap-hint { display: none; }
-html.home-snap .snap-hint {
+html.home-snap .snap-hint, html.home-flow .snap-hint {
   position: fixed;
   z-index: 69;
   left: 50%;
@@ -5780,9 +5780,9 @@ html.home-snap .snap-hint {
   transition: opacity 0.3s ease, visibility 0.3s;
   -webkit-tap-highlight-color: transparent;
 }
-html.home-snap.has-dock .snap-hint { bottom: calc(var(--dock-h, 64px) + 26px + env(safe-area-inset-bottom, 0px)); }
-html.home-snap .snap-hint.show { opacity: 0.85; visibility: visible; }
-html.home-snap.nav-open .snap-hint { opacity: 0; visibility: hidden; }
+html.home-snap.has-dock .snap-hint, html.home-flow.has-dock .snap-hint { bottom: calc(var(--dock-h, 64px) + 26px + env(safe-area-inset-bottom, 0px)); }
+html.home-snap .snap-hint.show, html.home-flow .snap-hint.show { opacity: 0.85; visibility: visible; }
+html.home-snap.nav-open .snap-hint, html.home-flow.nav-open .snap-hint { opacity: 0; visibility: hidden; }
 .snap-hint svg { width: 26px; height: 26px; animation: hint-bob 1.6s ease-in-out infinite; }
 .snap-hint:hover { color: var(--accent); }
 @keyframes hint-bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
@@ -6464,27 +6464,11 @@ html.home-snap .home-research .rx-stage { flex: none; height: 320px; min-height:
 
   /* 다크 모드 + 언어 전환 한 줄 */
   .site-header .gnb.dm-show .gnb-tools { display: flex; gap: 8px; margin: 8px 4px 0; }
-  .site-header .gnb.dm-show .gnb-tools .theme-toggle,
-  .site-header .gnb.dm-show .gnb-tools .lang-toggle { flex: 1 1 0; width: auto; margin: 0; min-width: 0; justify-content: center; }
+  .site-header .gnb.dm-show .gnb-tools .theme-toggle { flex: 1 1 0; width: auto; margin: 0; min-width: 0; justify-content: center; }
 }
-/* 언어 전환 버튼 (다크 모드 버튼과 같은 모양) */
 .gnb-tools { display: inline-flex; align-items: center; gap: 6px; }
-.lang-toggle {
-  display: inline-flex; align-items: center; gap: 6px;
-  min-height: 34px; padding: 0 12px; border-radius: 999px;
-  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-  font: inherit; font-size: 0.82rem; font-weight: 600; white-space: nowrap; cursor: pointer;
-  transition: color 0.2s, border-color 0.2s;
-}
-.lang-toggle:hover { color: var(--accent); border-color: var(--accent); }
-.lang-toggle svg { width: 16px; height: 16px; flex: none; }
-@media (max-width: 900px) { .lang-toggle { min-height: 48px; font-size: 0.95rem; } }
 @media (prefers-reduced-motion: reduce) { .site-header .gnb.dm-show .gnb-sub-menu a { animation: none; } }
 
-/* English: 히어로는 "We study [trauma]"처럼 바뀌는 말이 뒤에 */
-html[lang="en"] .hero-roll .roll-line { flex-direction: row-reverse; }
-html[lang="en"] .hero h1.hero-roll { font-size: clamp(1.5rem, 6.4vw, 3rem); }
-@media (max-width: 900px) { html[lang="en"] .site-header .gnb.dm-show::before { content: "Menu"; } }
 @media (max-width: 900px) {
   .site-header .gnb.dm-show::before { opacity: var(--label, 0); }
 }
@@ -6554,7 +6538,7 @@ html[lang="en"] .hero h1.hero-roll { font-size: clamp(1.5rem, 6.4vw, 3rem); }
 /* 연도별 묶음: 연도는 묶음 제목에 한 번만 */
 .pub-years { border-top: 0; }
 .py-group { scroll-margin-top: 76px; }
-.py-head { position: sticky; top: 61px; z-index: 5; display: flex; align-items: baseline; gap: 10px; margin: 0; padding: 22px 0 10px; background: linear-gradient(to bottom, var(--bg) 78%, transparent); font-size: 1.7rem; font-weight: 800; letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.py-head { position: sticky; top: var(--header-h, 56px); z-index: 5; display: flex; align-items: baseline; gap: 10px; margin: 0; padding: 22px 0 10px; background: linear-gradient(to bottom, var(--bg) 78%, transparent); font-size: 1.7rem; font-weight: 800; letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
 .py-head small { font-size: 0.86rem; font-weight: 600; letter-spacing: 0; color: var(--muted); }
 .py-items { border-top: 1px solid var(--line); }
 .pub-years .pub-item { display: block; }
@@ -6629,7 +6613,7 @@ html[lang="en"] .hero h1.hero-roll { font-size: clamp(1.5rem, 6.4vw, 3rem); }
   /* 위쪽에 붙어 따라오는 "목록으로" 줄 */
   #notice-board.focused .nd-top {
     position: sticky;
-    top: var(--header-h, 61px);
+    top: var(--header-h, 56px);
     z-index: 20;
     margin: 0 calc(var(--gutter, 24px) * -1) 18px;
     padding: 0 calc(var(--gutter, 24px) - 10px);
@@ -6873,7 +6857,7 @@ html.composer-open .dock { display: none !important; }
   /* ----- 구성원: 위에 붙는 바로가기 칩 + 한 줄에 한 명씩 ----- */
   .mg-nav {
     position: sticky;
-    top: var(--header-h, 61px);
+    top: var(--header-h, 56px);
     z-index: 20;
     display: flex;
     gap: 8px;
@@ -7078,7 +7062,7 @@ html.composer-open .dock { display: none !important; }
 @media (max-width: 760px) {
   /* ----- 마이페이지 ----- */
   /* 메뉴 칩은 위에 붙어 따라옴 */
-  .admin-layout > .admin-side { position: sticky; top: var(--header-h, 61px); z-index: 20; margin-inline: -24px; padding-inline: 24px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); }
+  .admin-layout > .admin-side { position: sticky; top: var(--header-h, 56px); z-index: 20; margin-inline: -24px; padding-inline: 24px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); }
   .admin-panel > h2 { font-size: 1.32rem; }
   .admin-panel .panel-desc { font-size: 0.9rem; line-height: 1.55; }
   .admin-panel .card.static { padding: 18px 16px !important; border-radius: 18px; }
@@ -7129,7 +7113,7 @@ html.composer-open .dock { display: none !important; }
    로그인 · 가입 신청 (모바일): 카드 틀 없이 화면 전체를 쓰는 앱형 화면
    ================================================================ */
 @media (max-width: 760px) {
-  .auth-wrap { min-height: calc(100dvh - var(--header-h, 61px)); align-items: flex-start; padding: 36px 24px calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .auth-wrap { min-height: calc(100dvh - var(--header-h, 56px)); align-items: flex-start; padding: 36px 24px calc(28px + env(safe-area-inset-bottom, 0px)); }
   .auth-card { max-width: none; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
   .auth-card h1 { text-align: left; font-size: 1.7rem; line-height: 1.3; margin-bottom: 6px; }
   .auth-card .auth-sub { text-align: left; font-size: 0.94rem; margin-bottom: 26px; word-break: keep-all; }
@@ -7404,11 +7388,11 @@ html.hero-done .hf-chip { animation: hf-bob 6.5s 1.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { html.hero-done .hf { animation: none; } }
 
 /* 홈 섹션 넘김 안에서: 히어로는 딱 한 화면, 아래 안내 화살표·하단 바가 글자를 가리지 않게 */
-html.home-snap .hero:has(.hero-card) { padding: 8px 12px 12px !important; justify-content: stretch; height: var(--snap-h, calc(100lvh - var(--snap-top, 64px))); }
-html.home-snap .hero:has(.hero-card) .hero-card { flex: 1; min-height: 0; }
-html.home-snap.has-dock .hero:has(.hero-card) { padding-bottom: 12px !important; }
-html.home-snap.has-dock .hero-card .hero-inner { padding-bottom: calc(var(--dock-h, 64px) + 60px); }
-html.home-snap .snap-hint { color: rgba(255, 255, 255, 0.92); }
+html.home-flow .hero:has(.hero-card) { padding: 8px 12px 12px !important; justify-content: stretch; height: var(--snap-h, calc(100lvh - var(--snap-top, 64px))); }
+html.home-flow .hero:has(.hero-card) .hero-card { flex: 1; min-height: 0; }
+html.home-flow.has-dock .hero:has(.hero-card) { padding-bottom: 12px !important; }
+html.home-flow.has-dock .hero-card .hero-inner { padding-bottom: calc(var(--dock-h, 64px) + 60px); }
+html.home-flow .snap-hint { color: rgba(255, 255, 255, 0.92); }
 @media (max-width: 760px) {
   .hero-card h1.hero-roll { font-size: clamp(1.9rem, 8.6vw, 2.3rem); margin-bottom: 0; }
   /* 휴대폰에서는 토스처럼 제목만 (긴 소개 문장은 연구실 소개 페이지에) */
@@ -7440,5 +7424,80 @@ html.home-snap .snap-hint { color: rgba(255, 255, 255, 0.92); }
   .hf-cover { height: 150px; }
   .hf-people { translate: -60px 0; }
   .hf-chip { translate: 70px 0; }
-  html.home-snap.has-dock .hero-card .hero-inner { padding-bottom: 96px; }
+  html.home-flow.has-dock .hero-card .hero-inner { padding-bottom: 96px; }
+}
+
+/* ================================================================
+   홈: 자연스러운 스크롤 (js/home-flow.js) — 토스 홈처럼 섹션이 이어서 흐름
+   ================================================================ */
+html.home-flow .hero:has(.hero-card) { box-sizing: border-box; height: var(--snap-h, calc(100lvh - var(--snap-top, 64px))); min-height: 520px; display: flex; flex-direction: column; }
+html.home-flow .hero:has(.hero-card) .hero-card { flex: 1; min-height: 0; }
+/* 섹션: 넉넉한 위아래 여백, 큰 굵은 제목 */
+html.home-flow .snap-panel:not(.hero) { padding-top: 96px !important; padding-bottom: 96px !important; }
+html.home-flow .snap-panel .section-head h2 { font-size: clamp(1.75rem, 3.4vw, 2.6rem); font-weight: 700; line-height: 1.32; letter-spacing: -0.02em; word-break: keep-all; }
+html.home-flow .snap-panel .section-head p { font-size: 1rem; line-height: 1.6; letter-spacing: -0.02em; }
+@media (max-width: 760px) {
+  html.home-flow .snap-panel:not(.hero) { padding-top: 72px !important; padding-bottom: 72px !important; }
+  html.home-flow.has-dock .home-contact { padding-bottom: calc(var(--dock-h, 64px) + 64px) !important; }
+}
+/* 아래에서 차례로 올라오는 등장 (토스 실측: 80px, .8s) */
+html.home-flow .rv { opacity: 0; transform: translateY(80px); }
+html.home-flow .rv.in { opacity: 1; transform: none; transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1) var(--rv-d, 0s), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) var(--rv-d, 0s); }
+@media (prefers-reduced-motion: reduce) { html.home-flow .rv { opacity: 1; transform: none; } }
+
+/* 자연스러운 스크롤: 예전 "한 화면씩" 배치(home-snap)의 칸 크기 규칙을 풀어 줌.
+   카드·덱 같은 부품 모양 규칙은 그대로 씀 */
+html.home-snap.home-flow .snap-panel:not(.hero) { min-height: 0; height: auto; justify-content: flex-start; scroll-snap-align: none; overflow: visible; }
+html.home-snap.home-flow .home-research > .container, html.home-snap.home-flow .home-faq > .container { height: auto; max-height: none; }
+html.home-snap.home-flow .faq-list.snap-scroll { max-height: none; overflow: visible; }
+html.home-snap.home-flow .snap-panel .section-head p { display: block; }
+html.home-snap.home-flow .snap-panel .section-head { margin-bottom: 28px; }
+@media (max-width: 760px) { html.home-snap.home-flow .snap-panel .section-head h2 { font-size: 1.75rem; } }
+@media (min-width: 761px) { html.home-snap.home-flow .site-footer { display: block; } }
+
+/* 히어로 첫 카드 그림: 가운데를 넓게 보여 줌 */
+.hf-cover { object-position: center 55%; background: #f2f4f6; }
+
+/* ================================================================
+   상단 메뉴 — 토스 홈 참고 (모든 페이지)
+   맨 위: 투명 · 선 없음 / 내리면 위로 숨음 / 올리면 반투명 유리로 다시 나타남 (js/main.js)
+   높이: 휴대폰 56px, PC 64px · 로고와 연구실 이름 한 줄 · PC 메뉴는 가운데
+   ================================================================ */
+:root { --header-h: 56px; }
+@media (min-width: 901px) { :root { --header-h: 64px; } }
+html.hdr-hide { --header-h: 0px; }
+.site-header {
+  background: var(--bg);
+  border-bottom: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: transform 0.4s ease, background-color 0.4s ease, backdrop-filter 0.4s ease;
+}
+html.hdr-hide:not(.nav-open) .site-header { transform: translateY(-100%); }
+html.hdr-glass .site-header { background: color-mix(in srgb, var(--bg) 75%, transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.site-header .header-inner { height: var(--header-h); }
+html.hdr-hide .site-header .header-inner { height: 56px; }
+@media (min-width: 901px) { html.hdr-hide .site-header .header-inner { height: 64px; } }
+/* 로고 + 이름 한 줄 */
+.site-header .brand { gap: 8px; }
+.site-header .brand-mark { width: 28px; height: 28px; }
+.site-header .brand-name { font-size: 1.06rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
+.site-header .brand-name small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* PC: 메뉴 가운데, 로그인·도구는 오른쪽 */
+@media (min-width: 901px) {
+  .site-header .header-inner { position: relative; }
+  .site-header .gnb { position: static; }
+  .site-header .gnb > a:not(.btn-login), .site-header .gnb > .gnb-sub > a { font-size: 1rem; font-weight: 500; color: #4e5968; letter-spacing: -0.02em; transition: color 0.15s ease; }
+  .site-header .gnb > a:not(.btn-login):hover, .site-header .gnb > .gnb-sub > a:hover, .site-header .gnb a.active { color: var(--ink); }
+  .site-header .gnb .btn-login { min-height: 36px; padding: 0 14px; border-radius: 12px; background: rgba(7, 25, 76, 0.05); color: var(--ink); font-size: 0.94rem; font-weight: 500; box-shadow: none; }
+  .site-header .gnb .btn-login:hover { background: rgba(7, 25, 76, 0.09); }
+}
+:root[data-theme="dark"] .site-header .gnb > a:not(.btn-login) { color: #b0b8c1; }
+:root[data-theme="dark"] .site-header .gnb .btn-login { background: rgba(255, 255, 255, 0.08); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-header .gnb > a:not(.btn-login) { color: #b0b8c1; } :root:not([data-theme="light"]) .site-header .gnb .btn-login { background: rgba(255, 255, 255, 0.08); } }
+@media (min-width: 901px) {
+  .site-header .gnb { flex: 1; display: flex; align-items: center; margin-left: 32px; }
+  .site-header .gnb > :first-child { margin-left: auto; }
+  .site-header .gnb .btn-login { display: inline-flex; align-items: center; margin-left: auto; line-height: 1; }
 }

@@ -11,7 +11,6 @@
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var html = document.documentElement;
   var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
-  var T = window.__t || function (s) { return s; };
 
   // ---------- 처음 등장 ----------
   if (!reduce) {
@@ -24,25 +23,22 @@
 
   // ---------- 데이터 채우기 ----------
   var paper = hero.querySelector(".hf-paper"), people = hero.querySelector(".hf-people");
-  var COVER = { "학위논문": "img/covers/thesis-v2.webp", "포스터": "img/covers/poster-v2.webp", "학회발표": "img/covers/poster-v2.webp" };
   document.addEventListener("lab:pubs", function (e) {
     var list = (e.detail && e.detail.pubs) || [];
     var p = list[0];
     if (!p || !paper) return;
     var img = paper.querySelector(".hf-cover");
-    var src = e.detail.coverOf ? e.detail.coverOf(p) : "";
-    img.src = src || COVER[p.type] || "img/covers/journal-v2.webp";
+    // 실적에 표지 사진이 있으면 그 사진, 없으면 히어로용 그림(img/hero/research-soft.webp) 그대로
+    if (p.thumb && e.detail.coverOf) img.src = e.detail.coverOf(p);
     var short = (e.detail.typeShort && e.detail.typeShort[p.type]) || p.type || "연구";
-    paper.querySelector(".hf-tag").textContent = [T(short), p.year].filter(Boolean).join(" · ");
+    paper.querySelector(".hf-tag").textContent = [short, p.year].filter(Boolean).join(" · ");
     paper.querySelector(".hf-title").textContent = p.title || "";
   });
   document.addEventListener("lab:people", function (e) {
     var d = e.detail || {};
     if (!people || !d.now) return;
     if (d.faces && d.faces.length) people.querySelector(".hf-faces").innerHTML = d.faces.map(function (f) { return "<span>" + f + "</span>"; }).join("");
-    people.querySelector(".hf-people-text").innerHTML = (window.__lang === "en")
-      ? "<b>" + d.now + "</b> researchers together"
-      : "<b>" + esc(d.now) + "명</b>이 함께 연구해요";
+    people.querySelector(".hf-people-text").innerHTML = "<b>" + esc(d.now) + "명</b>이 함께 연구해요";
   });
 
   // ---------- 스크롤: 제목은 위로 흩어지고 무대는 살짝 작아짐 ----------

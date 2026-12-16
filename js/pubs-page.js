@@ -10,7 +10,7 @@
   if (!list || !document.getElementById("pub-dash")) return;
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
-  var T = window.__t || function (s) { return s; };
+  var T = function (s) { return s; };   // (예전 번역 기능 자리 — 지금은 한국어 그대로)
 
   // 종류: 색은 종류에 고정(필터로 줄어도 남은 종류의 색이 바뀌지 않음)
   var TYPES = [

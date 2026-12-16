@@ -248,7 +248,7 @@
   const gnb = document.querySelector(".gnb");
   if (!gnb) return;
 
-  // 다크 모드 + 언어 전환을 한 줄에
+  // 다크 모드 전환
   const tools = document.createElement("div");
   tools.className = "gnb-tools";
   gnb.appendChild(tools);
@@ -257,19 +257,8 @@
   btn.className = "theme-toggle";
   tools.appendChild(btn);
 
-  // 언어 전환 (한국어 ⇄ English): 고른 언어를 기억하고 화면을 다시 그림 — 번역은 js/i18n.js
-  const en = document.documentElement.lang === "en";
-  const lang = document.createElement("button");
-  lang.type = "button";
-  lang.className = "lang-toggle";
-  lang.setAttribute("translate", "no");
-  lang.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.400 5.600 12 3Z"/></svg><span>' + (en ? "한국어" : "English") + "</span>";
-  lang.setAttribute("aria-label", en ? "한국어로 보기" : "View in English");
-  lang.addEventListener("click", () => {
-    try { localStorage.setItem("lang", en ? "ko" : "en"); } catch (e) {}
-    location.reload();
-  });
-  tools.appendChild(lang);
+  // 영어 번역 기능은 없앰 (한국어만). 예전에 English를 골랐던 기록도 지움
+  try { localStorage.removeItem("lang"); } catch (e) {}
 
   function paint() {
     const cur = resolved();
@@ -615,4 +604,25 @@
   });
   new MutationObserver(agenda).observe(cal, { childList: true });
   agenda();
+})();
+
+// ---------- 상단 메뉴 (토스 홈 참고): 내리면 위로 숨고, 올리면 반투명 유리로 다시 나타남 ----------
+// 맨 위에서는 바탕과 같은 색, 선 없음. 메뉴가 열려 있거나 입력 중(키보드)일 때는 그대로 둠.
+(function () {
+  var html = document.documentElement;
+  if (!document.querySelector(".site-header")) return;
+  var lastY = window.scrollY, ticking = false;
+  function update() {
+    ticking = false;
+    var y = window.scrollY;
+    if (html.classList.contains("nav-open") || html.classList.contains("composer-open")) { lastY = y; return; }
+    var a = document.activeElement;
+    if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.tagName === "SELECT")) { lastY = y; return; }
+    if (y < 8) html.classList.remove("hdr-hide", "hdr-glass");
+    else if (y > lastY + 6 && y > 120) html.classList.add("hdr-hide");
+    else if (y < lastY - 6) { html.classList.remove("hdr-hide"); html.classList.add("hdr-glass"); }
+    lastY = y;
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
 })();
