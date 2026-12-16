@@ -626,3 +626,36 @@
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
 })();
+
+// ----- PC 하위 메뉴: 메뉴에 올리면 상단 바가 하위 메뉴 높이만큼 아래로 펼쳐짐 (토스 방식) -----
+(function () {
+  var header = document.querySelector(".site-header");
+  if (!header || !window.matchMedia) return;
+  var mq = window.matchMedia("(min-width: 901px) and (hover: hover)");
+  var current = null;
+  function close() {
+    current = null;
+    header.classList.remove("sub-open");
+    header.style.setProperty("--sub-h", "0px");
+  }
+  function open(sub) {
+    var menu = sub && sub.querySelector(".gnb-sub-menu");
+    if (!menu || !mq.matches) { close(); return; }
+    current = sub;
+    header.style.setProperty("--sub-h", (menu.offsetHeight + 36) + "px");
+    header.classList.add("sub-open");
+  }
+  header.addEventListener("mouseover", function (e) {
+    var sub = e.target.closest(".gnb-sub");
+    if (sub && sub !== current) open(sub);
+    else if (!sub && current) close();
+  });
+  header.addEventListener("mouseleave", close);
+  header.addEventListener("focusin", function (e) {
+    var sub = e.target.closest(".gnb-sub");
+    if (sub) open(sub); else close();
+  });
+  header.addEventListener("focusout", function () {
+    setTimeout(function () { if (!header.contains(document.activeElement)) close(); }, 0);
+  });
+})();
