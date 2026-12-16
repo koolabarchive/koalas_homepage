@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="home-snap">
+<html lang="ko" class="home-snap home-flow">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
@@ -11,7 +11,6 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
   <link rel="stylesheet" href="css/style.css" />
   <script type="module" src="js/dock-boot.js"></script>
-  <script src="js/i18n.js"></script>
 </head>
 <body>
 
@@ -20,7 +19,7 @@
     <div class="container header-inner">
       <a href="index.html" class="brand">
         <img class="brand-mark light" src="img/logo-hanshin.svg" alt="한신대학교" width="40" height="40" /><img class="brand-mark dark" src="img/logo-hanshin-dark.svg" alt="" aria-hidden="true" width="40" height="40" />
-        <span class="brand-name">한신대학교 심리학과<small>구훈정 교수님 임상 및 상담심리 연구실</small></span>
+        <span class="brand-name">한신대 임상심리 연구실<small>한신대학교 심리학과 · 구훈정 교수 연구실</small></span>
       </a>
       <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb"><span class="nav-toggle-icon" aria-hidden="true"><span></span></span></button>
       <nav class="gnb" id="gnb" aria-label="주 메뉴">
@@ -34,36 +33,15 @@
 
   <!-- 히어로 -->
   <section class="hero snap-panel">
-    <!-- 토스 홈처럼: 화면 가장자리에서 조금 띄운 둥근 무대 위에 떠 있는 흰 카드들, 아래에 큰 흰 제목 -->
+    <!-- 토스 홈처럼: 둥근 무대에 사진 한 장, 아래에 핵심 문장 한 줄 -->
     <div class="hero-card">
-      <div class="hero-float" aria-hidden="true">
-        <div class="hf hf-paper">
-          <img class="hf-cover" src="img/covers/journal-v2.webp" alt="" />
-          <div class="hf-body">
-            <span class="hf-tag">최근 연구</span>
-            <b class="hf-title">정서조절과 트라우마 회복</b>
-          </div>
-        </div>
-        <div class="hf hf-people">
-          <span class="hf-faces"><img src="img/avatars/av-02.webp" alt="" /><img src="img/avatars/av-05.webp" alt="" /><img src="img/avatars/av-09.webp" alt="" /><img src="img/avatars/av-12.webp" alt="" /></span>
-          <span class="hf-people-text">함께 연구하고 있어요</span>
-        </div>
-        <div class="hf hf-chip">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-          <span>교수님 면담 · 커피챗 열려 있어요</span>
-        </div>
-      </div>
+      <img class="hero-photo" src="img/hero/campus.webp" srcset="img/hero/campus-900.webp 900w, img/hero/campus.webp 1536w" sizes="100vw" alt="" fetchpriority="high" decoding="async" />
       <div class="hero-inner">
-        <span class="eyebrow">Clinical Psychology Lab</span>
-        <h1 class="hero-roll" aria-label="트라우마를 연구하는 따뜻한 임상가로 성장하는 곳">
-          <span class="roll-line" aria-hidden="true"><span class="roll-slot" data-roll="topics"><span class="roll-word">트라우마를</span></span><span class="roll-lead">연구하는</span></span>
-          <span class="roll-line" aria-hidden="true"><span class="roll-slot" data-roll="traits"><span class="roll-word">따뜻한</span></span><span class="roll-lead">임상가로</span></span>
-          <span class="roll-line roll-lead" aria-hidden="true">성장하는 곳</span>
+        <h1 class="hero-line" aria-label="연구부터 상담실까지, 결국 한 사람의 마음으로">
+          <span aria-hidden="true">연구부터 상담실까지</span>
+          <span aria-hidden="true">결국</span>
+          <span aria-hidden="true">한 사람의 마음으로</span>
         </h1>
-        <p>
-          한신대학교 심리학과 구훈정 교수 연구실은 인지행동치료와 트라우마 연구를 기반으로,
-          AI 시대의 심리상담 교육과 실천을 탐구합니다.
-        </p>
       </div>
     </div>
   </section>
@@ -95,7 +73,7 @@
       </div>
       <div class="rx-bar">
         <div class="rx-chips" id="rx-chips" role="tablist" aria-label="실적 종류"><span class="rx-pill" aria-hidden="true"></span></div>
-        <a href="publications.html" class="rx-more" data-en="All publications →">전체<span class="rx-more-long"> 성과</span> 보기 →</a>
+        <a href="publications.html" class="rx-more">전체<span class="rx-more-long"> 성과</span> 보기 →</a>
       </div>
       <div class="rx-stage" id="rx-stage" aria-live="polite">
         <span class="sr-only" role="status">불러오는 중…</span>
@@ -248,8 +226,7 @@
   <script src="js/content-store.js"></script>
   <script src="js/site-content.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/home-snap.js"></script>
-  <script src="js/hero-roll.js"></script>
+  <script src="js/home-flow.js"></script>
   <script src="js/hero-toss.js"></script>
   <script src="js/home-apply.js"></script>
   <script src="js/people-marquee.js"></script>
