@@ -334,6 +334,7 @@
     }
     movePill(active, true);
     render(true);
+    try { document.dispatchEvent(new CustomEvent("lab:pubs", { detail: { pubs: pubs, coverOf: coverSrc, typeShort: TYPE_SHORT } })); } catch (_) {}
   };
   // 데이터가 끝내 오지 않으면(연결 실패) 분야 소개 카드로
   setTimeout(function () { if (!pubs) window.__researchData([], null); }, 9000);
