@@ -7872,7 +7872,8 @@ canvas.logo-gl { display: block; flex: none; }
 .site-footer.tf .tf-mark .wm-koo { font-weight: 800; }
 .site-footer.tf .tf-mark .wm-lab { font-weight: 200; }
 
-/* 상단 바 로고 크게 (28 → 휴대폰 34 · PC 38px) */
-.site-header .brand-mark { width: 34px; height: 34px; }
-@media (min-width: 901px) { .site-header .brand-mark { width: 38px; height: 38px; } }
+/* 상단 바 로고·이름 크게 (로고 휴대폰 40 · PC 44px, 이름 19 · 20px) */
+.site-header .brand-mark { width: 40px; height: 40px; }
+.site-header .brand-name { font-size: 19px; }
+@media (min-width: 901px) { .site-header .brand-mark { width: 44px; height: 44px; } .site-header .brand-name { font-size: 20px; } }
 .site-header .brand { gap: 6px; }
