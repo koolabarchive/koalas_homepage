@@ -63,6 +63,31 @@
     </div>
   </section>
 
+  <!-- 연구 분야 무대 (PC: 화면 고정 + 탭, 휴대폰: 카드 목록) — js/home-areas.js -->
+  <section class="section snap-panel home-areas" id="areas" data-nav="연구 분야" data-no-reveal>
+    <div class="ra-track">
+      <div class="ra-stage">
+        <div class="container ra-inner">
+          <div class="ra-left">
+            <div class="section-head ra-head">
+              <span class="eyebrow">Research Areas</span>
+              <h2>마음을 연구하는<br />여섯 가지 길</h2>
+            </div>
+            <div class="ra-tabs" role="tablist" aria-label="연구 분야"></div>
+          </div>
+          <div class="ra-board" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+    <div class="container ra-mobile">
+      <div class="section-head">
+        <span class="eyebrow">Research Areas</span>
+        <h2>마음을 연구하는<br />여섯 가지 길</h2>
+      </div>
+      <ul class="ra-list"></ul>
+    </div>
+  </section>
+
   <!-- 연구분야 요약 -->
   <section class="section alt snap-panel home-research" data-nav="연구">
     <div class="container">
@@ -232,6 +257,7 @@
   <script src="js/content-store.js"></script>
   <script src="js/site-content.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/home-areas.js"></script>
   <script src="js/home-flow.js"></script>
   <script src="js/section-nav.js"></script>
   <script src="js/hero-toss.js"></script>

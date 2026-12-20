@@ -37,6 +37,7 @@
   if (reduce || !("IntersectionObserver" in window)) return;
   var items = [];
   sections().slice(1).forEach(function (sec) {
+    if (sec.hasAttribute("data-no-reveal")) return;   // 화면이 고정되는 섹션은 자체 등장 효과
     var box = sec.querySelector(".container") || sec;
     Array.prototype.forEach.call(box.children, function (el, i) {
       if (el.matches("script, style, [hidden]")) return;
