@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="KOO Lab">
-  <circle cx="50" cy="50" r="48" fill="#3182F6"/>
-  <circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width="2.5" opacity="0.6"/>
-  <g fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round">
-    <line x1="50" y1="25" x2="50" y2="76"/>
-    <path d="M30 32 V42 C30 54 38 60 50 60 C62 60 70 54 70 42 V32"/>
-    <line x1="40" y1="76" x2="60" y2="76"/>
-  </g>
-</svg>
