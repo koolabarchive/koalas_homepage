@@ -7859,8 +7859,6 @@ html, body { overflow-x: clip; }
   html:not(.home-flow) .container:not(.header-inner) { max-width: 1440px; padding-left: clamp(24px, 7.5vw, 108px); padding-right: clamp(24px, 7.5vw, 108px); }
 }
 
-/* 3D 로고 (js/logo3d.js) */
-canvas.brand-3d { display: block; flex: none; }
-.site-footer.tf .tf-lead { display: flex; flex-direction: column; gap: 20px; }
-.site-footer.tf .tf-logo3d { width: 120px; height: 120px; margin-left: -18px; }
-.site-footer.tf .tf-logo3d canvas { width: 100%; height: 100%; display: block; }
+/* 로고: 진주빛 반투명 책장 (img/logo-koo.svg) — 푸터에서는 큰 문장 위에 */
+.site-footer.tf .tf-lead { display: flex; flex-direction: column; gap: 16px; }
+.site-footer.tf .tf-logo { width: 96px; height: 96px; display: block; margin-left: -8px; }
