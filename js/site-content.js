@@ -34,7 +34,7 @@
       return p.includes("#") ? k + "#" + p.split("#")[1] : k;
     };
     // 묶음 설명 (저장본에 없으면 기본 문구)
-    const CAPTIONS = { "연구실": "우리를 소개해요", "연구": "무엇을 연구하나요", "소식": "새 소식을 전해요", "함께하기": "함께 성장해요" };
+    const CAPTIONS = { "소개": "우리를 소개해요", "연구실": "우리를 소개해요", "소식": "새 소식을 전해요", "연구": "무엇을 연구하나요", "문의": "편하게 물어보세요", "함께하기": "함께 성장해요" };
     const current = norm((location.pathname.split("/").pop() || "index.html") + location.search);
 
     let navItems;

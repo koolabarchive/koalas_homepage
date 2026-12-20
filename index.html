@@ -98,7 +98,7 @@
       </div>
       <div class="rx-bar">
         <div class="rx-chips" id="rx-chips" role="tablist" aria-label="실적 종류"><span class="rx-pill" aria-hidden="true"></span></div>
-        <a href="publications.html" class="rx-more">전체<span class="rx-more-long"> 성과</span> 보기 →</a>
+        <a href="publications.html" class="rx-more pill-go">전체<span class="rx-more-long"> 성과</span> 보기</a>
       </div>
       <div class="rx-stage" id="rx-stage" aria-live="polite">
         <span class="sr-only" role="status">불러오는 중…</span>
@@ -112,7 +112,7 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">People</span>
-        <h2>함께 성장하는 사람들</h2>
+        <h2>함께 성장하는 <span class="roll" data-words="사람들,연구자들,상담자들,동료들"><span class="roll-in">사람들</span></span></h2>
         <p>교수님과 대학원생이 함께 연구하고, 서로의 성장을 돕습니다.</p>
       </div>
       <div class="people-marquee" id="home-people">
@@ -122,8 +122,28 @@
       </div>
       <p class="people-count" id="home-people-count"></p>
       <div class="people-actions">
-        <a href="members.html" class="section-more">구성원 모두 보기 →</a>
+        <a href="members.html" class="section-more pill-go">구성원 모두 보기</a>
       </div>
+    </div>
+  </section>
+
+  <!-- 숫자로 보는 Koo Lab (토스식 검은 섹션: 숫자가 올라가고 막대가 자람) — js/home-stats.js -->
+  <section class="section snap-panel home-stats" id="numbers" data-nav="숫자로 보기" hidden>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Numbers</span>
+        <h2>숫자로 보는 Koo Lab</h2>
+        <p>연구실이 함께 쌓아 온 시간이에요.</p>
+      </div>
+      <div class="st-nums">
+        <div class="st-num"><span class="st-label">논문·발표</span><strong><b data-count="pubs">0</b>편</strong></div>
+        <div class="st-num"><span class="st-label">함께 연구하는 사람</span><strong><b data-count="now">0</b>명</strong></div>
+        <div class="st-num"><span class="st-label">거쳐 간 졸업생</span><strong><b data-count="alumni">0</b>명</strong></div>
+      </div>
+      <figure class="st-chart" aria-label="해마다 쌓인 연구 실적">
+        <figcaption>해마다 쌓여 온 연구</figcaption>
+        <div class="st-bars" role="list"></div>
+      </figure>
     </div>
   </section>
 
@@ -242,10 +262,10 @@
           <p class="tf-say">임상가로의 성장은<br />Koo Lab에서.</p>
         </div>
         <nav class="tf-cols" aria-label="사이트 지도">
-          <div class="tf-col"><span class="tf-cap">연구실</span><a href="about.html">연구실 소개</a><a href="professor.html">지도교수</a><a href="members.html">구성원</a><a href="gallery.html">연구실 사진</a></div>
-          <div class="tf-col"><span class="tf-cap">연구</span><a href="research.html">연구 분야</a><a href="research.html#projects">진행 중인 프로젝트</a><a href="publications.html">연구 성과</a></div>
+          <div class="tf-col"><span class="tf-cap">소개</span><a href="about.html">연구실 소개</a><a href="professor.html">지도교수</a><a href="members.html">구성원</a><a href="gallery.html">연구실 사진</a></div>
           <div class="tf-col"><span class="tf-cap">소식</span><a href="notice.html">공지사항</a><a href="archive.html">자료실</a></div>
-          <div class="tf-col"><span class="tf-cap">함께하기</span><a href="index.html#faq">지원 안내</a><a href="index.html#contact">면담·커피챗 신청</a><a href="login.html">멤버 로그인</a></div>
+          <div class="tf-col"><span class="tf-cap">연구</span><a href="research.html">연구 분야</a><a href="research.html#projects">진행 중인 프로젝트</a><a href="publications.html">연구 성과</a></div>
+          <div class="tf-col"><span class="tf-cap">문의</span><a href="index.html#faq">지원 안내</a><a href="index.html#contact">면담·커피챗 신청</a><a href="login.html">멤버 로그인</a></div>
         </nav>
       </div>
       <p class="tf-info">경기도 오산시 한신대길 137 한신대학교 심리학과<span aria-hidden="true">|</span>지도교수 구훈정<span aria-hidden="true">|</span>hoonjungkoo@gmail.com</p>
@@ -258,6 +278,7 @@
   <script src="js/site-content.js"></script>
   <script src="js/main.js"></script>
   <script src="js/home-areas.js"></script>
+  <script src="js/home-stats.js"></script>
   <script src="js/home-flow.js"></script>
   <script src="js/section-nav.js"></script>
   <script src="js/hero-toss.js"></script>

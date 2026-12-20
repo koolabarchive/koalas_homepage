@@ -48,22 +48,22 @@
     // 2단계 메뉴 (주메뉴 + 하위메뉴). 관리자 메뉴 관리에서 편집합니다.
     // 이 값이 저장돼 있으면 위의 nav(1단계) 대신 이 구조가 그대로 렌더링됩니다.
     nav2: [
-      { label: "연구실", href: "about.html", caption: "우리를 소개해요", visible: true, children: [
+      { label: "소개", href: "about.html", caption: "우리를 소개해요", visible: true, children: [
         { label: "연구실 소개", href: "about.html", visible: true },
         { label: "지도교수", href: "professor.html", visible: true },
         { label: "구성원", href: "members.html", visible: true },
         { label: "연구실 사진", href: "gallery.html", visible: true },
+      ] },
+      { label: "소식", href: "notice.html", caption: "새 소식을 전해요", visible: true, children: [
+        { label: "공지사항", href: "notice.html", visible: true },
+        { label: "자료실", href: "archive.html", visible: true },
       ] },
       { label: "연구", href: "research.html", caption: "무엇을 연구하나요", visible: true, children: [
         { label: "연구 분야", href: "research.html", visible: true },
         { label: "진행 중인 프로젝트", href: "research.html#projects", visible: true },
         { label: "연구 성과", href: "publications.html", visible: true },
       ] },
-      { label: "소식", href: "notice.html", caption: "새 소식을 전해요", visible: true, children: [
-        { label: "공지사항", href: "notice.html", visible: true },
-        { label: "자료실", href: "archive.html", visible: true },
-      ] },
-      { label: "함께하기", href: "index.html#contact", caption: "함께 성장해요", visible: true, children: [
+      { label: "문의", href: "index.html#contact", caption: "편하게 물어보세요", visible: true, children: [
         { label: "지원 안내", href: "index.html#faq", visible: true },
         { label: "면담·커피챗 신청", href: "index.html#contact", visible: true },
       ] },
@@ -103,8 +103,8 @@
   // 기본 구조에서 그 항목이 속한 주메뉴(href 기준)를 찾아 하위로 넣고,
   // 그 주메뉴가 없으면 맨 뒤에 주메뉴로 추가합니다.
   const NEW_NAV2_HREFS = ["gallery.html"];
-  const NAV_VERSION = 2;
-  // 예전 메뉴 저장본 → 네 묶음(연구실·연구·소식·함께하기)으로 한 번 옮김.
+  const NAV_VERSION = 3;   // 3: 소개·소식·연구·문의 (메뉴 이름·순서 바뀜)
+  // 예전 메뉴 저장본 → 네 묶음(소개·소식·연구·문의)으로 한 번 옮김.
   // 기본 메뉴에 없는 링크(관리자가 만든 페이지 등)는 '소식' 아래에 그대로 남김
   function upgradeNav2(savedNav2) {
     const nav2 = structuredClone(DEFAULTS.nav2);
