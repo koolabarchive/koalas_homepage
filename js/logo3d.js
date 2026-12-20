@@ -21,7 +21,7 @@
     "void main(){ vec4 w = W * vec4(p,1.0); vp = w.xyz; vn = mat3(W) * n; vuv = uv; gl_Position = P * V * w; }";
   // uv.x: 책등 0 → 바깥 1, uv.y: 아래 0 → 위 1
   var FS = "precision highp float; varying vec3 vn; varying vec3 vp; varying vec2 vuv;" +
-    "uniform vec3 cam; uniform vec3 cA; uniform vec3 cB; uniform float alpha; uniform float time; uniform float pid;" +
+    "uniform vec3 cam; uniform vec3 cA; uniform vec3 cB; uniform float alpha; uniform float time; uniform float pid; uniform float onLight;" +
     "void main(){" +
     " vec3 N = normalize(vn); vec3 Vd = normalize(cam - vp); if (dot(N, Vd) < 0.0) N = -N;" +
     " vec3 L = normalize(vec3(-0.55, 0.75, 0.65));" +
@@ -39,7 +39,8 @@
     " col += vec3(1.0) * sheen * 0.16 + vec3(0.94, 0.95, 1.0) * pow(1.0 - nv, 3.0) * 0.18;" +
     " float edge = max(smoothstep(0.955, 1.0, vuv.x), max(smoothstep(0.04, 0.0, vuv.y), smoothstep(0.96, 1.0, vuv.y)));" +
     " col = mix(col, min(base * 1.12 + 0.06, vec3(1.0)), edge * 0.7);" +
-    " float a = alpha * (0.9 + 0.1 * pow(1.0 - nv, 2.0)); a = mix(a, min(1.0, a + 0.25), edge);" +
+    " col = mix(col, col * vec3(0.86, 0.86, 0.95), onLight * 0.6);" +
+    " float a = alpha * (0.9 + 0.1 * pow(1.0 - nv, 2.0)) * mix(1.0, 1.32, onLight); a = mix(a, min(1.0, a + 0.25), edge);" +
     " gl_FragColor = vec4(min(col, vec3(1.0)) * a, a); }";
 
   // 책장 6장: 뒤(덜 열림·넓음) → 앞(많이 들림). side -1 왼쪽, +1 오른쪽
@@ -76,6 +77,13 @@
     return { pos: pos, nor: nor, uv: uv, idx: idx };
   }
 
+  // 지금 화면이 어두운 테마인지 (테마 버튼 · 기기 설정)
+  function isDark() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+
   function mount(canvas, opts) {
     var gl = canvas.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: true });
     if (!gl) return null;
@@ -96,10 +104,11 @@
     gl.uniformMatrix4fv(gl.getUniformLocation(pr, "V"), false, tr(0, 0.05, -camZ));
     gl.uniform3f(gl.getUniformLocation(pr, "cam"), 0, 0, camZ);
     var uW = gl.getUniformLocation(pr, "W"), uA = gl.getUniformLocation(pr, "cA"), uB = gl.getUniformLocation(pr, "cB"), uAl = gl.getUniformLocation(pr, "alpha");
-    var uT = gl.getUniformLocation(pr, "time"), uP = gl.getUniformLocation(pr, "pid");
+    var uT = gl.getUniformLocation(pr, "time"), uP = gl.getUniformLocation(pr, "pid"), uL = gl.getUniformLocation(pr, "onLight");
     function put(buf, data, el) { gl.bindBuffer(el ? gl.ELEMENT_ARRAY_BUFFER : gl.ARRAY_BUFFER, buf); gl.bufferData(el ? gl.ELEMENT_ARRAY_BUFFER : gl.ARRAY_BUFFER, el ? new Uint16Array(data) : new Float32Array(data), gl.DYNAMIC_DRAW); }
     function draw(t) {
       gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(uL, opts.onDark || isDark() ? 0 : 1);
       // 위에서 살짝 내려다보고, 아주 천천히 좌우로
       var world = mul(rx(0.82), ry(0.1 * Math.sin(t * 0.45)));
       gl.uniformMatrix4fv(uW, false, mul(world, tr(0, -0.42, 0.5)));
@@ -117,8 +126,11 @@
   }
 
   function animate(el, draw) {
+    var t0 = performance.now();
+    // 테마를 바꾸면(밝게 ↔ 어둡게) 멈춘 그림도 다시 그림
+    new MutationObserver(function () { draw((performance.now() - t0) / 1000); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     if (reduce || !("IntersectionObserver" in window)) { draw(1.2); return; }
-    var on = false, raf = 0, t0 = performance.now();
+    var on = false, raf = 0;
     var last = 0;
     // 초당 30장만 그려 배터리 아끼기
     function loop(now) { if (now - last > 32) { last = now; draw((now - t0) / 1000); } raf = on && !document.hidden ? requestAnimationFrame(loop) : 0; }
@@ -139,5 +151,5 @@
     img.style.display = "none"; // 같은 모양의 그림과 바로 바꿔치기 (튀지 않게)
   }
   Array.prototype.forEach.call(document.querySelectorAll("img.brand-mark"), function (img) { upgrade(img, { size: 44, camZ: 3.5 }); });
-  Array.prototype.forEach.call(document.querySelectorAll("img.tf-logo"), function (img) { upgrade(img, { size: 96, camZ: 3.5 }); });
+  Array.prototype.forEach.call(document.querySelectorAll("img.tf-logo"), function (img) { upgrade(img, { size: 96, camZ: 3.5, onDark: true }); });
 })();

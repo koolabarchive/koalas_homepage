@@ -7877,3 +7877,23 @@ canvas.logo-gl { display: block; flex: none; }
 .site-header .brand-name { font-size: 19px; }
 @media (min-width: 901px) { .site-header .brand-mark { width: 44px; height: 44px; } .site-header .brand-name { font-size: 20px; } }
 .site-header .brand { gap: 6px; }
+
+/* 밝은 화면 푸터: 흰 페이지 → 남색으로 한 방향으로만 짙어지게 (중간에 띠가 생기지 않게)
+   빛 번짐은 아래쪽에만 두고, 지원 브라우저에서는 oklab으로 섞어 더 매끄럽게 */
+@media (min-width: 761px) {
+  html:not([data-theme="dark"]) .site-footer.tf {
+    background:
+      radial-gradient(60% 45% at 26% 78%, rgba(190, 150, 196, 0.5), transparent 72%),
+      radial-gradient(55% 42% at 80% 70%, rgba(132, 152, 214, 0.45), transparent 72%),
+      linear-gradient(180deg, var(--bg) 0%, #e8ebf4 6%, #b6bfdc 13%, #7f8dbb 21%, #5f6f9c 30%, #4d5a86 62%, #2f3b60 100%);
+    background:
+      radial-gradient(60% 45% at 26% 78%, rgba(190, 150, 196, 0.5), transparent 72%),
+      radial-gradient(55% 42% at 80% 70%, rgba(132, 152, 214, 0.45), transparent 72%),
+      linear-gradient(in oklab 180deg, var(--bg) 0%, #e8ebf4 6%, #b6bfdc 13%, #7f8dbb 21%, #5f6f9c 30%, #4d5a86 62%, #2f3b60 100%);
+  }
+}
+@media (min-width: 761px) and (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .site-footer.tf {
+    background: radial-gradient(60% 50% at 30% 60%, rgba(120, 90, 130, 0.45), transparent 70%), radial-gradient(55% 45% at 80% 35%, rgba(70, 90, 150, 0.45), transparent 70%), linear-gradient(180deg, var(--bg) 0, #1d2742 30%, #2a2c45 60%, #111827 100%);
+  }
+}
