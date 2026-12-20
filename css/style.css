@@ -7667,3 +7667,12 @@ html.home-flow .home-contact .contact-card strong { font-size: 17px; font-weight
 html.home-flow .home-contact .cc-body > span { color: #6b7684; font-size: 15px; line-height: 1.55; }
 html.home-flow .home-contact .cc-ic { border-radius: 50%; }
 @media (min-width: 901px) { html.home-flow .home-contact .contact-card { padding: 28px 32px; } html.home-flow .home-contact .contact-card strong { font-size: 20px; } }
+
+/* 홈 다듬기: 얼굴 띠 양 끝을 더 넓게 흐리게 / 인원 숫자 강조 / 다크 모드 링크 대비 */
+html.home-flow .home-people .people-marquee { -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent); }
+@media (min-width: 901px) { html.home-flow .home-people .people-marquee { -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); } }
+html.home-flow .home-people .people-count b { font-weight: 700; color: #3182f6; }
+html[data-theme="dark"].home-flow .home-research .rx-more { color: #b0b8c1; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]).home-flow .home-research .rx-more { color: #b0b8c1; } }
+html.home-flow #home-people-count .pc-line { display: block; }
+html.home-flow #home-people-count .pc-line svg { display: inline-block; vertical-align: -3px; margin-right: 7px; }
