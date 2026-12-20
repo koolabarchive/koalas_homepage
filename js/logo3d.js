@@ -135,9 +135,9 @@
     img.parentNode.insertBefore(cv, img);
     var draw = mount(cv, opts);
     if (!draw) { cv.remove(); return; }
-    img.style.display = "none";
-    animate(cv, draw);
+    animate(cv, draw);          // 첫 장면을 바로 그린 뒤
+    img.style.display = "none"; // 같은 모양의 그림과 바로 바꿔치기 (튀지 않게)
   }
-  Array.prototype.forEach.call(document.querySelectorAll("img.brand-mark"), function (img) { upgrade(img, { size: 28, camZ: 3.5 }); });
+  Array.prototype.forEach.call(document.querySelectorAll("img.brand-mark"), function (img) { upgrade(img, { size: 38, camZ: 3.5 }); });
   Array.prototype.forEach.call(document.querySelectorAll("img.tf-logo"), function (img) { upgrade(img, { size: 96, camZ: 3.5 }); });
 })();
