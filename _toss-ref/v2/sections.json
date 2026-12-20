@@ -1,0 +1,6581 @@
+[
+ {
+  "name": "hero",
+  "docTop": 0,
+  "docBottom": 8550,
+  "progressShots": [
+   {
+    "at": 0.1,
+    "scrollY": 765,
+    "file": "desktop/sec-hero-10.jpg"
+   },
+   {
+    "at": 0.5,
+    "scrollY": 3825,
+    "file": "desktop/sec-hero-50.jpg"
+   },
+   {
+    "at": 0.9,
+    "scrollY": 6885,
+    "file": "desktop/sec-hero-90.jpg"
+   }
+  ],
+  "data": {
+   "selector": "._1bn828u0",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 8550
+   },
+   "padding": "0px",
+   "background": "rgba(0, 0, 0, 0)",
+   "backgroundImage": "none",
+   "position": "absolute",
+   "backgrounds": [],
+   "sticky": [
+    {
+     "cls": "_1bn828u1",
+     "top": "0px",
+     "h": 900,
+     "parentH": 8550,
+     "scrollDistance": 7650
+    }
+   ],
+   "isPinned": true,
+   "scrollHeight": 8550,
+   "scrollScreens": 9.5,
+   "texts": [
+    {
+     "fontSize": "80px",
+     "fontWeight": "700",
+     "lineHeight": "96px",
+     "letterSpacing": "normal",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "center",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre",
+     "tag": "span",
+     "count": 3,
+     "samples": [
+      "금융부터 일상까지",
+      "마침내",
+      "토스 하나로"
+     ],
+     "x": 72,
+     "w": 570,
+     "opacity": "0",
+     "role": "heading"
+    }
+   ],
+   "textColumn": {
+    "left": 72,
+    "right": 1368,
+    "width": 1296
+   },
+   "maxWidths": [],
+   "containerWidths": [
+    1296
+   ],
+   "heading": {
+    "tag": "H2",
+    "text": "금융부터 일상까지 / 마침내 / 토스 하나로",
+    "align": "center",
+    "x": 72,
+    "w": 1296,
+    "centerOffset": 0,
+    "wordBreak": "keep-all",
+    "whiteSpace": "pre"
+   },
+   "alignment": "center",
+   "cards": [],
+   "buttons": [],
+   "media": [],
+   "layouts": [],
+   "inlineAnimated": [
+    {
+     "cls": "hero-line hero-word",
+     "style": "opacity: 0; transform: translateY(-40px);"
+    },
+    {
+     "cls": "_1bn828u5 hero-line hero-a",
+     "style": "opacity: 1; transform: translateY(0px);"
+    },
+    {
+     "cls": "hero-word hero-b",
+     "style": "display: inline-block; opacity: 0; transform: translateY(-40px);"
+    },
+    {
+     "cls": "hero-word hero-b",
+     "style": "display: inline-block; opacity: 0; transform: translateY(-40px);"
+    }
+   ],
+   "transitions": []
+  },
+  "data_90": {
+   "texts": [
+    {
+     "fontSize": "80px",
+     "fontWeight": "700",
+     "lineHeight": "96px",
+     "letterSpacing": "normal",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "center",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre",
+     "tag": "span",
+     "count": 3,
+     "samples": [
+      "금융부터 일상까지",
+      "마침내",
+      "토스 하나로"
+     ],
+     "x": 72,
+     "w": 570,
+     "opacity": "0",
+     "role": "heading"
+    }
+   ],
+   "cards": [],
+   "heading": {
+    "tag": "H2",
+    "text": "금융부터 일상까지 / 마침내 / 토스 하나로",
+    "align": "center",
+    "x": 72,
+    "w": 1296,
+    "centerOffset": 0,
+    "wordBreak": "keep-all",
+    "whiteSpace": "pre"
+   }
+  }
+ },
+ {
+  "name": "hero-video",
+  "docTop": 0,
+  "docBottom": 2700,
+  "progressShots": [
+   {
+    "at": 0.1,
+    "scrollY": 180,
+    "file": "desktop/sec-hero-video-10.jpg"
+   },
+   {
+    "at": 0.5,
+    "scrollY": 900,
+    "file": "desktop/sec-hero-video-50.jpg"
+   },
+   {
+    "at": 0.9,
+    "scrollY": 1620,
+    "file": "desktop/sec-hero-video-90.jpg"
+   }
+  ],
+  "data": {
+   "selector": "._1qfyx5k0",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 2700
+   },
+   "padding": "0px",
+   "background": "rgba(0, 0, 0, 0)",
+   "backgroundImage": "none",
+   "position": "relative",
+   "backgrounds": [
+    {
+     "cls": "_1qfyx5k1",
+     "bg": "rgb(255, 255, 255)",
+     "img": "none",
+     "rect": {
+      "x": 0,
+      "y": 900,
+      "w": 1440,
+      "h": 900
+     }
+    }
+   ],
+   "sticky": [
+    {
+     "cls": "_1qfyx5k1",
+     "top": "0px",
+     "h": 900,
+     "parentH": 2700,
+     "scrollDistance": 1800
+    }
+   ],
+   "isPinned": true,
+   "scrollHeight": 2700,
+   "scrollScreens": 3,
+   "texts": [],
+   "maxWidths": [
+    ""
+   ],
+   "containerWidths": [],
+   "cards": [],
+   "buttons": [],
+   "media": [
+    {
+     "tag": "video",
+     "w": 1610,
+     "h": 906,
+     "x": -108,
+     "radius": "0px",
+     "objectFit": "cover",
+     "opacity": "1",
+     "transform": "none",
+     "src": "intro-main.mp4",
+     "count": 1
+    }
+   ],
+   "layouts": [],
+   "inlineAnimated": [
+    {
+     "cls": "_1qfyx5k2",
+     "style": "width: calc(100% - 2px); height: calc(100% - 5.5px); transform: translate3d(-15px, -60px, 0px); border-radius: 2.5px;"
+    },
+    {
+     "cls": "_1qfyx5k3",
+     "style": "width: 1920px; height: 1080px; transform: translate3d(-98.9444px, 0px, 0px) scale(0.828241);"
+    },
+    {
+     "cls": "_1qfyx5k5",
+     "style": "transform: scale(1.0125);"
+    }
+   ],
+   "transitions": []
+  },
+  "data_90": {
+   "texts": [],
+   "cards": []
+  }
+ },
+ {
+  "name": "transfer",
+  "docTop": 1710,
+  "docBottom": 7560,
+  "progressShots": [
+   {
+    "at": 0.1,
+    "scrollY": 2205,
+    "file": "desktop/sec-transfer-10.jpg"
+   },
+   {
+    "at": 0.5,
+    "scrollY": 4185,
+    "file": "desktop/sec-transfer-50.jpg"
+   },
+   {
+    "at": 0.9,
+    "scrollY": 6165,
+    "file": "desktop/sec-transfer-90.jpg"
+   }
+  ],
+  "data": {
+   "selector": ".xpfnii4",
+   "rect": {
+    "x": 0,
+    "y": 1710,
+    "w": 1440,
+    "h": 5850
+   },
+   "padding": "0px",
+   "background": "rgba(0, 0, 0, 0)",
+   "backgroundImage": "none",
+   "position": "absolute",
+   "backgrounds": [],
+   "sticky": [
+    {
+     "cls": "_1uqa1wc0",
+     "top": "0px",
+     "h": 900,
+     "parentH": 5850,
+     "scrollDistance": 4950
+    }
+   ],
+   "isPinned": true,
+   "scrollHeight": 5850,
+   "scrollScreens": 6.5,
+   "texts": [
+    {
+     "fontSize": "40px",
+     "fontWeight": "700",
+     "lineHeight": "56px",
+     "letterSpacing": "-0.8px",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "span",
+     "count": 2,
+     "samples": [
+      "몇 번만 누르면",
+      "끝나는 송금"
+     ],
+     "x": 357,
+     "w": 318,
+     "opacity": "1",
+     "role": "heading"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "p",
+     "count": 1,
+     "samples": [
+      "계좌번호를 물어보고 입력하는 번거로운 과정 없이, / 이젠 연락처에서 친구를 찾아 금액만 입력하면 끝나요."
+     ],
+     "x": 357,
+     "w": 318,
+     "opacity": "0",
+     "role": "body"
+    }
+   ],
+   "textColumn": {
+    "left": 357,
+    "right": 675,
+    "width": 318
+   },
+   "maxWidths": [],
+   "containerWidths": [],
+   "heading": {
+    "tag": "H2",
+    "text": "몇 번만 누르면 / 끝나는 송금",
+    "align": "start",
+    "x": 357,
+    "w": 318,
+    "centerOffset": -204,
+    "wordBreak": "keep-all",
+    "whiteSpace": "pre-line"
+   },
+   "alignment": "left",
+   "cards": [],
+   "buttons": [],
+   "media": [
+    {
+     "tag": "canvas",
+     "w": 1440,
+     "h": 900,
+     "x": 0,
+     "radius": "0px",
+     "objectFit": "fill",
+     "opacity": "1",
+     "transform": "none",
+     "src": "",
+     "count": 1
+    }
+   ],
+   "layouts": [
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "24px",
+     "w": 318,
+     "x": 357,
+     "children": 2,
+     "cls": "_1uqa1wc4",
+     "justify": "center",
+     "align": "normal"
+    }
+   ],
+   "inlineAnimated": [
+    {
+     "cls": "_1uqa1wc1",
+     "style": "clip-path: inset(0px); transform: translate3d(0px, 0px, 0px);"
+    },
+    {
+     "cls": "_1uqa1wc2",
+     "style": "transform: translate3d(0px, 0px, 0px);"
+    },
+    {
+     "cls": "_1uqa1wc3",
+     "style": "opacity: 1;"
+    },
+    {
+     "cls": "title1 _1uqa1wc5",
+     "style": "opacity: 1;"
+    },
+    {
+     "cls": "title2 _1uqa1wc5",
+     "style": "opacity: 1;"
+    },
+    {
+     "cls": "subtitle _5jkbx0d _1uqa1wc5",
+     "style": "opacity: 0;"
+    }
+   ],
+   "transitions": []
+  },
+  "data_90": {
+   "texts": [
+    {
+     "fontSize": "40px",
+     "fontWeight": "700",
+     "lineHeight": "56px",
+     "letterSpacing": "-0.8px",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "span",
+     "count": 2,
+     "samples": [
+      "몇 번만 누르면",
+      "끝나는 송금"
+     ],
+     "x": 357,
+     "w": 318,
+     "opacity": "1",
+     "role": "heading"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "p",
+     "count": 1,
+     "samples": [
+      "계좌번호를 물어보고 입력하는 번거로운 과정 없이, / 이젠 연락처에서 친구를 찾아 금액만 입력하면 끝나요."
+     ],
+     "x": 357,
+     "w": 318,
+     "opacity": "1",
+     "role": "body"
+    }
+   ],
+   "cards": [],
+   "heading": {
+    "tag": "H2",
+    "text": "몇 번만 누르면 / 끝나는 송금",
+    "align": "start",
+    "x": 357,
+    "w": 318,
+    "centerOffset": -204,
+    "wordBreak": "keep-all",
+    "whiteSpace": "pre-line"
+   }
+  }
+ },
+ {
+  "name": "asset",
+  "docTop": 4928,
+  "docBottom": 9766,
+  "progressShots": [
+   {
+    "at": 0.1,
+    "scrollY": 5322,
+    "file": "desktop/sec-asset-10.jpg"
+   },
+   {
+    "at": 0.5,
+    "scrollY": 6897,
+    "file": "desktop/sec-asset-50.jpg"
+   },
+   {
+    "at": 0.9,
+    "scrollY": 8472,
+    "file": "desktop/sec-asset-90.jpg"
+   }
+  ],
+  "data": {
+   "selector": ".xpfnii5",
+   "rect": {
+    "x": 0,
+    "y": 4928,
+    "w": 1440,
+    "h": 4838
+   },
+   "padding": "0px",
+   "background": "rgba(0, 0, 0, 0)",
+   "backgroundImage": "none",
+   "position": "absolute",
+   "backgrounds": [
+    {
+     "cls": "_1if07wo2 _1if07wo1",
+     "bg": "rgba(0, 0, 0, 0)",
+     "img": "image-set(url(\"https://static.toss.im/assets/toss-im/asset/gradient-background.webp\") 1dppx type(\"image/webp\"), url(\"https://static.toss.im/assets/toss-im/asset/gradient-background.png\") 1dppx type(\"image/png\"))",
+     "rect": {
+      "x": 309,
+      "y": 7323,
+      "w": 1241,
+      "h": 573
+     }
+    }
+   ],
+   "sticky": [
+    {
+     "cls": "xpfnii9",
+     "top": "0px",
+     "h": 900,
+     "parentH": 4838,
+     "scrollDistance": 3938
+    }
+   ],
+   "isPinned": true,
+   "scrollHeight": 4838,
+   "scrollScreens": 5.38,
+   "texts": [
+    {
+     "fontSize": "48px",
+     "fontWeight": "700",
+     "lineHeight": "61.44px",
+     "letterSpacing": "-0.96px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "span",
+     "count": 5,
+     "samples": [
+      "자산을 관리하는 일은 /",
+      "한껏 단순하게"
+     ],
+     "x": 337,
+     "w": 383,
+     "opacity": "1",
+     "role": "heading"
+    },
+    {
+     "fontSize": "20px",
+     "fontWeight": "700",
+     "lineHeight": "29.6px",
+     "letterSpacing": "-0.4px",
+     "color": "rgba(51, 56, 64, 0.2)",
+     "textAlign": "left",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "button",
+     "count": 4,
+     "samples": [
+      "내 자산 모아보기",
+      "내 자산 관리하기",
+      "매일 이자 받기"
+     ],
+     "x": 337,
+     "w": 383,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "600",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre",
+     "tag": "span",
+     "count": 28,
+     "samples": [
+      "내",
+      "자",
+      "산"
+     ],
+     "x": 356,
+     "w": 14,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(114, 119, 128)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "p",
+     "count": 4,
+     "samples": [
+      "입출금계좌와 예적금은 물론 주식 투자금까지. / 여러 금융사에 흩어진 모든 자산을 모아서 보여드려요.",
+      "카드값이나 대출금이 나가기 전에, / 계좌 잔액이 부족하면 알려줘서 연체되지 않게 막아드려요.",
+      "이자 받는 날까지 기다릴 필요 없어요. / 토스뱅크는 이자를 언제 받을지 내가 선택할 수 있어요."
+     ],
+     "x": 337,
+     "w": 383,
+     "opacity": "1",
+     "role": "body"
+    }
+   ],
+   "textColumn": {
+    "left": 337,
+    "right": 720,
+    "width": 383
+   },
+   "maxWidths": [
+    "1920px"
+   ],
+   "containerWidths": [
+    628,
+    564
+   ],
+   "heading": {
+    "tag": "H2",
+    "text": "자산을 관리하는 일은 /  / 한껏 단순하게",
+    "align": "start",
+    "x": 337,
+    "w": 383,
+    "centerOffset": -192,
+    "wordBreak": "keep-all",
+    "whiteSpace": "pre-line"
+   },
+   "alignment": "left",
+   "cards": [
+    {
+     "w": 398,
+     "h": 635,
+     "radius": "48px",
+     "shadow": "none",
+     "bg": "rgb(242, 244, 246)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "blur(20px)",
+     "x": 779,
+     "count": 1,
+     "cls": "_1il1hjw4",
+     "text": ""
+    },
+    {
+     "w": 291,
+     "h": 241,
+     "radius": "24px",
+     "shadow": "rgba(2, 32, 71, 0) 0px 0px 0px 0px",
+     "bg": "rgba(251, 251, 252, 0.99)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 863,
+     "count": 1,
+     "cls": "_1il1hjw7",
+     "text": ""
+    },
+    {
+     "w": 273,
+     "h": 161,
+     "radius": "24px",
+     "shadow": "rgba(2, 32, 71, 0) 0px 0px 0px 0px",
+     "bg": "rgba(251, 251, 252, 0.99)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 787,
+     "count": 1,
+     "cls": "_1il1hjw7",
+     "text": ""
+    },
+    {
+     "w": 271,
+     "h": 149,
+     "radius": "24px",
+     "shadow": "rgba(2, 32, 71, 0) 0px 0px 0px 0px",
+     "bg": "rgba(251, 251, 252, 0.99)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 838,
+     "count": 1,
+     "cls": "_1il1hjw7",
+     "text": ""
+    },
+    {
+     "w": 270,
+     "h": 143,
+     "radius": "24px",
+     "shadow": "rgba(2, 32, 71, 0) 0px 0px 0px 0px",
+     "bg": "rgba(251, 251, 252, 0.99)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 815,
+     "count": 1,
+     "cls": "_1il1hjw7",
+     "text": ""
+    }
+   ],
+   "buttons": [
+    {
+     "tag": "BUTTON",
+     "text": "내 자산 모아보기",
+     "w": 383,
+     "h": 70,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "0px",
+     "padding": "20px 0px",
+     "fontSize": "20px",
+     "fontWeight": "700",
+     "color": "rgba(51, 56, 64, 0.2)",
+     "border": null,
+     "transition": "padding-bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+     "count": 4
+    },
+    {
+     "tag": "A",
+     "text": "내 자산내 자산",
+     "w": 383,
+     "h": 48,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "0px",
+     "padding": "0px",
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "color": "rgb(114, 119, 128)",
+     "border": null,
+     "transition": "all",
+     "count": 4
+    }
+   ],
+   "media": [
+    {
+     "tag": "canvas",
+     "w": 1241,
+     "h": 573,
+     "x": 309,
+     "radius": "0px",
+     "objectFit": "fill",
+     "opacity": "1",
+     "transform": "none",
+     "src": "",
+     "count": 1
+    },
+    {
+     "tag": "svg",
+     "w": 628,
+     "h": 215,
+     "x": 640,
+     "radius": "0px",
+     "objectFit": "fill",
+     "opacity": "1",
+     "transform": "none",
+     "src": "",
+     "count": 1
+    },
+    {
+     "tag": "img",
+     "w": 291,
+     "h": 241,
+     "x": 863,
+     "radius": "0px",
+     "objectFit": "cover",
+     "opacity": "1",
+     "transform": "none",
+     "src": "phone_screen02.png",
+     "count": 1
+    },
+    {
+     "tag": "img",
+     "w": 273,
+     "h": 161,
+     "x": 787,
+     "radius": "0px",
+     "objectFit": "cover",
+     "opacity": "1",
+     "transform": "none",
+     "src": "phone_screen05.png",
+     "count": 1
+    },
+    {
+     "tag": "img",
+     "w": 271,
+     "h": 149,
+     "x": 838,
+     "radius": "0px",
+     "objectFit": "cover",
+     "opacity": "1",
+     "transform": "none",
+     "src": "phone_screen04.png",
+     "count": 1
+    },
+    {
+     "tag": "img",
+     "w": 270,
+     "h": 143,
+     "x": 815,
+     "radius": "0px",
+     "objectFit": "cover",
+     "opacity": "1",
+     "transform": "none",
+     "src": "phone_screen03.png",
+     "count": 1
+    },
+    {
+     "tag": "img",
+     "w": 254,
+     "h": 71,
+     "x": 908,
+     "radius": "0px",
+     "objectFit": "fill",
+     "opacity": "1",
+     "transform": "none",
+     "src": "hero-phone-navigation.png",
+     "count": 1
+    }
+   ],
+   "layouts": [
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "24px",
+     "w": 383,
+     "x": 337,
+     "children": 2,
+     "cls": "_1if07woe",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "24px",
+     "w": 383,
+     "x": 337,
+     "children": 2,
+     "cls": "_1if07woe",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "24px",
+     "w": 383,
+     "x": 337,
+     "children": 2,
+     "cls": "_1if07woe",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "24px",
+     "w": 383,
+     "x": 337,
+     "children": 2,
+     "cls": "_1if07woe",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "12px",
+     "w": 406,
+     "x": 772,
+     "children": 5,
+     "cls": "_1il1hjw6",
+     "justify": "normal",
+     "align": "normal"
+    }
+   ],
+   "inlineAnimated": [
+    {
+     "cls": "_5jkbx01",
+     "style": "opacity: 1; transform: translateY(0px); filter: blur(0px);"
+    },
+    {
+     "cls": "rjjjx71",
+     "style": "filter: blur(0px); opacity: 1; transform: translateY(0px);"
+    },
+    {
+     "cls": "rjjjx71",
+     "style": "filter: blur(0px); opacity: 1; transform: translateY(0px);"
+    },
+    {
+     "cls": "hero-item _1if07wo9 phone-sect",
+     "style": "opacity: 1; transform: translateY(0px); color: rgba(51, 56, 64, 0.2);"
+    },
+    {
+     "cls": "_1if07wod hero-item-body",
+     "style": "height: 0px; opacity: 0.396024;"
+    },
+    {
+     "cls": "_1ct9ihb8",
+     "style": "opacity: 1; filter: blur(0px); transform: none;"
+    }
+   ],
+   "transitions": [
+    "padding-bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+    "background-color 0.2s",
+    "opacity 0.3s"
+   ]
+  },
+  "data_90": {
+   "texts": [
+    {
+     "fontSize": "48px",
+     "fontWeight": "700",
+     "lineHeight": "61.44px",
+     "letterSpacing": "-0.96px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "span",
+     "count": 5,
+     "samples": [
+      "자산을 관리하는 일은 /",
+      "한껏 단순하게"
+     ],
+     "x": 337,
+     "w": 383,
+     "opacity": "1",
+     "role": "heading"
+    },
+    {
+     "fontSize": "20px",
+     "fontWeight": "700",
+     "lineHeight": "29.6px",
+     "letterSpacing": "-0.4px",
+     "color": "rgba(51, 56, 64, 0.2)",
+     "textAlign": "left",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "button",
+     "count": 3,
+     "samples": [
+      "내 자산 모아보기",
+      "내 자산 관리하기",
+      "매일 이자 받기"
+     ],
+     "x": 337,
+     "w": 383,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "20px",
+     "fontWeight": "700",
+     "lineHeight": "29.6px",
+     "letterSpacing": "-0.4px",
+     "color": "rgb(51, 56, 64)",
+     "textAlign": "left",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "button",
+     "count": 1,
+     "samples": [
+      "외화 환전하기"
+     ],
+     "x": 337,
+     "w": 383,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "600",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre",
+     "tag": "span",
+     "count": 28,
+     "samples": [
+      "내",
+      "자",
+      "산"
+     ],
+     "x": 356,
+     "w": 14,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(114, 119, 128)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "p",
+     "count": 4,
+     "samples": [
+      "입출금계좌와 예적금은 물론 주식 투자금까지. / 여러 금융사에 흩어진 모든 자산을 모아서 보여드려요.",
+      "카드값이나 대출금이 나가기 전에, / 계좌 잔액이 부족하면 알려줘서 연체되지 않게 막아드려요.",
+      "이자 받는 날까지 기다릴 필요 없어요. / 토스뱅크는 이자를 언제 받을지 내가 선택할 수 있어요."
+     ],
+     "x": 337,
+     "w": 383,
+     "opacity": "1",
+     "role": "body"
+    }
+   ],
+   "cards": [
+    {
+     "w": 398,
+     "h": 635,
+     "radius": "48px",
+     "shadow": "none",
+     "bg": "rgb(242, 244, 246)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "blur(20px)",
+     "x": 779,
+     "count": 1,
+     "cls": "_1il1hjw4",
+     "text": ""
+    },
+    {
+     "w": 291,
+     "h": 241,
+     "radius": "24px",
+     "shadow": "rgba(2, 32, 71, 0) 0px 0px 0px 0px",
+     "bg": "rgba(251, 251, 252, 0.99)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 904,
+     "count": 1,
+     "cls": "_1il1hjw7",
+     "text": ""
+    },
+    {
+     "w": 301,
+     "h": 177,
+     "radius": "24px",
+     "shadow": "rgba(2, 32, 71, 0.05) 0px 8px 90px 0px",
+     "bg": "rgba(251, 251, 252, 0.99)",
+     "bgImage": "none",
+     "border": "1px solid rgba(7, 25, 76, 0.05)",
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 777,
+     "count": 1,
+     "cls": "_1il1hjw7",
+     "text": ""
+    },
+    {
+     "w": 271,
+     "h": 149,
+     "radius": "24px",
+     "shadow": "rgba(2, 32, 71, 0) 0px 0px 0px 0px",
+     "bg": "rgba(251, 251, 252, 0.99)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 879,
+     "count": 1,
+     "cls": "_1il1hjw7",
+     "text": ""
+    }
+   ],
+   "heading": {
+    "tag": "H2",
+    "text": "자산을 관리하는 일은 /  / 한껏 단순하게",
+    "align": "start",
+    "x": 337,
+    "w": 383,
+    "centerOffset": -192,
+    "wordBreak": "keep-all",
+    "whiteSpace": "pre-line"
+   }
+  }
+ },
+ {
+  "name": "asset-b",
+  "docTop": 6300,
+  "docBottom": 9765,
+  "progressShots": [
+   {
+    "at": 0.1,
+    "scrollY": 6557,
+    "file": "desktop/sec-asset-b-10.jpg"
+   },
+   {
+    "at": 0.5,
+    "scrollY": 7583,
+    "file": "desktop/sec-asset-b-50.jpg"
+   },
+   {
+    "at": 0.9,
+    "scrollY": 8609,
+    "file": "desktop/sec-asset-b-90.jpg"
+   }
+  ],
+  "data": {
+   "selector": ".xpfnii7",
+   "rect": {
+    "x": 0,
+    "y": 6300,
+    "w": 1440,
+    "h": 3465
+   },
+   "padding": "0px",
+   "background": "rgba(0, 0, 0, 0)",
+   "backgroundImage": "none",
+   "position": "absolute",
+   "backgrounds": [],
+   "sticky": [],
+   "isPinned": false,
+   "scrollHeight": 3465,
+   "scrollScreens": 3.85,
+   "texts": [],
+   "maxWidths": [],
+   "containerWidths": [],
+   "cards": [],
+   "buttons": [],
+   "media": [],
+   "layouts": [],
+   "inlineAnimated": [],
+   "transitions": []
+  },
+  "data_90": {
+   "texts": [],
+   "cards": []
+  }
+ },
+ {
+  "name": "finance",
+  "docTop": 9765,
+  "docBottom": 12146,
+  "progressShots": [
+   {
+    "at": 0.1,
+    "scrollY": 9913,
+    "file": "desktop/sec-finance-10.jpg"
+   },
+   {
+    "at": 0.5,
+    "scrollY": 10506,
+    "file": "desktop/sec-finance-50.jpg"
+   },
+   {
+    "at": 0.9,
+    "scrollY": 11098,
+    "file": "desktop/sec-finance-90.jpg"
+   }
+  ],
+  "data": {
+   "selector": "section._1s59b400",
+   "rect": {
+    "x": 0,
+    "y": 9765,
+    "w": 1440,
+    "h": 2381
+   },
+   "padding": "200px 48px 100px",
+   "background": "rgba(0, 0, 0, 0)",
+   "backgroundImage": "none",
+   "position": "relative",
+   "backgrounds": [],
+   "sticky": [],
+   "isPinned": false,
+   "scrollHeight": 2381,
+   "scrollScreens": 2.65,
+   "texts": [
+    {
+     "fontSize": "48px",
+     "fontWeight": "700",
+     "lineHeight": "61.44px",
+     "letterSpacing": "-0.96px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "center",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "span",
+     "count": 6,
+     "samples": [
+      "공부할 필요 없이 /",
+      "누구나 금융 전문가로"
+     ],
+     "x": 528,
+     "w": 383,
+     "opacity": "1",
+     "role": "heading"
+    },
+    {
+     "fontSize": "32px",
+     "fontWeight": "700",
+     "lineHeight": "44.8px",
+     "letterSpacing": "-0.64px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "center",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "span",
+     "count": 3,
+     "samples": [
+      "수많은",
+      "앞에서 망설임은 사라지고",
+      "처음 보는 주식 용어 앞에서 자신감이 생기죠"
+     ],
+     "x": 431,
+     "w": 81,
+     "opacity": "1",
+     "role": "subheading"
+    },
+    {
+     "fontSize": "30px",
+     "fontWeight": "700",
+     "lineHeight": "39px",
+     "letterSpacing": "normal",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "center",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "div",
+     "count": 2,
+     "samples": [
+      "0",
+      "주"
+     ],
+     "x": 699,
+     "w": 17,
+     "opacity": "1",
+     "role": "subheading"
+    },
+    {
+     "fontSize": "26px",
+     "fontWeight": "700",
+     "lineHeight": "36.4px",
+     "letterSpacing": "-0.64px",
+     "color": "rgba(24, 31, 43, 0.77)",
+     "textAlign": "center",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "span",
+     "count": 3,
+     "samples": [
+      "대출",
+      "카드",
+      "보험"
+     ],
+     "x": 528,
+     "w": 44,
+     "opacity": "1",
+     "role": "subheading"
+    },
+    {
+     "fontSize": "24px",
+     "fontWeight": "700",
+     "lineHeight": "24px",
+     "letterSpacing": "normal",
+     "color": "rgb(51, 56, 64)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "span",
+     "count": 9,
+     "samples": [
+      "5",
+      "7",
+      "."
+     ],
+     "x": 129,
+     "w": 14,
+     "opacity": "0.14942",
+     "role": "title"
+    },
+    {
+     "fontSize": "20px",
+     "fontWeight": "600",
+     "lineHeight": "32px",
+     "letterSpacing": "normal",
+     "color": "rgb(0, 0, 0)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "div",
+     "count": 16,
+     "samples": [
+      "Revenue increased"
+     ],
+     "x": 117,
+     "w": 309,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "20px",
+     "fontWeight": "700",
+     "lineHeight": "29.6px",
+     "letterSpacing": "-0.4px",
+     "color": "rgb(51, 56, 64)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "h3",
+     "count": 6,
+     "samples": [
+      "지금 바로 받을 수 있는 / 대출 금리와 한도만 보여드려요",
+      "내가 자주 쓰는 카드보다 / 더 혜택 좋은 카드가 있는지 찾아드려요",
+      "전문가가 내 보험을 분석하고 / 나에게 필요 없는 보장을 알려드려요"
+     ],
+     "x": 56,
+     "w": 432,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "19.56px",
+     "fontWeight": "500",
+     "lineHeight": "28.94px",
+     "letterSpacing": "normal",
+     "color": "rgb(154, 154, 154)",
+     "textAlign": "center",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "span",
+     "count": 1,
+     "samples": [
+      "번역 중"
+     ],
+     "x": 234,
+     "w": 55,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "19px",
+     "fontWeight": "600",
+     "lineHeight": "21.85px",
+     "letterSpacing": "normal",
+     "color": "rgb(26, 31, 41)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "span",
+     "count": 5,
+     "samples": [
+      "A 은행",
+      "B 은행",
+      "C 은행"
+     ],
+     "x": 201,
+     "w": 45,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "19px",
+     "fontWeight": "600",
+     "lineHeight": "21.85px",
+     "letterSpacing": "normal",
+     "color": "rgb(41, 114, 232)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "span",
+     "count": 5,
+     "samples": [
+      "4.60%",
+      "8.04%",
+      "7.30%"
+     ],
+     "x": 255,
+     "w": 49,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "19px",
+     "fontWeight": "600",
+     "lineHeight": "21.85px",
+     "letterSpacing": "normal",
+     "color": "rgba(26, 31, 41, 0.89)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "span",
+     "count": 5,
+     "samples": [
+      "수술비",
+      "실손 의료비",
+      "입원비"
+     ],
+     "x": 1066,
+     "w": 44,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "18px",
+     "fontWeight": "700",
+     "lineHeight": "25.2px",
+     "letterSpacing": "normal",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "span",
+     "count": 2,
+     "samples": [
+      "매주 / 주식 모으기",
+      "매주"
+     ],
+     "x": 594,
+     "w": 116,
+     "opacity": "0.9",
+     "role": "title"
+    },
+    {
+     "fontSize": "17px",
+     "fontWeight": "700",
+     "lineHeight": "22.95px",
+     "letterSpacing": "normal",
+     "color": "rgb(51, 56, 64)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "span",
+     "count": 2,
+     "samples": [
+      "포인트 2% 적립",
+      "포인트 3% 적립"
+     ],
+     "x": 633,
+     "w": 158,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16.3px",
+     "fontWeight": "600",
+     "lineHeight": "20.212px",
+     "letterSpacing": "-0.15px",
+     "color": "rgba(255, 255, 255, 0.86)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "span",
+     "count": 61,
+     "samples": [
+      "0",
+      "1",
+      "2"
+     ],
+     "x": 1116,
+     "w": 9,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16.3px",
+     "fontWeight": "600",
+     "lineHeight": "20.212px",
+     "letterSpacing": "-0.15px",
+     "color": "rgba(0, 0, 0, 0)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "span",
+     "count": 1,
+     "samples": [
+      "0 / 1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 / 0 / 1 / , / 0 / 1 / 2 / 3 / 4 "
+     ],
+     "x": 1116,
+     "w": 120,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(114, 119, 128)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "p",
+     "count": 6,
+     "samples": [
+      "내게 맞는 대출 찾기",
+      "카드 혜택 비교하기",
+      "내 보험 점검 받기"
+     ],
+     "x": 56,
+     "w": 432,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "500",
+     "lineHeight": "19.2px",
+     "letterSpacing": "normal",
+     "color": "rgba(114, 119, 128, 0.4)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "span",
+     "count": 1,
+     "samples": [
+      "금리 분석 중..."
+     ],
+     "x": 129,
+     "w": 322,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "500",
+     "lineHeight": "18.4px",
+     "letterSpacing": "normal",
+     "color": "rgba(114, 119, 128, 0.4)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "span",
+     "count": 1,
+     "samples": [
+      "보험 분석 중..."
+     ],
+     "x": 1016,
+     "w": 301,
+     "opacity": "1",
+     "role": "body"
+    }
+   ],
+   "textColumn": {
+    "left": 56,
+    "right": 1383,
+    "width": 1327
+   },
+   "maxWidths": [
+    "1920px",
+    "1500px"
+   ],
+   "containerWidths": [
+    1344,
+    1280,
+    579,
+    523
+   ],
+   "heading": {
+    "tag": "H2",
+    "text": "공부할 필요 없이 /  / 누구나 금융 전문가로",
+    "align": "center",
+    "x": 528,
+    "w": 383,
+    "centerOffset": 0,
+    "wordBreak": "keep-all",
+    "whiteSpace": "pre-line"
+   },
+   "alignment": "center",
+   "cards": [
+    {
+     "w": 600,
+     "h": 600,
+     "radius": "50%",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": "30px solid rgb(255, 255, 255)",
+     "padding": "0px",
+     "backdrop": "none",
+     "x": -28,
+     "count": 1,
+     "cls": "cj5pkv1",
+     "text": ""
+    },
+    {
+     "w": 536,
+     "h": 536,
+     "radius": "50%",
+     "shadow": "rgba(102, 108, 125, 0.2) 0px 0px 52px 0px, rgba(0, 0, 0, 0.56) -30px -24px 54px 0px inset",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "radial-gradient(circle at 38% 32%, rgba(83, 86, 96, 0.48) 0px, rgba(39, 41, 47, 0.68) 34%, rgba(12, 13, 16, 0.96) 72%, rgb(5, 5, 6) 100%)",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 827,
+     "count": 1,
+     "cls": "m2bvsb5",
+     "text": ""
+    },
+    {
+     "w": 358,
+     "h": 456,
+     "radius": "36px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "radial-gradient(71.4379% 97.8405% at 30.1692% 2.15947%, rgba(255, 255, 255, 0.9) 0px, rgba(255, 255, 255, 0.6) 100%)",
+     "border": null,
+     "padding": "44px 0px 0px 40px",
+     "backdrop": "none",
+     "x": 93,
+     "count": 1,
+     "cls": "jvhjhm3",
+     "text": "금리 분석 중... / 5 / 7 / . / 5 / 4 / 2 / 8 / % / A 은행 "
+    },
+    {
+     "w": 358,
+     "h": 456,
+     "radius": "32px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "radial-gradient(66.3717% 90.2676% at 65% 9.73236%, rgba(255, 255, 255, 0.9) 0px, rgba(255, 255, 255, 0.6) 100%)",
+     "border": null,
+     "padding": "36px 32px 0px",
+     "backdrop": "none",
+     "x": 988,
+     "count": 1,
+     "cls": "mwhcgz3",
+     "text": "보험 분석 중... / 내 보험 리포트 / 수술비 / 실손 의료비 / 입원비 / 질병 / "
+    },
+    {
+     "w": 523,
+     "h": 235,
+     "radius": "9999px",
+     "shadow": "none",
+     "bg": "rgba(255, 255, 255, 0.016)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 21,
+     "count": 1,
+     "cls": "cj5pkv5",
+     "text": ""
+    },
+    {
+     "w": 471,
+     "h": 231,
+     "radius": "9999px",
+     "shadow": "none",
+     "bg": "rgba(255, 255, 255, 0.016)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 484,
+     "count": 1,
+     "cls": "l2mt44",
+     "text": ""
+    },
+    {
+     "w": 295,
+     "h": 340,
+     "radius": "26px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.65)), linear-gradient(90deg, rgba(79, 82, 93, 0.44), rgba(79, 82, 93, 0.44))",
+     "border": "1px solid rgba(51, 56, 64, 0.5)",
+     "padding": "0px",
+     "backdrop": "blur(19px)",
+     "x": 572,
+     "count": 1,
+     "cls": "l2mt43",
+     "text": "매주 / 주식 모으기 / 매일 / 매주 / 매달 / 매주 / 월요일 / 마다 / 10주 /"
+    },
+    {
+     "w": 209,
+     "h": 308,
+     "radius": "22px",
+     "shadow": "rgba(59, 96, 145, 0.1) 0px 12px 24px 0px, rgba(0, 0, 0, 0.02) 0px 0px 0px 1px inset",
+     "bg": "rgb(255, 255, 255)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 610,
+     "count": 2,
+     "cls": "b2edah0 b2edahg",
+     "text": "A은행 카드 / 포인트 2% 적립"
+    },
+    {
+     "w": 209,
+     "h": 308,
+     "radius": "22px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 610,
+     "count": 2,
+     "cls": "b2edahh",
+     "text": "A은행 카드 / 포인트 2% 적립"
+    },
+    {
+     "w": 205,
+     "h": 302,
+     "radius": "22px",
+     "shadow": "rgba(59, 96, 145, 0.1) 0px 12px 24px 0px, rgba(0, 0, 0, 0.02) 0px 0px 0px 1px inset",
+     "bg": "rgb(255, 255, 255)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 648,
+     "count": 1,
+     "cls": "b2edah0 b2edahd b2edahf",
+     "text": ""
+    },
+    {
+     "w": 205,
+     "h": 302,
+     "radius": "22px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 648,
+     "count": 1,
+     "cls": "b2edahh",
+     "text": ""
+    },
+    {
+     "w": 205,
+     "h": 302,
+     "radius": "22px",
+     "shadow": "rgba(59, 96, 145, 0.1) 0px 12px 24px 0px, rgba(0, 0, 0, 0.02) 0px 0px 0px 1px inset",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 632,
+     "count": 1,
+     "cls": "b2edahe b2edah0",
+     "text": "B은행 카드 / 포인트 3% 적립"
+    },
+    {
+     "w": 205,
+     "h": 302,
+     "radius": "22px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 632,
+     "count": 1,
+     "cls": "b2edahh",
+     "text": "B은행 카드 / 포인트 3% 적립"
+    }
+   ],
+   "buttons": [
+    {
+     "tag": "A",
+     "text": "",
+     "w": 48,
+     "h": 48,
+     "bg": "rgba(7, 25, 76, 0.05)",
+     "radius": "100px",
+     "padding": "0px",
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "border": "1px solid rgba(7, 25, 76, 0.05)",
+     "transition": "all",
+     "count": 3
+    },
+    {
+     "tag": "A",
+     "text": "지금 바로 받을 수 있는대출 금리와 한도만 보여드려요내",
+     "w": 448,
+     "h": 93,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "0px",
+     "padding": "0px 8px",
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "border": null,
+     "transition": "all",
+     "count": 3
+    },
+    {
+     "tag": "BUTTON",
+     "text": "Korean",
+     "w": 85,
+     "h": 31,
+     "bg": "rgba(217, 217, 217, 0.03)",
+     "radius": "20px",
+     "padding": "4px 12px",
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "border": "1px solid rgba(78, 77, 76, 0.44)",
+     "transition": "background 0.2s, border-color 0.2s",
+     "count": 1
+    },
+    {
+     "tag": "BUTTON",
+     "text": "Korean",
+     "w": 144,
+     "h": 35,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "12px",
+     "padding": "8px 12px",
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "border": null,
+     "transition": "background 0.15s",
+     "count": 2
+    },
+    {
+     "tag": "BUTTON",
+     "text": "번역 중",
+     "w": 356,
+     "h": 45,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "0px",
+     "padding": "7.5px 0px 8.5px",
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "border": null,
+     "transition": "opacity 0.15s",
+     "count": 1
+    },
+    {
+     "tag": "A",
+     "text": "정보 격차를 없애 누구나 쉽게 투자하는 세상을 만들어요",
+     "w": 48,
+     "h": 48,
+     "bg": "rgba(255, 255, 255, 0.11)",
+     "radius": "100px",
+     "padding": "0px",
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "border": "1px solid rgba(255, 255, 255, 0.11)",
+     "transition": "all",
+     "count": 3
+    },
+    {
+     "tag": "A",
+     "text": "토스증권 AI로실적발표・어닝콜 실시간 분석정보 격차를 ",
+     "w": 448,
+     "h": 118,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "0px",
+     "padding": "0px 8px",
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "border": null,
+     "transition": "all",
+     "count": 3
+    },
+    {
+     "tag": "BUTTON",
+     "text": "매주",
+     "w": 39,
+     "h": 23,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "0px",
+     "padding": "0px",
+     "fontSize": "18px",
+     "fontWeight": "700",
+     "color": "rgb(255, 255, 255)",
+     "border": null,
+     "transition": "opacity 0.15s",
+     "count": 1
+    }
+   ],
+   "media": [
+    {
+     "tag": "canvas",
+     "w": 1280,
+     "h": 1280,
+     "x": 455,
+     "radius": "0px",
+     "objectFit": "fill",
+     "opacity": "0",
+     "transform": "none",
+     "src": "",
+     "count": 2
+    },
+    {
+     "tag": "img",
+     "w": 448,
+     "h": 537,
+     "x": 48,
+     "radius": "0px",
+     "objectFit": "cover",
+     "opacity": "1",
+     "transform": "none",
+     "src": "n7pky7Ga0axJGWNIOIt8Qlx6TDo.png",
+     "count": 3
+    },
+    {
+     "tag": "img",
+     "w": 209,
+     "h": 308,
+     "x": 610,
+     "radius": "0px",
+     "objectFit": "fill",
+     "opacity": "1",
+     "transform": "none",
+     "src": "card-before.png",
+     "count": 1
+    },
+    {
+     "tag": "img",
+     "w": 205,
+     "h": 302,
+     "x": 632,
+     "radius": "0px",
+     "objectFit": "fill",
+     "opacity": "1",
+     "transform": "none",
+     "src": "card-after.png",
+     "count": 1
+    },
+    {
+     "tag": "svg",
+     "w": 352,
+     "h": 175,
+     "x": 544,
+     "radius": "0px",
+     "objectFit": "fill",
+     "opacity": "1",
+     "transform": "none",
+     "src": "",
+     "count": 1
+    },
+    {
+     "tag": "svg",
+     "w": 200,
+     "h": 75,
+     "x": 619,
+     "radius": "0px",
+     "objectFit": "fill",
+     "opacity": "1",
+     "transform": "none",
+     "src": "",
+     "count": 1
+    },
+    {
+     "tag": "svg",
+     "w": 46,
+     "h": 48,
+     "x": 417,
+     "radius": "0px",
+     "objectFit": "fill",
+     "opacity": "1",
+     "transform": "none",
+     "src": "",
+     "count": 6
+    }
+   ],
+   "layouts": [
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "200px",
+     "w": 1344,
+     "x": 48,
+     "children": 2,
+     "cls": "_1s59b402",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "60px",
+     "w": 1344,
+     "x": 48,
+     "children": 2,
+     "cls": "_1s59b403",
+     "justify": "normal",
+     "align": "center"
+    },
+    {
+     "display": "flex",
+     "cols": "row",
+     "gap": "4px",
+     "w": 579,
+     "x": 431,
+     "children": 2,
+     "cls": "_5jkbx04 _1s59b404 subtitle1",
+     "justify": "center",
+     "align": "center"
+    },
+    {
+     "display": "flex",
+     "cols": "row",
+     "gap": "0px",
+     "w": 1344,
+     "x": 48,
+     "children": 3,
+     "cls": "_1s59b407",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "28px",
+     "w": 448,
+     "x": 48,
+     "children": 2,
+     "cls": "va7kyf5 finance-card-item",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "6px",
+     "w": 358,
+     "x": 93,
+     "children": 3,
+     "cls": "jvhjhm3",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "10px",
+     "w": 322,
+     "x": 129,
+     "children": 5,
+     "cls": "jvhjhm4",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "8px",
+     "w": 448,
+     "x": 48,
+     "children": 2,
+     "cls": "va7kyf8",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "28px",
+     "w": 448,
+     "x": 496,
+     "children": 2,
+     "cls": "va7kyf5 finance-card-item",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "8px",
+     "w": 448,
+     "x": 496,
+     "children": 2,
+     "cls": "va7kyf8",
+     "justify": "normal",
+     "align": "normal"
+    }
+   ],
+   "inlineAnimated": [
+    {
+     "cls": "rjjjx71",
+     "style": "display: inline-block; filter: blur(0px); opacity: 1; transform: translateY(0px);"
+    },
+    {
+     "cls": "rjjjx71",
+     "style": "display: inline-block; filter: blur(0px); opacity: 1; transform: translateY(0px);"
+    },
+    {
+     "cls": "rjjjx71",
+     "style": "display: inline-block; filter: blur(0px); opacity: 1; transform: translateY(0px);"
+    },
+    {
+     "cls": "rjjjx71",
+     "style": "display: inline-block; filter: blur(0px); opacity: 1; transform: translateY(0px);"
+    },
+    {
+     "cls": "rjjjx71",
+     "style": "display: inline-block; filter: blur(0px); opacity: 1; transform: translateY(0px);"
+    },
+    {
+     "cls": "rjjjx71",
+     "style": "display: inline-block; filter: blur(0px); opacity: 1; transform: translateY(0px);"
+    }
+   ],
+   "transitions": [
+    "color 0.2s, opacity 0.2s",
+    "opacity 0.3s",
+    "background 0.2s, border-color 0.2s",
+    "color 0.2s",
+    "transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+    "opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+    "background 0.15s",
+    "color 0.15s",
+    "opacity 0.2s, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)",
+    "opacity 0.15s"
+   ]
+  },
+  "data_90": {
+   "texts": [
+    {
+     "fontSize": "48px",
+     "fontWeight": "700",
+     "lineHeight": "61.44px",
+     "letterSpacing": "-0.96px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "center",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "span",
+     "count": 6,
+     "samples": [
+      "공부할 필요 없이 /",
+      "누구나 금융 전문가로"
+     ],
+     "x": 528,
+     "w": 383,
+     "opacity": "1",
+     "role": "heading"
+    },
+    {
+     "fontSize": "32px",
+     "fontWeight": "700",
+     "lineHeight": "44.8px",
+     "letterSpacing": "-0.64px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "center",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "span",
+     "count": 3,
+     "samples": [
+      "수많은",
+      "앞에서 망설임은 사라지고",
+      "처음 보는 주식 용어 앞에서 자신감이 생기죠"
+     ],
+     "x": 431,
+     "w": 81,
+     "opacity": "1",
+     "role": "subheading"
+    },
+    {
+     "fontSize": "30px",
+     "fontWeight": "700",
+     "lineHeight": "39px",
+     "letterSpacing": "normal",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "center",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "div",
+     "count": 26,
+     "samples": [
+      "0",
+      "1",
+      "2"
+     ],
+     "x": 682,
+     "w": 17,
+     "opacity": "1",
+     "role": "subheading"
+    },
+    {
+     "fontSize": "26px",
+     "fontWeight": "700",
+     "lineHeight": "36.4px",
+     "letterSpacing": "-0.64px",
+     "color": "rgba(24, 31, 43, 0.77)",
+     "textAlign": "center",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "span",
+     "count": 3,
+     "samples": [
+      "대출",
+      "카드",
+      "보험"
+     ],
+     "x": 528,
+     "w": 44,
+     "opacity": "1",
+     "role": "subheading"
+    },
+    {
+     "fontSize": "24px",
+     "fontWeight": "700",
+     "lineHeight": "24px",
+     "letterSpacing": "normal",
+     "color": "rgb(51, 56, 64)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "span",
+     "count": 9,
+     "samples": [
+      "6",
+      "5",
+      "."
+     ],
+     "x": 129,
+     "w": 14,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "20px",
+     "fontWeight": "600",
+     "lineHeight": "32px",
+     "letterSpacing": "normal",
+     "color": "rgb(0, 0, 0)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "div",
+     "count": 31,
+     "samples": [
+      "매venue increased",
+      "78% year over year."
+     ],
+     "x": 117,
+     "w": 309,
+     "opacity": "1",
+     "role": "title"
+    }
+   ],
+   "cards": [
+    {
+     "w": 600,
+     "h": 600,
+     "radius": "50%",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": "30px solid rgb(255, 255, 255)",
+     "padding": "0px",
+     "backdrop": "none",
+     "x": -28,
+     "count": 1,
+     "cls": "cj5pkv1",
+     "text": ""
+    },
+    {
+     "w": 536,
+     "h": 536,
+     "radius": "50%",
+     "shadow": "rgba(102, 108, 125, 0.2) 0px 0px 52px 0px, rgba(0, 0, 0, 0.56) -30px -24px 54px 0px inset",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "radial-gradient(circle at 38% 32%, rgba(83, 86, 96, 0.48) 0px, rgba(39, 41, 47, 0.68) 34%, rgba(12, 13, 16, 0.96) 72%, rgb(5, 5, 6) 100%)",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 827,
+     "count": 1,
+     "cls": "m2bvsb5",
+     "text": ""
+    },
+    {
+     "w": 358,
+     "h": 456,
+     "radius": "36px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "radial-gradient(71.4379% 97.8405% at 30.1692% 2.15947%, rgba(255, 255, 255, 0.9) 0px, rgba(255, 255, 255, 0.6) 100%)",
+     "border": null,
+     "padding": "44px 0px 0px 40px",
+     "backdrop": "none",
+     "x": 93,
+     "count": 1,
+     "cls": "jvhjhm3",
+     "text": "금리 분석 중... / 6 / 5 / . / 1 / 5 / 5 / 2 / % / A 은행 "
+    },
+    {
+     "w": 358,
+     "h": 456,
+     "radius": "32px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "radial-gradient(66.3717% 90.2676% at 65% 9.73236%, rgba(255, 255, 255, 0.9) 0px, rgba(255, 255, 255, 0.6) 100%)",
+     "border": null,
+     "padding": "36px 32px 0px",
+     "backdrop": "none",
+     "x": 988,
+     "count": 1,
+     "cls": "mwhcgz3",
+     "text": "보험 분석 중... / 내 보험 리포트 / 수술비 / 실손 의료비 / 입원비 / 질병 / "
+    }
+   ],
+   "heading": {
+    "tag": "H2",
+    "text": "공부할 필요 없이 /  / 누구나 금융 전문가로",
+    "align": "center",
+    "x": 528,
+    "w": 383,
+    "centerOffset": 0,
+    "wordBreak": "keep-all",
+    "whiteSpace": "pre-line"
+   }
+  }
+ },
+ {
+  "name": "shopping-intro",
+  "docTop": 12146,
+  "docBottom": 16646,
+  "progressShots": [
+   {
+    "at": 0.1,
+    "scrollY": 12506,
+    "file": "desktop/sec-shopping-intro-10.jpg"
+   },
+   {
+    "at": 0.5,
+    "scrollY": 13946,
+    "file": "desktop/sec-shopping-intro-50.jpg"
+   },
+   {
+    "at": 0.9,
+    "scrollY": 15386,
+    "file": "desktop/sec-shopping-intro-90.jpg"
+   }
+  ],
+  "data": {
+   "selector": "._8n2srk0",
+   "rect": {
+    "x": 0,
+    "y": 12146,
+    "w": 1440,
+    "h": 4500
+   },
+   "padding": "0px",
+   "background": "rgba(0, 0, 0, 0)",
+   "backgroundImage": "none",
+   "position": "relative",
+   "backgrounds": [],
+   "sticky": [
+    {
+     "cls": "_8n2srk1",
+     "top": "0px",
+     "h": 900,
+     "parentH": 4500,
+     "scrollDistance": 3600
+    }
+   ],
+   "isPinned": true,
+   "scrollHeight": 4500,
+   "scrollScreens": 5,
+   "texts": [
+    {
+     "fontSize": "56px",
+     "fontWeight": "700",
+     "lineHeight": "67.2px",
+     "letterSpacing": "normal",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "center",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "span",
+     "count": 3,
+     "samples": [
+      "매일",
+      "하는",
+      "쇼핑도"
+     ],
+     "x": 529,
+     "w": 105,
+     "opacity": "0",
+     "role": "heading"
+    },
+    {
+     "fontSize": "56px",
+     "fontWeight": "700",
+     "lineHeight": "67.2px",
+     "letterSpacing": "normal",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "center",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "span",
+     "count": 2,
+     "samples": [
+      "이제는",
+      "토스로"
+     ],
+     "x": 566,
+     "w": 145,
+     "opacity": "1",
+     "role": "heading"
+    }
+   ],
+   "textColumn": {
+    "left": 0,
+    "right": 1440,
+    "width": 1440
+   },
+   "maxWidths": [],
+   "containerWidths": [],
+   "heading": {
+    "tag": "H2",
+    "text": "매일 / 하는 / 쇼핑도 / 이제는 / 토스로",
+    "align": "center",
+    "x": 0,
+    "w": 1440,
+    "centerOffset": 0,
+    "wordBreak": "keep-all",
+    "whiteSpace": "normal"
+   },
+   "alignment": "center",
+   "cards": [],
+   "buttons": [],
+   "media": [
+    {
+     "tag": "canvas",
+     "w": 1440,
+     "h": 900,
+     "x": 0,
+     "radius": "0px",
+     "objectFit": "fill",
+     "opacity": "1",
+     "transform": "none",
+     "src": "",
+     "count": 1
+    }
+   ],
+   "layouts": [
+    {
+     "display": "flex",
+     "cols": "row",
+     "gap": "18px",
+     "w": 1440,
+     "x": 0,
+     "children": 3,
+     "cls": "_8n2srk5 _8n2srk6",
+     "justify": "center",
+     "align": "center"
+    },
+    {
+     "display": "flex",
+     "cols": "row",
+     "gap": "18px",
+     "w": 1440,
+     "x": 0,
+     "children": 2,
+     "cls": "_8n2srk5 _8n2srk7",
+     "justify": "center",
+     "align": "center"
+    }
+   ],
+   "inlineAnimated": [
+    {
+     "cls": "_8n2srk2",
+     "style": "opacity: 1;"
+    },
+    {
+     "cls": "_8n2srk5 _8n2srk6",
+     "style": "opacity: 0;"
+    },
+    {
+     "cls": "_8n2srk5 _8n2srk7",
+     "style": "opacity: 1;"
+    }
+   ],
+   "transitions": []
+  },
+  "data_90": {
+   "texts": [
+    {
+     "fontSize": "56px",
+     "fontWeight": "700",
+     "lineHeight": "67.2px",
+     "letterSpacing": "normal",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "center",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "span",
+     "count": 3,
+     "samples": [
+      "매일",
+      "하는",
+      "쇼핑도"
+     ],
+     "x": 529,
+     "w": 105,
+     "opacity": "0",
+     "role": "heading"
+    },
+    {
+     "fontSize": "56px",
+     "fontWeight": "700",
+     "lineHeight": "67.2px",
+     "letterSpacing": "normal",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "center",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "span",
+     "count": 2,
+     "samples": [
+      "이제는",
+      "토스로"
+     ],
+     "x": 560,
+     "w": 157,
+     "opacity": "0",
+     "role": "heading"
+    }
+   ],
+   "cards": [],
+   "heading": {
+    "tag": "H2",
+    "text": "매일 / 하는 / 쇼핑도 / 이제는 / 토스로",
+    "align": "center",
+    "x": 0,
+    "w": 1440,
+    "centerOffset": 0,
+    "wordBreak": "keep-all",
+    "whiteSpace": "normal"
+   }
+  }
+ },
+ {
+  "name": "shopping",
+  "docTop": 15746,
+  "docBottom": 20498,
+  "progressShots": [
+   {
+    "at": 0.1,
+    "scrollY": 16131,
+    "file": "desktop/sec-shopping-10.jpg"
+   },
+   {
+    "at": 0.5,
+    "scrollY": 17672,
+    "file": "desktop/sec-shopping-50.jpg"
+   },
+   {
+    "at": 0.9,
+    "scrollY": 19213,
+    "file": "desktop/sec-shopping-90.jpg"
+   }
+  ],
+  "data": {
+   "selector": "._1fdwyhx0",
+   "rect": {
+    "x": 0,
+    "y": 15746,
+    "w": 1440,
+    "h": 4752
+   },
+   "padding": "0px",
+   "background": "rgba(0, 0, 0, 0)",
+   "backgroundImage": "none",
+   "position": "relative",
+   "backgrounds": [],
+   "sticky": [
+    {
+     "cls": "_1fdwyhx1",
+     "top": "0px",
+     "h": 900,
+     "parentH": 4752,
+     "scrollDistance": 3852
+    }
+   ],
+   "isPinned": true,
+   "scrollHeight": 4752,
+   "scrollScreens": 5.28,
+   "texts": [
+    {
+     "fontSize": "32px",
+     "fontWeight": "700",
+     "lineHeight": "41.6px",
+     "letterSpacing": "-0.64px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 1,
+     "samples": [
+      "7,460원"
+     ],
+     "x": 297,
+     "w": 237,
+     "opacity": "1",
+     "role": "subheading"
+    },
+    {
+     "fontSize": "24px",
+     "fontWeight": "700",
+     "lineHeight": "33.6px",
+     "letterSpacing": "-0.48px",
+     "color": "rgba(26, 31, 41, 0.89)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 2,
+     "samples": [
+      "최저가는 알아서 찾아주고",
+      "할인 쿠폰・적립도 알아서 척척"
+     ],
+     "x": 848,
+     "w": 232,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "17px",
+     "fontWeight": "600",
+     "lineHeight": "23.8px",
+     "letterSpacing": "-0.17px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 2,
+     "samples": [
+      "1,000원 할인",
+      "2,340원"
+     ],
+     "x": 349,
+     "w": 148,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "600",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre",
+     "tag": "span",
+     "count": 16,
+     "samples": [
+      "토",
+      "스",
+      "에"
+     ],
+     "x": 867,
+     "w": 14,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(114, 119, 128)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "p",
+     "count": 2,
+     "samples": [
+      "가장 저렴한 상품을 제일 먼저 보여줘서 / 수많은 사이트를 오가며 가격 비교하지 않아도 돼요.",
+      "쓸 수 있는 할인 쿠폰은 자동으로 적용되고, / 결제가 끝나면 현금처럼 쓸 수 있는 포인트가 쌓여요."
+     ],
+     "x": 848,
+     "w": 305,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "600",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "span",
+     "count": 1,
+     "samples": [
+      "밀어서 결제하기"
+     ],
+     "x": 371,
+     "w": 83,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "14px",
+     "fontWeight": "400",
+     "lineHeight": "19.6px",
+     "letterSpacing": "-0.14px",
+     "color": "rgb(143, 149, 158)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 1,
+     "samples": [
+      "토마토 파스타 소스 340g"
+     ],
+     "x": 297,
+     "w": 237,
+     "opacity": "1",
+     "role": "caption"
+    },
+    {
+     "fontSize": "13px",
+     "fontWeight": "400",
+     "lineHeight": "18.2px",
+     "letterSpacing": "normal",
+     "color": "rgb(143, 149, 158)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 2,
+     "samples": [
+      "자동 쿠폰 할인",
+      "토스포인트 사용"
+     ],
+     "x": 349,
+     "w": 148,
+     "opacity": "1",
+     "role": "caption"
+    }
+   ],
+   "textColumn": {
+    "left": 297,
+    "right": 1156,
+    "width": 858
+   },
+   "maxWidths": [
+    "1920px"
+   ],
+   "containerWidths": [],
+   "cards": [
+    {
+     "w": 277,
+     "h": 296,
+     "radius": "31px",
+     "shadow": "none",
+     "bg": "rgb(242, 244, 247)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "13px 16px",
+     "backdrop": "none",
+     "x": 274,
+     "count": 1,
+     "cls": "_5brlnu0",
+     "text": "7,460원 /  / 토마토 파스타 소스 340g /  / 자동 쿠폰 할인 /  / 1,0"
+    },
+    {
+     "w": 170,
+     "h": 202,
+     "radius": "33px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 175,
+     "count": 2,
+     "cls": "_1fdwyhxb _1fdwyhxa",
+     "text": ""
+    },
+    {
+     "w": 250,
+     "h": 126,
+     "radius": "27px",
+     "shadow": "none",
+     "bg": "rgba(255, 255, 255, 0.7)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "9px 11px 11px 20px",
+     "backdrop": "none",
+     "x": 288,
+     "count": 1,
+     "cls": "_5brlnu5",
+     "text": "자동 쿠폰 할인 /  / 1,000원 할인 /  / 토스포인트 사용 /  / 2,340원"
+    }
+   ],
+   "buttons": [
+    {
+     "tag": "A",
+     "text": "토스에서 쇼핑하기토스에서 쇼핑하기",
+     "w": 181,
+     "h": 48,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "0px",
+     "padding": "0px",
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "border": null,
+     "transition": "all",
+     "count": 1
+    }
+   ],
+   "media": [
+    {
+     "tag": "img",
+     "w": 298,
+     "h": 648,
+     "x": 264,
+     "radius": "0px",
+     "objectFit": "fill",
+     "opacity": "1",
+     "transform": "none",
+     "src": "phone-frame.png",
+     "count": 1
+    },
+    {
+     "tag": "img",
+     "w": 277,
+     "h": 627,
+     "x": 274,
+     "radius": "0px",
+     "objectFit": "cover",
+     "opacity": "1",
+     "transform": "none",
+     "src": "phone-screen.png",
+     "count": 1
+    },
+    {
+     "tag": "img",
+     "w": 230,
+     "h": 230,
+     "x": 298,
+     "radius": "0px",
+     "objectFit": "fill",
+     "opacity": "1",
+     "transform": "none",
+     "src": "tomato-bg.png",
+     "count": 1
+    },
+    {
+     "tag": "img",
+     "w": 170,
+     "h": 202,
+     "x": 175,
+     "radius": "0px",
+     "objectFit": "cover",
+     "opacity": "1",
+     "transform": "none",
+     "src": "tomato-1.png",
+     "count": 2
+    },
+    {
+     "tag": "img",
+     "w": 181,
+     "h": 160,
+     "x": 226,
+     "radius": "0px",
+     "objectFit": "contain",
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "src": "swipeToPayCtaGradient.png",
+     "count": 1
+    },
+    {
+     "tag": "img",
+     "w": 106,
+     "h": 106,
+     "x": 360,
+     "radius": "0px",
+     "objectFit": "contain",
+     "opacity": "1",
+     "transform": "none",
+     "src": "tomato.png",
+     "count": 1
+    },
+    {
+     "tag": "svg",
+     "w": 51,
+     "h": 63,
+     "x": 388,
+     "radius": "0px",
+     "objectFit": "fill",
+     "opacity": "1",
+     "transform": "none",
+     "src": "",
+     "count": 1
+    }
+   ],
+   "layouts": [
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "60px",
+     "w": 1440,
+     "x": 0,
+     "children": 2,
+     "cls": "_1fdwyhxe",
+     "justify": "center",
+     "align": "flow-start"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "120px",
+     "w": 360,
+     "x": 848,
+     "children": 2,
+     "cls": "_1fdwyhxf",
+     "justify": "normal",
+     "align": "flow-start"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "28px",
+     "w": 360,
+     "x": 848,
+     "children": 3,
+     "cls": "_1fdwyhxh",
+     "justify": "normal",
+     "align": "flow-start"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "4px",
+     "w": 360,
+     "x": 848,
+     "children": 2,
+     "cls": "_1fdwyhxi",
+     "justify": "normal",
+     "align": "flow-start"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "4px",
+     "w": 360,
+     "x": 848,
+     "children": 2,
+     "cls": "_1fdwyhxi _1fdwyhxj",
+     "justify": "normal",
+     "align": "flow-start"
+    }
+   ],
+   "inlineAnimated": [
+    {
+     "cls": "_1fdwyhx3",
+     "style": "transform: translate3d(0px, -136px, 0px) scale(0.85);"
+    },
+    {
+     "cls": "_1fdwyhxb _1fdwyhxa",
+     "style": "transform: translate3d(0px, -900px, 0px) scale(1); opacity: 1;"
+    },
+    {
+     "cls": "_1fdwyhxc _1fdwyhxa",
+     "style": "transform: translate3d(0px, -900px, 0px) scale(1); opacity: 1;"
+    },
+    {
+     "cls": "_1fdwyhx8",
+     "style": "opacity: 1; visibility: visible;"
+    },
+    {
+     "cls": "_5brlnur",
+     "style": "background-color: rgb(255, 255, 255); opacity: 0.2; transform: scale(0.8);"
+    },
+    {
+     "cls": "_5brlnur",
+     "style": "background-color: rgb(255, 255, 255); opacity: 0.2; transform: scale(0.8);"
+    }
+   ],
+   "transitions": [
+    "background-color 0.2s"
+   ]
+  },
+  "data_90": {
+   "texts": [
+    {
+     "fontSize": "32px",
+     "fontWeight": "700",
+     "lineHeight": "41.6px",
+     "letterSpacing": "-0.64px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 1,
+     "samples": [
+      "7,460원"
+     ],
+     "x": 297,
+     "w": 237,
+     "opacity": "1",
+     "role": "subheading"
+    },
+    {
+     "fontSize": "25px",
+     "fontWeight": "700",
+     "lineHeight": "35px",
+     "letterSpacing": "normal",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "center",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 1,
+     "samples": [
+      "결제가 완료됐어요"
+     ],
+     "x": 337,
+     "w": 151,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "24px",
+     "fontWeight": "700",
+     "lineHeight": "33.6px",
+     "letterSpacing": "-0.48px",
+     "color": "rgba(26, 31, 41, 0.89)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 2,
+     "samples": [
+      "최저가는 알아서 찾아주고",
+      "할인 쿠폰・적립도 알아서 척척"
+     ],
+     "x": 848,
+     "w": 232,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "17px",
+     "fontWeight": "600",
+     "lineHeight": "23.8px",
+     "letterSpacing": "-0.17px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 2,
+     "samples": [
+      "1,000원 할인",
+      "2,340원"
+     ],
+     "x": 349,
+     "w": 148,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "600",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre",
+     "tag": "span",
+     "count": 16,
+     "samples": [
+      "토",
+      "스",
+      "에"
+     ],
+     "x": 867,
+     "w": 14,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(114, 119, 128)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "p",
+     "count": 2,
+     "samples": [
+      "가장 저렴한 상품을 제일 먼저 보여줘서 / 수많은 사이트를 오가며 가격 비교하지 않아도 돼요.",
+      "쓸 수 있는 할인 쿠폰은 자동으로 적용되고, / 결제가 끝나면 현금처럼 쓸 수 있는 포인트가 쌓여요."
+     ],
+     "x": 848,
+     "w": 305,
+     "opacity": "1",
+     "role": "body"
+    }
+   ],
+   "cards": [
+    {
+     "w": 277,
+     "h": 296,
+     "radius": "31px",
+     "shadow": "none",
+     "bg": "rgb(242, 244, 247)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "13px 16px",
+     "backdrop": "none",
+     "x": 274,
+     "count": 1,
+     "cls": "_5brlnu0",
+     "text": "7,460원 /  / 토마토 파스타 소스 340g /  / 자동 쿠폰 할인 /  / 1,0"
+    },
+    {
+     "w": 250,
+     "h": 308,
+     "radius": "40px",
+     "shadow": "rgba(3, 31, 63, 0.09) 0px 12px 40px -14px",
+     "bg": "rgb(255, 255, 255)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "12px 12px 24px",
+     "backdrop": "none",
+     "x": 288,
+     "count": 1,
+     "cls": "_1sbmwsm6",
+     "text": "토마토 파스타 소스 340g /  / 내일 도착"
+    },
+    {
+     "w": 230,
+     "h": 230,
+     "radius": "32px",
+     "shadow": "none",
+     "bg": "rgb(255, 255, 255)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "17px 46px",
+     "backdrop": "none",
+     "x": 298,
+     "count": 1,
+     "cls": "_1sbmwsm7",
+     "text": ""
+    },
+    {
+     "w": 170,
+     "h": 202,
+     "radius": "33px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 175,
+     "count": 2,
+     "cls": "_1fdwyhxb _1fdwyhxa",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "name": "seller",
+  "docTop": 20498,
+  "docBottom": 26863,
+  "progressShots": [
+   {
+    "at": 0.1,
+    "scrollY": 21045,
+    "file": "desktop/sec-seller-10.jpg"
+   },
+   {
+    "at": 0.5,
+    "scrollY": 23231,
+    "file": "desktop/sec-seller-50.jpg"
+   },
+   {
+    "at": 0.9,
+    "scrollY": 25417,
+    "file": "desktop/sec-seller-90.jpg"
+   }
+  ],
+  "data": {
+   "selector": "._17p9b8n0",
+   "rect": {
+    "x": 0,
+    "y": 20498,
+    "w": 1440,
+    "h": 6365
+   },
+   "padding": "0px",
+   "background": "rgba(0, 0, 0, 0)",
+   "backgroundImage": "none",
+   "position": "relative",
+   "backgrounds": [
+    {
+     "cls": "",
+     "bg": "rgb(245, 245, 245)",
+     "img": "none",
+     "rect": {
+      "x": 0,
+      "y": 20498,
+      "w": 1440,
+      "h": 6365
+     }
+    },
+    {
+     "cls": "_1w6z8z7a _1w6z8z79",
+     "bg": "rgba(255, 255, 255, 0.2)",
+     "img": "none",
+     "rect": {
+      "x": -179,
+      "y": 23001,
+      "w": 943,
+      "h": 887
+     }
+    },
+    {
+     "cls": "_1w6z8z7c",
+     "bg": "rgba(255, 255, 255, 0.2)",
+     "img": "none",
+     "rect": {
+      "x": -168,
+      "y": 23010,
+      "w": 920,
+      "h": 869
+     }
+    },
+    {
+     "cls": "srcxvq1",
+     "bg": "rgba(255, 255, 255, 0.2)",
+     "img": "none",
+     "rect": {
+      "x": -200,
+      "y": 23257,
+      "w": 983,
+      "h": 915
+     }
+    },
+    {
+     "ancestor": "",
+     "bg": "rgb(245, 245, 245)",
+     "img": "none"
+    }
+   ],
+   "sticky": [
+    {
+     "cls": "_1w6z8z72",
+     "top": "0px",
+     "h": 900,
+     "parentH": 2250,
+     "scrollDistance": 1350
+    },
+    {
+     "cls": "_1wr7bfo2",
+     "top": "141.609px",
+     "h": 617,
+     "parentH": 2299,
+     "scrollDistance": 1682
+    }
+   ],
+   "isPinned": true,
+   "scrollHeight": 6365,
+   "scrollScreens": 7.07,
+   "texts": [
+    {
+     "fontSize": "32px",
+     "fontWeight": "700",
+     "lineHeight": "44.8px",
+     "letterSpacing": "-0.64px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "h2",
+     "count": 2,
+     "samples": [
+      "상품마다 판매 전략이 다르듯 / 광고 노출 전략도 다르게 / Ads",
+      "광고 노출 전략도 다르게"
+     ],
+     "x": 140,
+     "w": 1300,
+     "opacity": "1",
+     "role": "subheading"
+    },
+    {
+     "fontSize": "28px",
+     "fontWeight": "700",
+     "lineHeight": "39.2px",
+     "letterSpacing": "-0.56px",
+     "color": "rgb(51, 56, 64)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "h2",
+     "count": 2,
+     "samples": [
+      "매달 800만명이 방문하는 / 또 하나의 강력한 상권, / 토스쇼핑.",
+      "안정적인 현금 흐름을 위해 / 구매가 확정되면 / 2일 안에 정산해드려요."
+     ],
+     "x": 964,
+     "w": 276,
+     "opacity": "1",
+     "role": "subheading"
+    },
+    {
+     "fontSize": "21.6px",
+     "fontWeight": "300",
+     "lineHeight": "27px",
+     "letterSpacing": "-1.08px",
+     "color": "rgb(51, 51, 51)",
+     "textAlign": "start",
+     "fontFamily": "\"SF Mono\"",
+     "whiteSpace": "normal",
+     "tag": "div",
+     "count": 17,
+     "samples": [
+      "2",
+      ",",
+      "8"
+     ],
+     "x": 334,
+     "w": 12,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "20px",
+     "fontWeight": "400",
+     "lineHeight": "22px",
+     "letterSpacing": "normal",
+     "color": "rgb(51, 56, 64)",
+     "textAlign": "start",
+     "fontFamily": "\"Geist Mono\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 6,
+     "samples": [
+      "₩17,300",
+      "₩4,120",
+      "₩127,200"
+     ],
+     "x": 21,
+     "w": 210,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "18px",
+     "fontWeight": "700",
+     "lineHeight": "26.64px",
+     "letterSpacing": "-0.36px",
+     "color": "rgb(0, 0, 0)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 7,
+     "samples": [
+      "상품 상세 페이지 같은 광고",
+      "앱 쓰고 포인트 받는 광고",
+      "이탈률 낮은 설문 광고"
+     ],
+     "x": 968,
+     "w": 181,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "600",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre",
+     "tag": "span",
+     "count": 16,
+     "samples": [
+      "토",
+      "스",
+      "쇼"
+     ],
+     "x": 983,
+     "w": 14,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(114, 119, 128)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 6,
+     "samples": [
+      "앱 설치를 늘리고 싶다면",
+      "원하는 고객만 모으고 싶다면",
+      "방문자를 늘리고 싶다면"
+     ],
+     "x": 1320,
+     "w": 144,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(78, 83, 92)",
+     "textAlign": "start",
+     "fontFamily": "\"Geist Mono\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 1,
+     "samples": [
+      "Toss Shopping"
+     ],
+     "x": 964,
+     "w": 276,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "14px",
+     "fontWeight": "700",
+     "lineHeight": "18.9px",
+     "letterSpacing": "normal",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "span",
+     "count": 1,
+     "samples": [
+      "토스 AI"
+     ],
+     "x": 290,
+     "w": 41,
+     "opacity": "1",
+     "role": "caption"
+    },
+    {
+     "fontSize": "14px",
+     "fontWeight": "700",
+     "lineHeight": "19.6px",
+     "letterSpacing": "-0.64px",
+     "color": "rgba(26, 31, 41, 0.89)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "span",
+     "count": 1,
+     "samples": [
+      "Ads"
+     ],
+     "x": 434,
+     "w": 44,
+     "opacity": "1",
+     "role": "caption"
+    },
+    {
+     "fontSize": "14px",
+     "fontWeight": "500",
+     "lineHeight": "22.4px",
+     "letterSpacing": "-0.14px",
+     "color": "rgb(114, 119, 128)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 1,
+     "samples": [
+      "자연스러운 구매를 유도하려면"
+     ],
+     "x": 968,
+     "w": 161,
+     "opacity": "1",
+     "role": "caption"
+    },
+    {
+     "fontSize": "13px",
+     "fontWeight": "400",
+     "lineHeight": "20.8px",
+     "letterSpacing": "-0.26px",
+     "color": "rgb(78, 83, 92)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 6,
+     "samples": [
+      "프리미엄 고양이 사료",
+      "토마토 파스타 소스",
+      "블루투스 아이보리 스피커"
+     ],
+     "x": 21,
+     "w": 210,
+     "opacity": "1",
+     "role": "caption"
+    },
+    {
+     "fontSize": "12px",
+     "fontWeight": "400",
+     "lineHeight": "16.8px",
+     "letterSpacing": "-0.12px",
+     "color": "rgb(114, 119, 128)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "span",
+     "count": 18,
+     "samples": [
+      "상품코드",
+      "재고 관리",
+      "노출 상태"
+     ],
+     "x": 21,
+     "w": 144,
+     "opacity": "1",
+     "role": "caption"
+    },
+    {
+     "fontSize": "12px",
+     "fontWeight": "400",
+     "lineHeight": "12px",
+     "letterSpacing": "-0.24px",
+     "color": "rgb(143, 149, 158)",
+     "textAlign": "right",
+     "fontFamily": "\"Geist Mono\"",
+     "whiteSpace": "nowrap",
+     "tag": "span",
+     "count": 12,
+     "samples": [
+      "MWU3KD98",
+      "730/2080개",
+      "DKP972KD0"
+     ],
+     "x": 175,
+     "w": 56,
+     "opacity": "1",
+     "role": "caption"
+    },
+    {
+     "fontSize": "10.8px",
+     "fontWeight": "400",
+     "lineHeight": "12.42px",
+     "letterSpacing": "normal",
+     "color": "rgb(142, 142, 147)",
+     "textAlign": "start",
+     "fontFamily": "-apple-system",
+     "whiteSpace": "normal",
+     "tag": "div",
+     "count": 3,
+     "samples": [
+      "상품노출",
+      "결제완료",
+      "매출"
+     ],
+     "x": 334,
+     "w": 65,
+     "opacity": "1",
+     "role": "caption"
+    },
+    {
+     "fontSize": "10px",
+     "fontWeight": "500",
+     "lineHeight": "10px",
+     "letterSpacing": "-0.2px",
+     "color": "rgb(41, 114, 232)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "span",
+     "count": 4,
+     "samples": [
+      "판매중"
+     ],
+     "x": 188,
+     "w": 43,
+     "opacity": "1",
+     "role": "caption"
+    },
+    {
+     "fontSize": "10px",
+     "fontWeight": "500",
+     "lineHeight": "10px",
+     "letterSpacing": "-0.2px",
+     "color": "rgb(114, 119, 128)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "span",
+     "count": 2,
+     "samples": [
+      "판매 중단"
+     ],
+     "x": 456,
+     "w": 54,
+     "opacity": "1",
+     "role": "caption"
+    },
+    {
+     "fontSize": "9.9px",
+     "fontWeight": "300",
+     "lineHeight": "11.385px",
+     "letterSpacing": "normal",
+     "color": "rgb(142, 142, 147)",
+     "textAlign": "start",
+     "fontFamily": "\"SF Mono\"",
+     "whiteSpace": "nowrap",
+     "tag": "div",
+     "count": 7,
+     "samples": [
+      "10 sold",
+      "19 sold",
+      "14 sold"
+     ],
+     "x": 362,
+     "w": 58,
+     "opacity": "0",
+     "role": "caption"
+    }
+   ],
+   "textColumn": {
+    "left": 21,
+    "right": 3257,
+    "width": 3236
+   },
+   "maxWidths": [
+    "1920px"
+   ],
+   "containerWidths": [
+    1300,
+    943,
+    516,
+    514
+   ],
+   "heading": {
+    "tag": "H2",
+    "text": "매달 800만명이 방문하는 / 또 하나의 강력한 상권, / 토스쇼핑.",
+    "align": "start",
+    "x": 964,
+    "w": 276,
+    "centerOffset": 382,
+    "wordBreak": "keep-all",
+    "whiteSpace": "pre-line"
+   },
+   "alignment": "left",
+   "cards": [
+    {
+     "w": 983,
+     "h": 915,
+     "radius": "20px",
+     "shadow": "rgba(2, 32, 71, 0.05) 0px 7.1px 35.6px 0px",
+     "bg": "rgba(255, 255, 255, 0.2)",
+     "bgImage": "none",
+     "border": "1px solid rgba(7, 25, 76, 0.05)",
+     "padding": "34px 135px",
+     "backdrop": "blur(20px)",
+     "x": -200,
+     "count": 1,
+     "cls": "srcxvq1",
+     "text": ""
+    },
+    {
+     "w": 943,
+     "h": 887,
+     "radius": "9.04264px",
+     "shadow": "rgba(2, 32, 71, 0.05) 0px 6px 30px 0px",
+     "bg": "rgba(255, 255, 255, 0.2)",
+     "bgImage": "none",
+     "border": "1px solid rgb(255, 255, 255)",
+     "padding": "12px 0px",
+     "backdrop": "blur(16px)",
+     "x": -179,
+     "count": 1,
+     "cls": "_1w6z8z7a _1w6z8z79",
+     "text": "블루투스 아이보리 스피커 /  / ₩127,200 /  / 상품코드 / DPKW83LW /"
+    },
+    {
+     "w": 680,
+     "h": 1028,
+     "radius": "32px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": -48,
+     "count": 1,
+     "cls": "_1w6z8z7b",
+     "text": ""
+    },
+    {
+     "w": 439,
+     "h": 439,
+     "radius": "36px",
+     "shadow": "rgba(3, 31, 63, 0.09) 0px 68px 120px 0px",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 240,
+     "count": 1,
+     "cls": "oj035k9",
+     "text": ""
+    },
+    {
+     "w": 438,
+     "h": 438,
+     "radius": "36px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": "3px solid rgb(237, 237, 236)",
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 240,
+     "count": 1,
+     "cls": "oj035kc",
+     "text": ""
+    },
+    {
+     "w": 516,
+     "h": 364,
+     "radius": "40px",
+     "shadow": "rgba(0, 27, 55, 0.1) 0px 24px 60px -30px, rgba(0, 27, 55, 0.1) 0px 28px 120px -12px",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": "1px solid rgba(255, 255, 255, 0.8)",
+     "padding": "0px",
+     "backdrop": "blur(30px)",
+     "x": 300,
+     "count": 1,
+     "cls": "_74gl4o0 srcxvq6",
+     "text": "상품노출 / 2 / , / 8 / 1 / 0 / 결제완료 / 1 / 2 / 4 / 매출 /"
+    },
+    {
+     "w": 332,
+     "h": 467,
+     "radius": "36px",
+     "shadow": "none",
+     "bg": "rgb(255, 255, 255)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 1284,
+     "count": 6,
+     "cls": "_1wr7bfoe",
+     "text": "앱 설치를 늘리고 싶다면 /  / 앱 쓰고 포인트 받는 광고"
+    },
+    {
+     "w": 332,
+     "h": 464,
+     "radius": "36px",
+     "shadow": "none",
+     "bg": "rgb(255, 255, 255)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 932,
+     "count": 1,
+     "cls": "_1wr7bfoe",
+     "text": "자연스러운 구매를 유도하려면 /  / 상품 상세 페이지 같은 광고"
+    },
+    {
+     "w": 252,
+     "h": 369,
+     "radius": "27px",
+     "shadow": "rgba(2, 32, 71, 0.05) 0px 6px 30px 0px",
+     "bg": "rgba(255, 255, 255, 0.4)",
+     "bgImage": "none",
+     "border": "1px solid rgb(255, 255, 255)",
+     "padding": "0px",
+     "backdrop": "blur(16px)",
+     "x": 0,
+     "count": 5,
+     "cls": "_1w6z8z79 _1w6z8z7g",
+     "text": "프리미엄 고양이 사료 /  / ₩17,300 /  / 상품코드 / MWU3KD98 / 재고"
+    },
+    {
+     "w": 210,
+     "h": 218,
+     "radius": "20px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 300,
+     "count": 1,
+     "cls": "_17p9b8n4",
+     "text": ""
+    },
+    {
+     "w": 210,
+     "h": 218,
+     "radius": "39.8902px",
+     "shadow": "rgba(2, 32, 71, 0.05) 0px 28px 120px 0px",
+     "bg": "rgba(255, 255, 255, 0.4)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 195,
+     "count": 1,
+     "cls": "_17p9b8n6",
+     "text": "토스 AI"
+    }
+   ],
+   "buttons": [
+    {
+     "tag": "A",
+     "text": "토스쇼핑 입점하기토스쇼핑 입점하기",
+     "w": 181,
+     "h": 20,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "0px",
+     "padding": "0px",
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "border": null,
+     "transition": "all",
+     "count": 1
+    }
+   ],
+   "media": [
+    {
+     "tag": "img",
+     "w": 680,
+     "h": 1028,
+     "x": -48,
+     "radius": "0px",
+     "objectFit": "contain",
+     "opacity": "1",
+     "transform": "none",
+     "src": "admin-kor.png",
+     "count": 1
+    },
+    {
+     "tag": "img",
+     "w": 711,
+     "h": 845,
+     "x": -64,
+     "radius": "0px",
+     "objectFit": "cover",
+     "opacity": "0",
+     "transform": "none",
+     "src": "admin-kor.png",
+     "count": 1
+    },
+    {
+     "tag": "video",
+     "w": 432,
+     "h": 432,
+     "x": 243,
+     "radius": "0px",
+     "objectFit": "contain",
+     "opacity": "1",
+     "transform": "none",
+     "src": "payout.mp4",
+     "count": 1
+    },
+    {
+     "tag": "img",
+     "w": 308,
+     "h": 347,
+     "x": 944,
+     "radius": "32px",
+     "objectFit": "fill",
+     "opacity": "1",
+     "transform": "none",
+     "src": "ads-v2-01b.png",
+     "count": 7
+    },
+    {
+     "tag": "svg",
+     "w": 210,
+     "h": 218,
+     "x": 300,
+     "radius": "0px",
+     "objectFit": "fill",
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "src": "",
+     "count": 1
+    },
+    {
+     "tag": "img",
+     "w": 210,
+     "h": 218,
+     "x": 195,
+     "radius": "20px",
+     "objectFit": "cover",
+     "opacity": "0",
+     "transform": "matrix(1, 0, 0, 1, -105, -109)",
+     "src": "shopping-product-02-bg.png",
+     "count": 3
+    },
+    {
+     "tag": "img",
+     "w": 213,
+     "h": 182,
+     "x": 992,
+     "radius": "20px",
+     "objectFit": "cover",
+     "opacity": "0",
+     "transform": "matrix(1, 0, 0, 1, -106.484, -91.0469)",
+     "src": "shopping-product-02-bg.png",
+     "count": 2
+    },
+    {
+     "tag": "img",
+     "w": 194,
+     "h": 194,
+     "x": 29,
+     "radius": "0px",
+     "objectFit": "contain",
+     "opacity": "1",
+     "transform": "none",
+     "src": "shopping-product-01.png",
+     "count": 3
+    }
+   ],
+   "layouts": [
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "324px",
+     "w": 1440,
+     "x": 0,
+     "children": 4,
+     "cls": "_17p9b8n2",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "row",
+     "gap": "27px",
+     "w": 1440,
+     "x": 0,
+     "children": 6,
+     "cls": "_1w6z8z76",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "24px",
+     "w": 476,
+     "x": 964,
+     "children": 2,
+     "cls": "srcxvq9",
+     "justify": "center",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "24px",
+     "w": 476,
+     "x": 964,
+     "children": 2,
+     "cls": "oj035k2",
+     "justify": "center",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "row",
+     "gap": "6px",
+     "w": 1300,
+     "x": 140,
+     "children": 2,
+     "cls": "_1wr7bfoa",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "row",
+     "gap": "20px",
+     "w": 1300,
+     "x": 932,
+     "children": 7,
+     "cls": "_1wr7bfoc",
+     "justify": "normal",
+     "align": "center"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "8px",
+     "w": 332,
+     "x": 932,
+     "children": 2,
+     "cls": "_1wr7bfoe",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "8px",
+     "w": 332,
+     "x": 1284,
+     "children": 2,
+     "cls": "_1wr7bfoe",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "8px",
+     "w": 332,
+     "x": 1636,
+     "children": 2,
+     "cls": "_1wr7bfoe",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "8px",
+     "w": 332,
+     "x": 1988,
+     "children": 2,
+     "cls": "_1wr7bfoe",
+     "justify": "normal",
+     "align": "normal"
+    }
+   ],
+   "inlineAnimated": [
+    {
+     "cls": "_17p9b8n4",
+     "style": "visibility: visible; position: absolute; transform: translate3d(300px, 1708.47px, 0px) scale(1); opacity: 1; width: 210px; height: 217.609px; z-index: 10;"
+    },
+    {
+     "cls": "[object SVGAnimatedString]",
+     "style": "width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px);"
+    },
+    {
+     "cls": "_17p9b8n6",
+     "style": "transform: translate3d(195px, 2502px, 0px) scale(1, 1); width: 210px; height: 218px; opacity: 1; visibility: visible; background-color: rgba(255, 255, 255, 0.4)"
+    },
+    {
+     "cls": "_17p9b8n9",
+     "style": "opacity: 0; border-radius: var(--_17p9b8n8) var(--_17p9b8n8) calc(var(--_17p9b8n8) * 1) calc(var(--_17p9b8n8) * 1);"
+    },
+    {
+     "cls": "_17p9b8na",
+     "style": "opacity: 0;"
+    },
+    {
+     "cls": "_17p9b8nc",
+     "style": "opacity: 0; transform: translate3d(-50%, -10px, 0px);"
+    }
+   ],
+   "transitions": [
+    "0.3s",
+    "opacity 0.3s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), bottom 0.8s cubic-bezier(0.45, 0.05, 0.55, 0.95)",
+    "width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)",
+    "height 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.48s, background-color 0.3s 0.48s, opacity 0.4s 0.48s",
+    "height 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.485s, background-color 0.3s 0.485s, opacity 0.4s 0.485s",
+    "height 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.49s, background-color 0.3s 0.49s, opacity 0.4s 0.49s",
+    "height 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.495s, background-color 0.3s 0.495s, opacity 0.4s 0.495s",
+    "height 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s, background-color 0.3s 0.5s, opacity 0.4s 0.5s",
+    "height 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.505s, background-color 0.3s 0.505s, opacity 0.4s 0.505s",
+    "height 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1), background-color 0.3s, opacity 0.4s"
+   ]
+  },
+  "data_90": {
+   "texts": [
+    {
+     "fontSize": "32px",
+     "fontWeight": "700",
+     "lineHeight": "44.8px",
+     "letterSpacing": "-0.64px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "h2",
+     "count": 2,
+     "samples": [
+      "상품마다 판매 전략이 다르듯 / 광고 노출 전략도 다르게 / Ads",
+      "광고 노출 전략도 다르게"
+     ],
+     "x": 140,
+     "w": 1300,
+     "opacity": "1",
+     "role": "subheading"
+    },
+    {
+     "fontSize": "28px",
+     "fontWeight": "700",
+     "lineHeight": "39.2px",
+     "letterSpacing": "-0.56px",
+     "color": "rgb(51, 56, 64)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "h2",
+     "count": 2,
+     "samples": [
+      "매달 800만명이 방문하는 / 또 하나의 강력한 상권, / 토스쇼핑.",
+      "안정적인 현금 흐름을 위해 / 구매가 확정되면 / 2일 안에 정산해드려요."
+     ],
+     "x": 964,
+     "w": 276,
+     "opacity": "1",
+     "role": "subheading"
+    },
+    {
+     "fontSize": "21.6px",
+     "fontWeight": "300",
+     "lineHeight": "27px",
+     "letterSpacing": "-1.08px",
+     "color": "rgb(51, 51, 51)",
+     "textAlign": "start",
+     "fontFamily": "\"SF Mono\"",
+     "whiteSpace": "normal",
+     "tag": "div",
+     "count": 17,
+     "samples": [
+      "2",
+      ",",
+      "8"
+     ],
+     "x": 334,
+     "w": 12,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "20px",
+     "fontWeight": "400",
+     "lineHeight": "22px",
+     "letterSpacing": "normal",
+     "color": "rgb(51, 56, 64)",
+     "textAlign": "start",
+     "fontFamily": "\"Geist Mono\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 5,
+     "samples": [
+      "₩17,300",
+      "₩4,120",
+      "₩25,000"
+     ],
+     "x": 21,
+     "w": 210,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "18px",
+     "fontWeight": "700",
+     "lineHeight": "26.64px",
+     "letterSpacing": "-0.36px",
+     "color": "rgb(0, 0, 0)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 7,
+     "samples": [
+      "상품 상세 페이지 같은 광고",
+      "앱 쓰고 포인트 받는 광고",
+      "이탈률 낮은 설문 광고"
+     ],
+     "x": -483,
+     "w": 181,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "600",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre",
+     "tag": "span",
+     "count": 16,
+     "samples": [
+      "토",
+      "스",
+      "쇼"
+     ],
+     "x": 983,
+     "w": 14,
+     "opacity": "1",
+     "role": "body"
+    }
+   ],
+   "cards": [
+    {
+     "w": 983,
+     "h": 915,
+     "radius": "20px",
+     "shadow": "rgba(2, 32, 71, 0.05) 0px 7.1px 35.6px 0px",
+     "bg": "rgba(255, 255, 255, 0.2)",
+     "bgImage": "none",
+     "border": "1px solid rgba(7, 25, 76, 0.05)",
+     "padding": "34px 135px",
+     "backdrop": "blur(20px)",
+     "x": -200,
+     "count": 1,
+     "cls": "srcxvq1",
+     "text": ""
+    },
+    {
+     "w": 439,
+     "h": 439,
+     "radius": "36px",
+     "shadow": "rgba(3, 31, 63, 0.09) 0px 68px 120px 0px",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 240,
+     "count": 1,
+     "cls": "oj035k9",
+     "text": ""
+    },
+    {
+     "w": 438,
+     "h": 438,
+     "radius": "36px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": "3px solid rgb(237, 237, 236)",
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 240,
+     "count": 1,
+     "cls": "oj035kc",
+     "text": ""
+    },
+    {
+     "w": 516,
+     "h": 364,
+     "radius": "40px",
+     "shadow": "rgba(0, 27, 55, 0.1) 0px 24px 60px -30px, rgba(0, 27, 55, 0.1) 0px 28px 120px -12px",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": "1px solid rgba(255, 255, 255, 0.8)",
+     "padding": "0px",
+     "backdrop": "blur(30px)",
+     "x": 300,
+     "count": 1,
+     "cls": "_74gl4o0 srcxvq6",
+     "text": "상품노출 / 2 / , / 8 / 1 / 0 / 결제완료 / 1 / 2 / 4 / 매출 /"
+    }
+   ],
+   "heading": {
+    "tag": "H2",
+    "text": "매달 800만명이 방문하는 / 또 하나의 강력한 상권, / 토스쇼핑.",
+    "align": "start",
+    "x": 964,
+    "w": 276,
+    "centerOffset": 382,
+    "wordBreak": "keep-all",
+    "whiteSpace": "pre-line"
+   }
+  }
+ },
+ {
+  "name": "ads",
+  "docTop": 26953,
+  "docBottom": 28275,
+  "progressShots": [
+   {
+    "at": 0.5,
+    "scrollY": 27164,
+    "file": "desktop/sec-ads-50.jpg"
+   }
+  ],
+  "data": {
+   "selector": ".nsaeak0",
+   "rect": {
+    "x": 0,
+    "y": 26953,
+    "w": 1440,
+    "h": 1322
+   },
+   "padding": "0px",
+   "background": "rgba(0, 0, 0, 0)",
+   "backgroundImage": "none",
+   "position": "relative",
+   "backgrounds": [
+    {
+     "cls": "",
+     "bg": "rgb(243, 243, 243)",
+     "img": "none",
+     "rect": {
+      "x": 0,
+      "y": 27079,
+      "w": 1440,
+      "h": 893
+     }
+    },
+    {
+     "ancestor": "_1gz69il1",
+     "bg": "rgb(243, 243, 243)",
+     "img": "none"
+    }
+   ],
+   "sticky": [],
+   "isPinned": false,
+   "scrollHeight": 1322,
+   "scrollScreens": 1.47,
+   "texts": [
+    {
+     "fontSize": "48px",
+     "fontWeight": "700",
+     "lineHeight": "61.44px",
+     "letterSpacing": "-0.96px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "center",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "h2",
+     "count": 2,
+     "samples": [
+      "토스의 3,000만 고객이 / 내 고객이 될 때까지"
+     ],
+     "x": 128,
+     "w": 1184,
+     "opacity": "1",
+     "role": "heading"
+    },
+    {
+     "fontSize": "32px",
+     "fontWeight": "700",
+     "lineHeight": "44.8px",
+     "letterSpacing": "-0.64px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "h3",
+     "count": 1,
+     "samples": [
+      "우리 상품을 좋아할 고객만 찾아서 / 비용은 최소화・효과는 극대화"
+     ],
+     "x": 128,
+     "w": 580,
+     "opacity": "1",
+     "role": "subheading"
+    },
+    {
+     "fontSize": "20px",
+     "fontWeight": "600",
+     "lineHeight": "29.6px",
+     "letterSpacing": "-0.4px",
+     "color": "rgb(25, 31, 40)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "h4",
+     "count": 3,
+     "samples": [
+      "이동/생활 데이터",
+      "금융 데이터",
+      "소비 데이터"
+     ],
+     "x": 757,
+     "w": 160,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "600",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre",
+     "tag": "span",
+     "count": 16,
+     "samples": [
+      "토",
+      "스",
+      "에"
+     ],
+     "x": 147,
+     "w": 14,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(114, 119, 128)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 3,
+     "samples": [
+      "반려동물 보유, 여행 관심도, 시간별 소비 집중도 등",
+      "보유 계좌, 대출 여부, 보험 가입 여부, 투자 성향 등",
+      "특정 브랜드 선호도, 멤버십 구독 여부, 카드 사용 패턴 등"
+     ],
+     "x": 757,
+     "w": 160,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(78, 83, 92)",
+     "textAlign": "center",
+     "fontFamily": "\"Geist Mono\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 1,
+     "samples": [
+      "Toss Ads"
+     ],
+     "x": 128,
+     "w": 1184,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(78, 83, 92)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "p",
+     "count": 1,
+     "samples": [
+      "토스애즈는 고객이 동의한 데이터로 브랜드의 잠재 고객을 찾아내요. / 평소 어디에 돈을 쓰는지 보면 다음엔 뭘 살지도 예상할 "
+     ],
+     "x": 128,
+     "w": 580,
+     "opacity": "1",
+     "role": "body"
+    }
+   ],
+   "textColumn": {
+    "left": 128,
+    "right": 1312,
+    "width": 1184
+   },
+   "maxWidths": [
+    "732px"
+   ],
+   "containerWidths": [
+    1184,
+    580
+   ],
+   "heading": {
+    "tag": "H2",
+    "text": "토스의 3,000만 고객이 / 내 고객이 될 때까지",
+    "align": "center",
+    "x": 128,
+    "w": 1184,
+    "centerOffset": 0,
+    "wordBreak": "keep-all",
+    "whiteSpace": "pre-line"
+   },
+   "alignment": "center",
+   "cards": [],
+   "buttons": [
+    {
+     "tag": "A",
+     "text": "토스에서 광고하기토스에서 광고하기",
+     "w": 580,
+     "h": 48,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "0px",
+     "padding": "0px",
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "border": null,
+     "transition": "all",
+     "count": 1
+    }
+   ],
+   "media": [
+    {
+     "tag": "canvas",
+     "w": 1440,
+     "h": 893,
+     "x": 0,
+     "radius": "0px",
+     "objectFit": "fill",
+     "opacity": "1",
+     "transform": "none",
+     "src": "",
+     "count": 1
+    }
+   ],
+   "layouts": [
+    {
+     "display": "flex",
+     "cols": "row",
+     "gap": "24px",
+     "w": 1440,
+     "x": 0,
+     "children": 2,
+     "cls": "nsaeak6",
+     "justify": "normal",
+     "align": "flow-start"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "64px",
+     "w": 580,
+     "x": 128,
+     "children": 2,
+     "cls": "nsaeak7",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "24px",
+     "w": 580,
+     "x": 128,
+     "children": 2,
+     "cls": "nsaeak8",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "row",
+     "gap": "12px",
+     "w": 580,
+     "x": 732,
+     "children": 3,
+     "cls": "nsaeake",
+     "justify": "normal",
+     "align": "flow-start"
+    }
+   ],
+   "inlineAnimated": [
+    {
+     "cls": "nsaeak4 title-line",
+     "style": "opacity: 1; transform: translateY(0px); filter: blur(0px);"
+    },
+    {
+     "cls": "nsaeak4 title-line",
+     "style": "opacity: 1; transform: translateY(0px); filter: blur(0px);"
+    },
+    {
+     "cls": "nsaeak9 _5jkbx04 content-headi",
+     "style": "opacity: 1; transform: translateY(0px); filter: blur(0px);"
+    },
+    {
+     "cls": "nsaeaka _5jkbx0d content-body",
+     "style": "opacity: 1; transform: translateY(0px); filter: blur(0px);"
+    },
+    {
+     "cls": "_1ct9ihb0 _1ct9ihb1 nsaeakb ar",
+     "style": "opacity: 1; transform: translateY(0px);"
+    },
+    {
+     "cls": "_1ct9ihb8",
+     "style": "opacity: 1; filter: blur(0px); transform: none;"
+    }
+   ],
+   "transitions": [
+    "background-color 0.2s"
+   ]
+  }
+ },
+ {
+  "name": "payments",
+  "docTop": 28395,
+  "docBottom": 30976,
+  "progressShots": [
+   {
+    "at": 0.1,
+    "scrollY": 28563,
+    "file": "desktop/sec-payments-10.jpg"
+   },
+   {
+    "at": 0.5,
+    "scrollY": 29236,
+    "file": "desktop/sec-payments-50.jpg"
+   },
+   {
+    "at": 0.9,
+    "scrollY": 29908,
+    "file": "desktop/sec-payments-90.jpg"
+   }
+  ],
+  "data": {
+   "selector": ".dlzx4p0",
+   "rect": {
+    "x": 0,
+    "y": 28395,
+    "w": 1440,
+    "h": 2581
+   },
+   "padding": "0px",
+   "background": "rgba(0, 0, 0, 0)",
+   "backgroundImage": "none",
+   "position": "relative",
+   "backgrounds": [
+    {
+     "ancestor": "_1gz69il1",
+     "bg": "rgb(243, 243, 243)",
+     "img": "none"
+    }
+   ],
+   "sticky": [
+    {
+     "cls": "dlzx4p2",
+     "top": "0px",
+     "h": 900,
+     "parentH": 2581,
+     "scrollDistance": 1681
+    }
+   ],
+   "isPinned": true,
+   "scrollHeight": 2581,
+   "scrollScreens": 2.87,
+   "texts": [
+    {
+     "fontSize": "48px",
+     "fontWeight": "700",
+     "lineHeight": "61.44px",
+     "letterSpacing": "-0.96px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "left",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "h2",
+     "count": 6,
+     "samples": [
+      "함께 매출을 만드는 / 든든한 비즈니스 파트너로서"
+     ],
+     "x": 128,
+     "w": 1184,
+     "opacity": "1",
+     "role": "heading"
+    },
+    {
+     "fontSize": "20px",
+     "fontWeight": "700",
+     "lineHeight": "29.6px",
+     "letterSpacing": "-0.4px",
+     "color": "rgb(0, 0, 0)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "span",
+     "count": 2,
+     "samples": [
+      "직접 개발할 필요 없이, / 5분 만에 만드는 결제 화면",
+      "카드보다 수수료 낮은, / 매출에 도움되는 결제 방식"
+     ],
+     "x": 108,
+     "w": 571,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "600",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre",
+     "tag": "span",
+     "count": 10,
+     "samples": [
+      "자",
+      "세",
+      "히"
+     ],
+     "x": 127,
+     "w": 14,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(107, 118, 132)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "span",
+     "count": 2,
+     "samples": [
+      "결제 화면 구성을 사장님이 원하는 대로 커스텀 할 수 있어요. / 개발자의 도움 없이 노코드로 운영할 수 있어서 비용이 절감되",
+      "카드결제의 간편함과 계좌이체의 낮은 수수료를 합친 '퀵계좌이체'. / 한 번만 계좌를 등록하면 이후엔 비밀번호만 눌러도 결제돼"
+     ],
+     "x": 108,
+     "w": 571,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(78, 83, 92)",
+     "textAlign": "left",
+     "fontFamily": "\"Geist Mono\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 1,
+     "samples": [
+      "Toss payments"
+     ],
+     "x": 128,
+     "w": 1184,
+     "opacity": "1",
+     "role": "body"
+    }
+   ],
+   "textColumn": {
+    "left": 128,
+    "right": 1312,
+    "width": 1184
+   },
+   "maxWidths": [],
+   "containerWidths": [
+    1184,
+    679,
+    571,
+    505
+   ],
+   "heading": {
+    "tag": "H2",
+    "text": "함께 매출을 만드는 / 든든한 비즈니스 파트너로서",
+    "align": "left",
+    "x": 128,
+    "w": 1184,
+    "centerOffset": 0,
+    "wordBreak": "keep-all",
+    "whiteSpace": "pre-line"
+   },
+   "alignment": "center",
+   "cards": [
+    {
+     "w": 1000,
+     "h": 650,
+     "radius": "32px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 520,
+     "count": 3,
+     "cls": "dlzx4ph",
+     "text": ""
+    }
+   ],
+   "buttons": [
+    {
+     "tag": "A",
+     "text": "자세히 보기자세히 보기",
+     "w": 141,
+     "h": 20,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "0px",
+     "padding": "0px",
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "border": null,
+     "transition": "all",
+     "count": 1
+    }
+   ],
+   "media": [
+    {
+     "tag": "video",
+     "w": 1000,
+     "h": 650,
+     "x": 520,
+     "radius": "32px",
+     "objectFit": "contain",
+     "opacity": "0",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "src": "payments-intro-kr.mp4",
+     "count": 3
+    }
+   ],
+   "layouts": [
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "12px",
+     "w": 571,
+     "x": 108,
+     "children": 2,
+     "cls": "_1rwg6wi0",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "12px",
+     "w": 571,
+     "x": 108,
+     "children": 3,
+     "cls": "_1rwg6wi0",
+     "justify": "normal",
+     "align": "normal"
+    }
+   ],
+   "inlineAnimated": [
+    {
+     "cls": "dlzx4ph",
+     "style": "transform: translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1); opacity: 0;"
+    },
+    {
+     "cls": "dlzx4ph dlzx4pi",
+     "style": "opacity: 1;"
+    },
+    {
+     "cls": "dlzx4ph dlzx4pj",
+     "style": "opacity: 0;"
+    },
+    {
+     "cls": "dlzx4p7",
+     "style": "opacity: 1; transform: translateY(0px); filter: blur(0px);"
+    },
+    {
+     "cls": "dlzx4p7",
+     "style": "opacity: 1; transform: translateY(0px); filter: blur(0px);"
+    },
+    {
+     "cls": "dlzx4p7",
+     "style": "opacity: 1; transform: translateY(0px); filter: blur(0px);"
+    }
+   ],
+   "transitions": [
+    "background-color 0.2s"
+   ]
+  },
+  "data_90": {
+   "texts": [
+    {
+     "fontSize": "48px",
+     "fontWeight": "700",
+     "lineHeight": "61.44px",
+     "letterSpacing": "-0.96px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "left",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "h2",
+     "count": 6,
+     "samples": [
+      "함께 매출을 만드는 / 든든한 비즈니스 파트너로서"
+     ],
+     "x": 128,
+     "w": 1184,
+     "opacity": "1",
+     "role": "heading"
+    },
+    {
+     "fontSize": "20px",
+     "fontWeight": "700",
+     "lineHeight": "29.6px",
+     "letterSpacing": "-0.4px",
+     "color": "rgb(0, 0, 0)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "span",
+     "count": 2,
+     "samples": [
+      "직접 개발할 필요 없이, / 5분 만에 만드는 결제 화면",
+      "카드보다 수수료 낮은, / 매출에 도움되는 결제 방식"
+     ],
+     "x": 108,
+     "w": 571,
+     "opacity": "1",
+     "role": "title"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "600",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre",
+     "tag": "span",
+     "count": 10,
+     "samples": [
+      "자",
+      "세",
+      "히"
+     ],
+     "x": 127,
+     "w": 14,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(107, 118, 132)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-line",
+     "tag": "span",
+     "count": 2,
+     "samples": [
+      "결제 화면 구성을 사장님이 원하는 대로 커스텀 할 수 있어요. / 개발자의 도움 없이 노코드로 운영할 수 있어서 비용이 절감되",
+      "카드결제의 간편함과 계좌이체의 낮은 수수료를 합친 '퀵계좌이체'. / 한 번만 계좌를 등록하면 이후엔 비밀번호만 눌러도 결제돼"
+     ],
+     "x": 108,
+     "w": 571,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(78, 83, 92)",
+     "textAlign": "left",
+     "fontFamily": "\"Geist Mono\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 1,
+     "samples": [
+      "Toss payments"
+     ],
+     "x": 128,
+     "w": 1184,
+     "opacity": "1",
+     "role": "body"
+    }
+   ],
+   "cards": [
+    {
+     "w": 1000,
+     "h": 650,
+     "radius": "32px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 520,
+     "count": 3,
+     "cls": "dlzx4ph",
+     "text": ""
+    }
+   ],
+   "heading": {
+    "tag": "H2",
+    "text": "함께 매출을 만드는 / 든든한 비즈니스 파트너로서",
+    "align": "left",
+    "x": 128,
+    "w": 1184,
+    "centerOffset": 0,
+    "wordBreak": "keep-all",
+    "whiteSpace": "pre-line"
+   }
+  }
+ },
+ {
+  "name": "offline-intro",
+  "docTop": 30976,
+  "docBottom": 33876,
+  "progressShots": [
+   {
+    "at": 0.1,
+    "scrollY": 31176,
+    "file": "desktop/sec-offline-intro-10.jpg"
+   },
+   {
+    "at": 0.5,
+    "scrollY": 31976,
+    "file": "desktop/sec-offline-intro-50.jpg"
+   },
+   {
+    "at": 0.9,
+    "scrollY": 32776,
+    "file": "desktop/sec-offline-intro-90.jpg"
+   }
+  ],
+  "data": {
+   "selector": "._67wbg90",
+   "rect": {
+    "x": 0,
+    "y": 30976,
+    "w": 1440,
+    "h": 2900
+   },
+   "padding": "0px",
+   "background": "rgb(255, 255, 255)",
+   "backgroundImage": "none",
+   "position": "relative",
+   "backgrounds": [
+    {
+     "cls": "_67wbg90",
+     "bg": "rgb(255, 255, 255)",
+     "img": "none",
+     "rect": {
+      "x": 0,
+      "y": 30976,
+      "w": 1440,
+      "h": 2900
+     }
+    },
+    {
+     "cls": "_67wbg97",
+     "bg": "rgb(255, 255, 255)",
+     "img": "none",
+     "rect": {
+      "x": 0,
+      "y": 31976,
+      "w": 1440,
+      "h": 900
+     }
+    },
+    {
+     "cls": "_67wbg99",
+     "bg": "rgba(0, 0, 0, 0)",
+     "img": "radial-gradient(90.25% 83.4% at 26.15% 33.33%, rgba(42, 52, 217, 0.95) 0px, rgba(102, 182, 229, 0.8) 52%, rgba(102, 182, 229, 0) 100%)",
+     "rect": {
+      "x": -288,
+      "y": 31796,
+      "w": 2016,
+      "h": 1260
+     }
+    }
+   ],
+   "sticky": [
+    {
+     "cls": "_67wbg91",
+     "top": "0px",
+     "h": 900,
+     "parentH": 2900,
+     "scrollDistance": 2000
+    }
+   ],
+   "isPinned": true,
+   "scrollHeight": 2900,
+   "scrollScreens": 3.22,
+   "texts": [
+    {
+     "fontSize": "48px",
+     "fontWeight": "700",
+     "lineHeight": "61.44px",
+     "letterSpacing": "-0.96px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "right",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "h2",
+     "count": 1,
+     "samples": [
+      "온오프라인"
+     ],
+     "x": 378,
+     "w": 203,
+     "opacity": "1",
+     "role": "heading"
+    },
+    {
+     "fontSize": "48px",
+     "fontWeight": "700",
+     "lineHeight": "61.44px",
+     "letterSpacing": "-0.96px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "left",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "h2",
+     "count": 1,
+     "samples": [
+      "경계 없이"
+     ],
+     "x": 860,
+     "w": 171,
+     "opacity": "1",
+     "role": "heading"
+    }
+   ],
+   "textColumn": {
+    "left": 378,
+    "right": 1031,
+    "width": 653
+   },
+   "maxWidths": [],
+   "containerWidths": [],
+   "heading": {
+    "tag": "H2",
+    "text": "온오프라인",
+    "align": "right",
+    "x": 378,
+    "w": 203,
+    "centerOffset": -241,
+    "wordBreak": "keep-all",
+    "whiteSpace": "nowrap"
+   },
+   "alignment": "left",
+   "cards": [],
+   "buttons": [],
+   "media": [],
+   "layouts": [],
+   "inlineAnimated": [
+    {
+     "cls": "_67wbg93",
+     "style": "transform: translate3d(-139.533px, calc(-50% + 0px), 0px); opacity: 1; visibility: visible; filter: blur(0px);"
+    },
+    {
+     "cls": "_67wbg94",
+     "style": "transform: translate3d(139.533px, calc(-50% + 0px), 0px); opacity: 1; visibility: visible; filter: blur(0px);"
+    },
+    {
+     "cls": "_67wbg98",
+     "style": "opacity: 1;"
+    }
+   ],
+   "transitions": []
+  },
+  "data_90": {
+   "texts": [
+    {
+     "fontSize": "48px",
+     "fontWeight": "700",
+     "lineHeight": "61.44px",
+     "letterSpacing": "-0.96px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "right",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "h2",
+     "count": 1,
+     "samples": [
+      "온오프라인"
+     ],
+     "x": -190,
+     "w": 203,
+     "opacity": "0.00462963",
+     "role": "heading"
+    },
+    {
+     "fontSize": "48px",
+     "fontWeight": "700",
+     "lineHeight": "61.44px",
+     "letterSpacing": "-0.96px",
+     "color": "rgb(28, 31, 37)",
+     "textAlign": "left",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "nowrap",
+     "tag": "h2",
+     "count": 1,
+     "samples": [
+      "경계 없이"
+     ],
+     "x": 1427,
+     "w": 171,
+     "opacity": "0.00462963",
+     "role": "heading"
+    }
+   ],
+   "cards": [],
+   "heading": {
+    "tag": "H2",
+    "text": "온오프라인",
+    "align": "right",
+    "x": -190,
+    "w": 203,
+    "centerOffset": -808,
+    "wordBreak": "keep-all",
+    "whiteSpace": "nowrap"
+   }
+  }
+ },
+ {
+  "name": "facepay",
+  "docTop": 32976,
+  "docBottom": 42276,
+  "progressShots": [
+   {
+    "at": 0.1,
+    "scrollY": 33816,
+    "file": "desktop/sec-facepay-10.jpg"
+   },
+   {
+    "at": 0.5,
+    "scrollY": 37176,
+    "file": "desktop/sec-facepay-50.jpg"
+   },
+   {
+    "at": 0.9,
+    "scrollY": 40536,
+    "file": "desktop/sec-facepay-90.jpg"
+   }
+  ],
+  "data": {
+   "selector": "._8w2pwz0",
+   "rect": {
+    "x": 0,
+    "y": 32976,
+    "w": 1440,
+    "h": 9300
+   },
+   "padding": "0px",
+   "background": "rgb(0, 0, 0)",
+   "backgroundImage": "none",
+   "position": "relative",
+   "backgrounds": [
+    {
+     "cls": "_8w2pwz0",
+     "bg": "rgb(0, 0, 0)",
+     "img": "none",
+     "rect": {
+      "x": 0,
+      "y": 32976,
+      "w": 1440,
+      "h": 9300
+     }
+    },
+    {
+     "cls": "_8w2pwz1",
+     "bg": "rgb(255, 255, 255)",
+     "img": "none",
+     "rect": {
+      "x": 0,
+      "y": 37176,
+      "w": 1440,
+      "h": 900
+     }
+    },
+    {
+     "cls": "_8w2pwz3",
+     "bg": "rgb(0, 0, 0)",
+     "img": "none",
+     "rect": {
+      "x": 0,
+      "y": 37176,
+      "w": 1440,
+      "h": 900
+     }
+    }
+   ],
+   "sticky": [
+    {
+     "cls": "_8w2pwz1",
+     "top": "0px",
+     "h": 900,
+     "parentH": 9300,
+     "scrollDistance": 8400
+    },
+    {
+     "cls": "_8w2pwz3",
+     "top": "0px",
+     "h": 900,
+     "parentH": 9300,
+     "scrollDistance": 8400
+    }
+   ],
+   "isPinned": true,
+   "scrollHeight": 9300,
+   "scrollScreens": 10.33,
+   "texts": [
+    {
+     "fontSize": "32px",
+     "fontWeight": "700",
+     "lineHeight": "44.8px",
+     "letterSpacing": "-0.64px",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre",
+     "tag": "p",
+     "count": 5,
+     "samples": [
+      "어떤 공간에도 / 어울리는 디자인",
+      "고객이 알아서 / 스스로 주문하는 매장",
+      "단골 만들어주는 / 고객 관리 시스템"
+     ],
+     "x": 128,
+     "w": 195,
+     "opacity": "0",
+     "role": "subheading"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "600",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre",
+     "tag": "span",
+     "count": 50,
+     "samples": [
+      "자",
+      "세",
+      "히"
+     ],
+     "x": 147,
+     "w": 14,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgba(255, 255, 255, 0.75)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre",
+     "tag": "p",
+     "count": 5,
+     "samples": [
+      "어떤 계산대 위에 놓아도 / 매장 분위기를 해치지 않아요.",
+      "메뉴 주문부터 결제까지 / 휴대폰 조작하듯 쉽게 할 수 있어요.",
+      "포인트・쿠폰・스탬프 적립 등 / 다양한 템플릿을 무료로 제공해요."
+     ],
+     "x": 128,
+     "w": 195,
+     "opacity": "0",
+     "role": "body"
+    },
+    {
+     "fontSize": "14px",
+     "fontWeight": "500",
+     "lineHeight": "22.4px",
+     "letterSpacing": "-0.14px",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "span",
+     "count": 5,
+     "samples": [
+      "결제 단말기",
+      "포스",
+      "페이스페이"
+     ],
+     "x": 141,
+     "w": 63,
+     "opacity": "1",
+     "role": "caption"
+    }
+   ],
+   "textColumn": {
+    "left": 128,
+    "right": 465,
+    "width": 337
+   },
+   "maxWidths": [
+    "1440px"
+   ],
+   "containerWidths": [],
+   "cards": [],
+   "buttons": [
+    {
+     "tag": "A",
+     "text": "자세히 보기자세히 보기",
+     "w": 141,
+     "h": 20,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "0px",
+     "padding": "0px",
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "border": null,
+     "transition": "all",
+     "count": 5
+    }
+   ],
+   "media": [
+    {
+     "tag": "canvas",
+     "w": 1440,
+     "h": 900,
+     "x": 0,
+     "radius": "0px",
+     "objectFit": "fill",
+     "opacity": "1",
+     "transform": "none",
+     "src": "",
+     "count": 1
+    }
+   ],
+   "layouts": [
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "64px",
+     "w": 337,
+     "x": 128,
+     "children": 2,
+     "cls": "_8w2pwz6",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "40px",
+     "w": 337,
+     "x": 128,
+     "children": 2,
+     "cls": "_8w2pwze",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "24px",
+     "w": 337,
+     "x": 128,
+     "children": 2,
+     "cls": "_8w2pwzh",
+     "justify": "normal",
+     "align": "normal"
+    }
+   ],
+   "inlineAnimated": [
+    {
+     "cls": "_8w2pwz3",
+     "style": "transform: scale(1); border-radius: 0px;"
+    },
+    {
+     "cls": "_8w2pwz4",
+     "style": "opacity: 1;"
+    },
+    {
+     "cls": "_8w2pwz7",
+     "style": "opacity: 0; transform: translateY(40px);"
+    },
+    {
+     "cls": "_8w2pwzc _5jkbx04",
+     "style": "opacity: 0; transform: translateY(40px);"
+    },
+    {
+     "cls": "_8w2pwzd _5jkbx0d",
+     "style": "opacity: 0; transform: translateY(40px);"
+    },
+    {
+     "cls": "",
+     "style": "opacity: 0; transform: translateY(40px);"
+    }
+   ],
+   "transitions": [
+    "background-color 0.2s"
+   ]
+  },
+  "data_90": {
+   "texts": [
+    {
+     "fontSize": "32px",
+     "fontWeight": "700",
+     "lineHeight": "44.8px",
+     "letterSpacing": "-0.64px",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre",
+     "tag": "p",
+     "count": 5,
+     "samples": [
+      "어떤 공간에도 / 어울리는 디자인",
+      "고객이 알아서 / 스스로 주문하는 매장",
+      "단골 만들어주는 / 고객 관리 시스템"
+     ],
+     "x": 128,
+     "w": 195,
+     "opacity": "0",
+     "role": "subheading"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "600",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre",
+     "tag": "span",
+     "count": 50,
+     "samples": [
+      "자",
+      "세",
+      "히"
+     ],
+     "x": 147,
+     "w": 14,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgba(255, 255, 255, 0.75)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre",
+     "tag": "p",
+     "count": 5,
+     "samples": [
+      "어떤 계산대 위에 놓아도 / 매장 분위기를 해치지 않아요.",
+      "메뉴 주문부터 결제까지 / 휴대폰 조작하듯 쉽게 할 수 있어요.",
+      "포인트・쿠폰・스탬프 적립 등 / 다양한 템플릿을 무료로 제공해요."
+     ],
+     "x": 128,
+     "w": 195,
+     "opacity": "0",
+     "role": "body"
+    },
+    {
+     "fontSize": "14px",
+     "fontWeight": "500",
+     "lineHeight": "22.4px",
+     "letterSpacing": "-0.14px",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "span",
+     "count": 5,
+     "samples": [
+      "결제 단말기",
+      "포스",
+      "페이스페이"
+     ],
+     "x": 141,
+     "w": 63,
+     "opacity": "1",
+     "role": "caption"
+    }
+   ],
+   "cards": []
+  }
+ },
+ {
+  "name": "daily",
+  "docTop": 42276,
+  "docBottom": 47676,
+  "progressShots": [
+   {
+    "at": 0.1,
+    "scrollY": 42726,
+    "file": "desktop/sec-daily-10.jpg"
+   },
+   {
+    "at": 0.5,
+    "scrollY": 44526,
+    "file": "desktop/sec-daily-50.jpg"
+   },
+   {
+    "at": 0.9,
+    "scrollY": 46326,
+    "file": "desktop/sec-daily-90.jpg"
+   }
+  ],
+  "data": {
+   "selector": "._1r4q1bi1",
+   "rect": {
+    "x": 0,
+    "y": 42276,
+    "w": 1440,
+    "h": 5400
+   },
+   "padding": "0px",
+   "background": "rgba(0, 0, 0, 0)",
+   "backgroundImage": "none",
+   "position": "relative",
+   "backgrounds": [
+    {
+     "cls": "_1r4q1bi2",
+     "bg": "rgb(255, 255, 255)",
+     "img": "none",
+     "rect": {
+      "x": 0,
+      "y": 44526,
+      "w": 1440,
+      "h": 900
+     }
+    },
+    {
+     "cls": "_1r4q1bi3",
+     "bg": "rgb(0, 0, 0)",
+     "img": "none",
+     "rect": {
+      "x": 0,
+      "y": 44526,
+      "w": 1440,
+      "h": 900
+     }
+    }
+   ],
+   "sticky": [
+    {
+     "cls": "_1r4q1bi2",
+     "top": "0px",
+     "h": 900,
+     "parentH": 5400,
+     "scrollDistance": 4500
+    }
+   ],
+   "isPinned": true,
+   "scrollHeight": 5400,
+   "scrollScreens": 6,
+   "texts": [
+    {
+     "fontSize": "48px",
+     "fontWeight": "700",
+     "lineHeight": "61.44px",
+     "letterSpacing": "-0.96px",
+     "color": "rgba(0, 0, 0, 0)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 2,
+     "samples": [
+      "토스가 바꾼 일상",
+      "토스가 바꿀 일상"
+     ],
+     "x": 222,
+     "w": 732,
+     "opacity": "1",
+     "role": "heading"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(78, 89, 104)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-wrap",
+     "tag": "p",
+     "count": 2,
+     "samples": [
+      "수천만 명이 경험한 토스의 편리함. 금융을 넘어 일상 전반으로 넓어지고 있어요. / 토스 하나로 일상의 모든 순간이 자연스럽게",
+      "휴대폰 화면을 어지럽히던 수많은 아이콘이 사라진 미래. / 앱을 설치하지 않아도 쓸 수 있는 미니앱은 일상을 놀랍도록 가볍게 "
+     ],
+     "x": 222,
+     "w": 732,
+     "opacity": "1",
+     "role": "body"
+    }
+   ],
+   "textColumn": {
+    "left": 222,
+    "right": 982,
+    "width": 760
+   },
+   "maxWidths": [],
+   "containerWidths": [
+    760,
+    732
+   ],
+   "heading": {
+    "tag": "P",
+    "text": "토스가 바꾼 일상",
+    "align": "start",
+    "x": 222,
+    "w": 732,
+    "centerOffset": -132,
+    "wordBreak": "keep-all",
+    "whiteSpace": "normal"
+   },
+   "alignment": "left",
+   "cards": [
+    {
+     "w": 238,
+     "h": 238,
+     "radius": "33px",
+     "shadow": "none",
+     "bg": "rgb(242, 244, 246)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": -31,
+     "count": 5,
+     "cls": "_1r4q1bi6 _1r4q1bi7 _1r4q1bia",
+     "text": ""
+    },
+    {
+     "w": 238,
+     "h": 238,
+     "radius": "33px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 222,
+     "count": 8,
+     "cls": "_1r4q1bi6 _1r4q1bi8",
+     "text": ""
+    },
+    {
+     "w": 238,
+     "h": 238,
+     "radius": "33px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 728,
+     "count": 1,
+     "cls": "_1r4q1bi6 _1r4q1bi7",
+     "text": ""
+    },
+    {
+     "w": 237,
+     "h": 237,
+     "radius": "33px",
+     "shadow": "none",
+     "bg": "rgb(242, 244, 246)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": -31,
+     "count": 2,
+     "cls": "_1r4q1bi6 _1r4q1bi7 _1r4q1bia",
+     "text": ""
+    },
+    {
+     "w": 228,
+     "h": 228,
+     "radius": "33px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 479,
+     "count": 1,
+     "cls": "_1r4q1bi6 _1r4q1bi7",
+     "text": ""
+    },
+    {
+     "w": 217,
+     "h": 217,
+     "radius": "33px",
+     "shadow": "none",
+     "bg": "rgb(242, 244, 246)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 1244,
+     "count": 1,
+     "cls": "_1r4q1bi6 _1r4q1bi7 _1r4q1bia",
+     "text": ""
+    }
+   ],
+   "buttons": [],
+   "media": [
+    {
+     "tag": "video",
+     "w": 238,
+     "h": 238,
+     "x": 222,
+     "radius": "0px",
+     "objectFit": "cover",
+     "opacity": "1",
+     "transform": "none",
+     "src": "miniapp-video-1.mp4",
+     "count": 4
+    },
+    {
+     "tag": "img",
+     "w": 238,
+     "h": 238,
+     "x": 222,
+     "radius": "0px",
+     "objectFit": "cover",
+     "opacity": "1",
+     "transform": "none",
+     "src": "miniapp-4.png",
+     "count": 5
+    },
+    {
+     "tag": "img",
+     "w": 228,
+     "h": 228,
+     "x": 479,
+     "radius": "0px",
+     "objectFit": "cover",
+     "opacity": "1",
+     "transform": "none",
+     "src": "miniapp-1.png",
+     "count": 1
+    }
+   ],
+   "layouts": [
+    {
+     "display": "flex",
+     "cols": "row",
+     "gap": "15px",
+     "w": 1503,
+     "x": -31,
+     "children": 6,
+     "cls": "_1r4q1bi4",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "24px",
+     "w": 732,
+     "x": 222,
+     "children": 2,
+     "cls": "_1r4q1bid _1r4q1bie",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "column",
+     "gap": "24px",
+     "w": 760,
+     "x": 222,
+     "children": 3,
+     "cls": "_1r4q1bid _1r4q1bif",
+     "justify": "normal",
+     "align": "normal"
+    }
+   ],
+   "inlineAnimated": [
+    {
+     "cls": "_1r4q1bi6 _1r4q1bi7 _1r4q1bia",
+     "style": "opacity: 1;"
+    },
+    {
+     "cls": "_1r4q1bi6 _1r4q1bi7 _1r4q1bia",
+     "style": "opacity: 1;"
+    },
+    {
+     "cls": "_1r4q1bi6 _1r4q1bi7 _1r4q1bia",
+     "style": "opacity: 1;"
+    },
+    {
+     "cls": "_1r4q1bi6 _1r4q1bi7 _1r4q1bia",
+     "style": "opacity: 1;"
+    },
+    {
+     "cls": "_1r4q1bi9",
+     "style": "opacity: 1; transform: translateY(0px);"
+    },
+    {
+     "cls": "_1r4q1bi6 _1r4q1bi8",
+     "style": "opacity: 1; transform: translate3d(0px, 0px, 0px); height: 238px;"
+    }
+   ],
+   "transitions": []
+  },
+  "data_90": {
+   "texts": [
+    {
+     "fontSize": "48px",
+     "fontWeight": "700",
+     "lineHeight": "61.44px",
+     "letterSpacing": "-0.96px",
+     "color": "rgba(0, 0, 0, 0)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 2,
+     "samples": [
+      "토스가 바꾼 일상",
+      "토스가 바꿀 일상"
+     ],
+     "x": 222,
+     "w": 732,
+     "opacity": "1",
+     "role": "heading"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "25.6px",
+     "letterSpacing": "-0.32px",
+     "color": "rgb(78, 89, 104)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "pre-wrap",
+     "tag": "p",
+     "count": 2,
+     "samples": [
+      "수천만 명이 경험한 토스의 편리함. 금융을 넘어 일상 전반으로 넓어지고 있어요. / 토스 하나로 일상의 모든 순간이 자연스럽게",
+      "휴대폰 화면을 어지럽히던 수많은 아이콘이 사라진 미래. / 앱을 설치하지 않아도 쓸 수 있는 미니앱은 일상을 놀랍도록 가볍게 "
+     ],
+     "x": 222,
+     "w": 732,
+     "opacity": "1",
+     "role": "body"
+    }
+   ],
+   "cards": [
+    {
+     "w": 238,
+     "h": 238,
+     "radius": "33px",
+     "shadow": "none",
+     "bg": "rgb(242, 244, 246)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": -31,
+     "count": 8,
+     "cls": "_1r4q1bi6 _1r4q1bi7 _1r4q1bia",
+     "text": ""
+    },
+    {
+     "w": 238,
+     "h": 238,
+     "radius": "33px",
+     "shadow": "none",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "border": null,
+     "padding": "0px",
+     "backdrop": "none",
+     "x": 222,
+     "count": 10,
+     "cls": "_1r4q1bi6 _1r4q1bi8",
+     "text": ""
+    }
+   ],
+   "heading": {
+    "tag": "P",
+    "text": "토스가 바꾼 일상",
+    "align": "start",
+    "x": 222,
+    "w": 732,
+    "centerOffset": -132,
+    "wordBreak": "keep-all",
+    "whiteSpace": "normal"
+   }
+  }
+ },
+ {
+  "name": "daily-2",
+  "docTop": 46056,
+  "docBottom": 49656,
+  "progressShots": [
+   {
+    "at": 0.1,
+    "scrollY": 46326,
+    "file": "desktop/sec-daily-2-10.jpg"
+   },
+   {
+    "at": 0.5,
+    "scrollY": 47406,
+    "file": "desktop/sec-daily-2-50.jpg"
+   },
+   {
+    "at": 0.9,
+    "scrollY": 48486,
+    "file": "desktop/sec-daily-2-90.jpg"
+   }
+  ],
+  "data": {
+   "selector": "._1hlyzb20",
+   "rect": {
+    "x": 0,
+    "y": 46056,
+    "w": 1440,
+    "h": 3600
+   },
+   "padding": "0px",
+   "background": "rgba(0, 0, 0, 0)",
+   "backgroundImage": "none",
+   "position": "relative",
+   "backgrounds": [
+    {
+     "cls": "_1hlyzb21",
+     "bg": "rgb(0, 0, 0)",
+     "img": "none",
+     "rect": {
+      "x": 0,
+      "y": 47406,
+      "w": 1440,
+      "h": 900
+     }
+    }
+   ],
+   "sticky": [
+    {
+     "cls": "_1hlyzb21",
+     "top": "0px",
+     "h": 900,
+     "parentH": 3600,
+     "scrollDistance": 2700
+    }
+   ],
+   "isPinned": true,
+   "scrollHeight": 3600,
+   "scrollScreens": 4,
+   "texts": [],
+   "maxWidths": [],
+   "containerWidths": [],
+   "cards": [],
+   "buttons": [],
+   "media": [
+    {
+     "tag": "img",
+     "w": 9747,
+     "h": 6092,
+     "x": -4153,
+     "radius": "0px",
+     "objectFit": "contain",
+     "opacity": "0.933333",
+     "transform": "none",
+     "src": "layer_human.png",
+     "count": 2
+    },
+    {
+     "tag": "img",
+     "w": 5094,
+     "h": 3184,
+     "x": -1827,
+     "radius": "0px",
+     "objectFit": "contain",
+     "opacity": "1",
+     "transform": "none",
+     "src": "layer_airplane.png",
+     "count": 1
+    },
+    {
+     "tag": "img",
+     "w": 1764,
+     "h": 1103,
+     "x": -162,
+     "radius": "0px",
+     "objectFit": "cover",
+     "opacity": "1",
+     "transform": "matrix(1.225, 0, 0, 1.225, 0, 0)",
+     "src": "layer_sky.jpg",
+     "count": 1
+    }
+   ],
+   "layouts": [],
+   "inlineAnimated": [
+    {
+     "cls": "_1hlyzb21",
+     "style": "visibility: visible; opacity: 1;"
+    },
+    {
+     "cls": "_1hlyzb23",
+     "style": "object-position: center 90%; transform: translate3d(0px, 0px, 0px) scale(1.225);"
+    },
+    {
+     "cls": "_1hlyzb24",
+     "style": "opacity: 1;"
+    },
+    {
+     "cls": "_1hlyzb25",
+     "style": "transform: translate3d(-50%, -50%, 0px) scale(3.5375);"
+    },
+    {
+     "cls": "_1hlyzb25",
+     "style": "transform: translate3d(-50%, -50%, 0px) scale(6.76875);"
+    },
+    {
+     "cls": "_1hlyzb26",
+     "style": "opacity: 0.933333;"
+    }
+   ],
+   "transitions": []
+  },
+  "data_90": {
+   "texts": [],
+   "cards": []
+  }
+ },
+ {
+  "name": "global",
+  "docTop": 48306,
+  "docBottom": 49206,
+  "progressShots": [
+   {
+    "at": 0.5,
+    "scrollY": 48306,
+    "file": "desktop/sec-global-50.jpg"
+   }
+  ],
+  "data": {
+   "selector": "._19shfqc0",
+   "rect": {
+    "x": 0,
+    "y": 48306,
+    "w": 1440,
+    "h": 900
+   },
+   "padding": "0px",
+   "background": "rgba(0, 0, 0, 0)",
+   "backgroundImage": "none",
+   "position": "relative",
+   "backgrounds": [],
+   "sticky": [],
+   "isPinned": false,
+   "scrollHeight": 900,
+   "scrollScreens": 1,
+   "texts": [
+    {
+     "fontSize": "32px",
+     "fontWeight": "700",
+     "lineHeight": "44.8px",
+     "letterSpacing": "-0.8px",
+     "color": "rgb(102, 102, 102)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 20,
+     "samples": [
+      "전 세계 어디서든 마침내 토스 하나로. 우리가 만든 변화가 국경을 넘어 모두의 상식이 될 때, 세상은 마침내 토스 하나로 충분"
+     ],
+     "x": 442,
+     "w": 556,
+     "opacity": "1",
+     "role": "subheading"
+    }
+   ],
+   "textColumn": {
+    "left": 442,
+    "right": 998,
+    "width": 556
+   },
+   "maxWidths": [],
+   "containerWidths": [
+    556
+   ],
+   "cards": [],
+   "buttons": [],
+   "media": [],
+   "layouts": [],
+   "inlineAnimated": [
+    {
+     "cls": "",
+     "style": "display: inline-block; color: rgb(255, 255, 255); filter: blur(0px);"
+    },
+    {
+     "cls": "",
+     "style": "display: inline-block; color: rgb(255, 255, 255); filter: blur(0px);"
+    },
+    {
+     "cls": "",
+     "style": "display: inline-block; color: rgb(255, 255, 255); filter: blur(0px);"
+    },
+    {
+     "cls": "",
+     "style": "display: inline-block; color: rgb(255, 255, 255); filter: blur(0px);"
+    },
+    {
+     "cls": "",
+     "style": "display: inline-block; color: rgb(255, 255, 255); filter: blur(0px);"
+    },
+    {
+     "cls": "",
+     "style": "display: inline-block; color: rgb(255, 255, 255); filter: blur(0px);"
+    }
+   ],
+   "transitions": []
+  }
+ },
+ {
+  "name": "footer",
+  "docTop": 49086,
+  "docBottom": 50718,
+  "progressShots": [
+   {
+    "at": 0.1,
+    "scrollY": 49159,
+    "file": "desktop/sec-footer-10.jpg"
+   },
+   {
+    "at": 0.5,
+    "scrollY": 49452,
+    "file": "desktop/sec-footer-50.jpg"
+   },
+   {
+    "at": 0.9,
+    "scrollY": 49745,
+    "file": "desktop/sec-footer-90.jpg"
+   }
+  ],
+  "data": {
+   "selector": "footer.aa3vbu0",
+   "rect": {
+    "x": 0,
+    "y": 49086,
+    "w": 1440,
+    "h": 1632
+   },
+   "padding": "648px 0px 48px",
+   "background": "rgba(0, 0, 0, 0)",
+   "backgroundImage": "none",
+   "position": "static",
+   "backgrounds": [],
+   "sticky": [],
+   "isPinned": false,
+   "scrollHeight": 1632,
+   "scrollScreens": 1.81,
+   "texts": [
+    {
+     "fontSize": "28px",
+     "fontWeight": "700",
+     "lineHeight": "39.2px",
+     "letterSpacing": "-0.56px",
+     "color": "rgba(255, 255, 255, 0.89)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 2,
+     "samples": [
+      "금융부터 일상까지 / 마침내 토스 하나로."
+     ],
+     "x": 32,
+     "w": 692,
+     "opacity": "1",
+     "role": "subheading"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "18.4px",
+     "letterSpacing": "normal",
+     "color": "rgb(0, 0, 0)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "li",
+     "count": 23,
+     "samples": [
+      "토스뱅크",
+      "토스증권",
+      "토스페이먼츠"
+     ],
+     "x": 748,
+     "w": 143,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "14px",
+     "fontWeight": "500",
+     "lineHeight": "22.4px",
+     "letterSpacing": "-0.14px",
+     "color": "rgba(255, 255, 255, 0.6)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 23,
+     "samples": [
+      "토스 계열사",
+      "토스팀 이야기",
+      "서비스 이용 안내"
+     ],
+     "x": 748,
+     "w": 143,
+     "opacity": "1",
+     "role": "caption"
+    }
+   ],
+   "textColumn": {
+    "left": 32,
+    "right": 1408,
+    "width": 1376
+   },
+   "maxWidths": [
+    "1920px"
+   ],
+   "containerWidths": [
+    1376,
+    692,
+    660,
+    579
+   ],
+   "cards": [],
+   "buttons": [
+    {
+     "tag": "A",
+     "text": "토스뱅크",
+     "w": 54,
+     "h": 20,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "0px",
+     "padding": "0px",
+     "fontSize": "16px",
+     "fontWeight": "600",
+     "color": "rgba(255, 255, 255, 0.75)",
+     "border": null,
+     "transition": "color 0.15s",
+     "count": 23
+    },
+    {
+     "tag": "A",
+     "text": "사업자정보확인",
+     "w": 84,
+     "h": 18,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "0px",
+     "padding": "0px",
+     "fontSize": "14px",
+     "fontWeight": "500",
+     "color": "rgba(255, 255, 255, 0.6)",
+     "border": null,
+     "transition": "all",
+     "count": 11
+    }
+   ],
+   "media": [
+    {
+     "tag": "canvas",
+     "w": 1140,
+     "h": 684,
+     "x": 150,
+     "radius": "0px",
+     "objectFit": "fill",
+     "opacity": "1",
+     "transform": "none",
+     "src": "",
+     "count": 1
+    },
+    {
+     "tag": "svg",
+     "w": 1376,
+     "h": 216,
+     "x": 32,
+     "radius": "0px",
+     "objectFit": "fill",
+     "opacity": "1",
+     "transform": "none",
+     "src": "",
+     "count": 2
+    }
+   ],
+   "layouts": [
+    {
+     "display": "flex",
+     "cols": "row",
+     "gap": "24px",
+     "w": 1376,
+     "x": 32,
+     "children": 3,
+     "cls": "_1slshhf4",
+     "justify": "normal",
+     "align": "flow-start"
+    },
+    {
+     "display": "grid",
+     "cols": "142.5px 142.5px 142.5px 142.5px",
+     "gap": "60px 30px",
+     "w": 660,
+     "x": 748,
+     "children": 6,
+     "cls": "_6ez2et0",
+     "justify": "normal",
+     "align": "normal"
+    },
+    {
+     "display": "flex",
+     "cols": "row",
+     "gap": "24px",
+     "w": 1376,
+     "x": 32,
+     "children": 2,
+     "cls": "_1slshhf9",
+     "justify": "normal",
+     "align": "flow-start"
+    },
+    {
+     "display": "flex",
+     "cols": "row",
+     "gap": "24px",
+     "w": 1376,
+     "x": 32,
+     "children": 2,
+     "cls": "_1slshhfg",
+     "justify": "flow-end",
+     "align": "center"
+    },
+    {
+     "display": "flex",
+     "cols": "row",
+     "gap": "12px 28px",
+     "w": 660,
+     "x": 748,
+     "children": 10,
+     "cls": "_1slshhfk _1slshhfi _5jkbx0j",
+     "justify": "normal",
+     "align": "flow-start"
+    }
+   ],
+   "inlineAnimated": [
+    {
+     "cls": "aa3vbu4",
+     "style": "position: absolute; left: 50%; transform: translateX(-50%); top: 0px; overflow: visible;"
+    }
+   ],
+   "transitions": [
+    "color 0.15s",
+    "opacity 0.33s ease-out"
+   ]
+  },
+  "data_90": {
+   "texts": [
+    {
+     "fontSize": "28px",
+     "fontWeight": "700",
+     "lineHeight": "39.2px",
+     "letterSpacing": "-0.56px",
+     "color": "rgba(255, 255, 255, 0.89)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 2,
+     "samples": [
+      "금융부터 일상까지 / 마침내 토스 하나로."
+     ],
+     "x": 32,
+     "w": 692,
+     "opacity": "1",
+     "role": "subheading"
+    },
+    {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "lineHeight": "18.4px",
+     "letterSpacing": "normal",
+     "color": "rgb(0, 0, 0)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "li",
+     "count": 23,
+     "samples": [
+      "토스뱅크",
+      "토스증권",
+      "토스페이먼츠"
+     ],
+     "x": 748,
+     "w": 143,
+     "opacity": "1",
+     "role": "body"
+    },
+    {
+     "fontSize": "14px",
+     "fontWeight": "500",
+     "lineHeight": "22.4px",
+     "letterSpacing": "-0.14px",
+     "color": "rgba(255, 255, 255, 0.6)",
+     "textAlign": "start",
+     "fontFamily": "\"Toss Product Sans OTF\"",
+     "whiteSpace": "normal",
+     "tag": "p",
+     "count": 23,
+     "samples": [
+      "토스 계열사",
+      "토스팀 이야기",
+      "서비스 이용 안내"
+     ],
+     "x": 748,
+     "w": 143,
+     "opacity": "1",
+     "role": "caption"
+    }
+   ],
+   "cards": []
+  }
+ }
+]
