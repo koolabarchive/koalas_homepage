@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="home-snap">
+<html lang="ko" class="home-snap home-flow">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
@@ -11,7 +11,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
   <link rel="stylesheet" href="css/style.css" />
   <script type="module" src="js/dock-boot.js"></script>
-  <script src="js/i18n.js"></script>
+  <link rel="icon" href="img/logo-koo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
 </head>
 <body>
 
@@ -19,8 +20,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <img class="brand-mark light" src="img/logo-hanshin.svg" alt="한신대학교" width="40" height="40" /><img class="brand-mark dark" src="img/logo-hanshin-dark.svg" alt="" aria-hidden="true" width="40" height="40" />
-        <span class="brand-name">한신대학교 심리학과<small>구훈정 교수님 임상 및 상담심리 연구실</small></span>
+        <img class="brand-mark" src="img/logo-koo.svg" alt="" width="40" height="40" />
+        <span class="brand-name">KOO Lab<small>한신대 임상심리 연구실 · 한신대학교 심리학과 · 구훈정 교수 연구실</small></span>
       </a>
       <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb"><span class="nav-toggle-icon" aria-hidden="true"><span></span></span></button>
       <nav class="gnb" id="gnb" aria-label="주 메뉴">
@@ -34,23 +35,14 @@
 
   <!-- 히어로 -->
   <section class="hero snap-panel">
-    <svg class="breath" viewBox="0 0 560 560" aria-hidden="true">
-      <circle cx="280" cy="280" r="120" stroke-width="1.4"/>
-      <circle cx="280" cy="280" r="175" stroke-width="1.2"/>
-      <circle cx="280" cy="280" r="230" stroke-width="1"/>
-      <circle cx="280" cy="280" r="275" stroke-width="0.8"/>
-    </svg>
-    <div class="container hero-inner">
-      <span class="eyebrow">Clinical Psychology Lab</span>
-      <h1 class="hero-roll" aria-label="트라우마를 연구하는 따뜻한 임상가로 성장하는 곳">
-        <span class="roll-line" aria-hidden="true"><span class="roll-slot" data-roll="topics"><span class="roll-word">트라우마를</span></span><span class="roll-lead">연구하는</span></span>
-        <span class="roll-line" aria-hidden="true"><span class="roll-slot" data-roll="traits"><span class="roll-word">따뜻한</span></span><span class="roll-lead">임상가로</span></span>
-        <span class="roll-line roll-lead" aria-hidden="true">성장하는 곳</span>
-      </h1>
-      <p>
-        한신대학교 심리학과 구훈정 교수 연구실은 인지행동치료와 트라우마 연구를 기반으로,
-        AI 시대의 심리상담 교육과 실천을 탐구합니다.
-      </p>
+    <!-- 토스 홈처럼: 둥근 무대에 사진 한 장, 아래에 핵심 문장 한 줄 -->
+    <div class="hero-card">
+      <img class="hero-photo" src="img/hero/campus.webp" srcset="img/hero/campus-900.webp 900w, img/hero/campus.webp 1536w" sizes="100vw" alt="" fetchpriority="high" decoding="async" />
+      <div class="hero-inner">
+        <h1 class="hero-line" aria-label="임상가로의 성장은 KOO Lab에서">
+            <span aria-hidden="true">임상가로의 성장은</span><span aria-hidden="true">KOO Lab에서</span>
+          </h1>
+      </div>
     </div>
   </section>
 
@@ -81,7 +73,7 @@
       </div>
       <div class="rx-bar">
         <div class="rx-chips" id="rx-chips" role="tablist" aria-label="실적 종류"><span class="rx-pill" aria-hidden="true"></span></div>
-        <a href="publications.html" class="rx-more" data-en="All publications →">전체<span class="rx-more-long"> 성과</span> 보기 →</a>
+        <a href="publications.html" class="rx-more">전체<span class="rx-more-long"> 성과</span> 보기 →</a>
       </div>
       <div class="rx-stage" id="rx-stage" aria-live="polite">
         <span class="sr-only" role="status">불러오는 중…</span>
@@ -220,7 +212,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <div class="f-brand">한신대학교 임상심리 연구실</div>
+        <div class="f-brand">KOO Lab · 한신대학교 임상심리 연구실</div>
         <p>경기도 오산시 한신대길 137 한신대학교 심리학과<br />지도교수 구훈정 · hoonjungkoo@gmail.com</p>
       </div>
       <div class="f-links">
@@ -234,8 +226,8 @@
   <script src="js/content-store.js"></script>
   <script src="js/site-content.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/home-snap.js"></script>
-  <script src="js/hero-roll.js"></script>
+  <script src="js/home-flow.js"></script>
+  <script src="js/hero-toss.js"></script>
   <script src="js/home-apply.js"></script>
   <script src="js/people-marquee.js"></script>
   <script src="js/home-research.js"></script>

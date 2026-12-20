@@ -111,7 +111,14 @@
     const h1 = hero.querySelector("h1");
     const p = hero.querySelector("p");
     if (eyebrow) eyebrow.textContent = cfg.hero.eyebrow;
-    if (h1 && h1.classList.contains("hero-roll")) {
+    if (h1 && h1.classList.contains("hero-line")) {
+      // 사진 위 핵심 문장: 줄마다 한 덩어리 (hero-toss.js가 한 줄씩 올라오게 함)
+      const lines = String(cfg.hero.headline || "").split("\n").map((x) => x.trim()).filter(Boolean);
+      if (lines.length) {
+        h1.innerHTML = lines.map((l) => `<span aria-hidden="true">${esc(l)}</span>`).join("");
+        h1.setAttribute("aria-label", lines.join(" "));
+      }
+    } else if (h1 && h1.classList.contains("hero-roll")) {
       // 굴러 바뀌는 제목: 단어 목록만 넘기고 그리기는 hero-roll.js가 담당
       if (Array.isArray(cfg.hero.topics) && cfg.hero.topics.length) h1.dataset.topics = JSON.stringify(cfg.hero.topics);
       if (Array.isArray(cfg.hero.traits) && cfg.hero.traits.length) h1.dataset.traits = JSON.stringify(cfg.hero.traits);

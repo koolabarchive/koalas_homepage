@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
   <link rel="stylesheet" href="css/style.css" />
   <script type="module" src="js/dock-boot.js"></script>
-  <script src="js/i18n.js"></script>
+  <link rel="icon" href="img/logo-koo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
 </head>
 <body>
 
@@ -21,8 +22,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <img class="brand-mark light" src="img/logo-hanshin.svg" alt="한신대학교" width="40" height="40" /><img class="brand-mark dark" src="img/logo-hanshin-dark.svg" alt="" aria-hidden="true" width="40" height="40" />
-        <span class="brand-name">한신대학교 심리학과<small>구훈정 교수님 임상 및 상담심리 연구실 · 관리자</small></span>
+        <img class="brand-mark" src="img/logo-koo.svg" alt="" width="40" height="40" />
+        <span class="brand-name">KOO Lab<small>한신대 임상심리 연구실 · 관리자</small></span>
       </a>
       <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb"><span class="nav-toggle-icon" aria-hidden="true"><span></span></span></button>
       <nav class="gnb" id="gnb" aria-label="주 메뉴">
@@ -235,18 +236,10 @@
             <label for="site-eyebrow">히어로 상단 라벨</label>
             <input type="text" id="site-eyebrow" />
           </div>
-          <div class="hint" style="margin:-4px 0 14px;">히어로 제목은 "<b>[연구 주제]</b> 연구하는 / <b>[수식어]</b> 임상가로 / 성장하는 곳" 형태이고, 두 자리가 굴러 바뀝니다.</div>
-          <div class="field-row">
-            <div class="field">
-              <label for="site-topics">굴러 바뀌는 연구 주제</label>
-              <textarea id="site-topics" rows="5"></textarea>
-              <div class="hint">한 줄에 하나씩. 조사까지 함께 써 주세요 (예: 트라우마를).</div>
-            </div>
-            <div class="field">
-              <label for="site-traits">굴러 바뀌는 수식어</label>
-              <textarea id="site-traits" rows="5"></textarea>
-              <div class="hint">한 줄에 하나씩 (예: 따뜻한).</div>
-            </div>
+          <div class="field">
+            <label for="site-headline">첫 화면 문장</label>
+            <textarea id="site-headline" rows="3"></textarea>
+            <div class="hint">사진 위에 크게 들어가는 핵심 문장이에요. 한 줄에 짧은 구절 하나씩, 1–3줄로 써 주세요 (예: 임상가로의 성장은 / KOO Lab에서).</div>
           </div>
           <div class="field">
             <label for="site-desc">히어로 소개 문구</label>
