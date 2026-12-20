@@ -7862,3 +7862,4 @@ html, body { overflow-x: clip; }
 /* 로고: 진주빛 반투명 책장 (img/logo-koo.svg) — 푸터에서는 큰 문장 위에 */
 .site-footer.tf .tf-lead { display: flex; flex-direction: column; gap: 16px; }
 .site-footer.tf .tf-logo { width: 96px; height: 96px; display: block; margin-left: -8px; }
+canvas.logo-gl { display: block; flex: none; }
