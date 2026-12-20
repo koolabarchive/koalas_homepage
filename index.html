@@ -34,7 +34,7 @@
   </header>
 
   <!-- 히어로 -->
-  <section class="hero snap-panel">
+  <section class="hero snap-panel" data-nav="처음">
     <!-- 토스 홈처럼: 둥근 무대에 사진 한 장, 아래에 핵심 문장 한 줄 -->
     <div class="hero-card">
       <img class="hero-photo" src="img/hero/campus.webp" srcset="img/hero/campus-900.webp 900w, img/hero/campus.webp 1536w" sizes="100vw" alt="" fetchpriority="high" decoding="async" />
@@ -47,7 +47,7 @@
   </section>
 
   <!-- 최신 소식 슬라이더 (슬라이더 노출 공지가 있을 때만 표시) -->
-  <section class="section snap-panel" style="padding-top: 0; display: none;" id="news-section">
+  <section class="section snap-panel" style="padding-top: 0; display: none;" id="news-section" data-nav="소식">
     <div class="container">
       <div class="section-head" style="margin-bottom: 24px;">
         <span class="eyebrow">Lab News</span>
@@ -64,7 +64,7 @@
   </section>
 
   <!-- 연구분야 요약 -->
-  <section class="section alt snap-panel home-research">
+  <section class="section alt snap-panel home-research" data-nav="연구">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Research</span>
@@ -83,7 +83,7 @@
   </section>
 
   <!-- 함께하는 사람들 -->
-  <section class="section snap-panel home-people">
+  <section class="section snap-panel home-people" data-nav="사람들">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">People</span>
@@ -103,7 +103,7 @@
   </section>
 
   <!-- 자주 묻는 질문 -->
-  <section class="section alt snap-panel home-faq" id="faq">
+  <section class="section alt snap-panel home-faq" id="faq" data-nav="질문">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">FAQ</span>
@@ -114,7 +114,7 @@
   </section>
 
   <!-- 먼저 이야기 나눠요 -->
-  <section class="section snap-panel home-contact" id="contact">
+  <section class="section snap-panel home-contact" id="contact" data-nav="연락">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Contact</span>
@@ -227,6 +227,7 @@
   <script src="js/site-content.js"></script>
   <script src="js/main.js"></script>
   <script src="js/home-flow.js"></script>
+  <script src="js/section-nav.js"></script>
   <script src="js/hero-toss.js"></script>
   <script src="js/home-apply.js"></script>
   <script src="js/people-marquee.js"></script>
