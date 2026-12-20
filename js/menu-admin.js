@@ -42,7 +42,7 @@ if (window.ContentStore && document.getElementById("menu-editor")) {
   async function persist(okText) {
     const saved = ContentStore.load();
     saved.nav2 = nav2;
-    saved.navVersion = ContentStore.NAV_VERSION || 2;
+    saved.navVersion = ContentStore.NAV_VERSION || 3;
     saved.pages = pages;
     saved.loginLabel = $("menu-login-label").value.trim() || "멤버 로그인";
     ContentStore.save(saved);
