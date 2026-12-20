@@ -7902,16 +7902,16 @@ canvas.logo-gl { display: block; flex: none; }
 .gnb-cap { display: none; }
 @media (min-width: 901px) and (hover: hover) {
   .site-header .gnb-sub-menu .gnb-cap { display: block; margin: 0 0 14px; padding: 0 14px; font-size: 14px; font-weight: 500; line-height: 1.6; color: #8b95a1; white-space: nowrap; }
-  /* 어느 메뉴에 올려도 네 묶음이 함께 펼쳐짐 */
-  .site-header.sub-open .gnb-sub .gnb-sub-menu { opacity: 1; visibility: visible; transform: translateY(0); }
-  .site-header.sub-open .gnb-sub .gnb-sub-menu a { opacity: 0.9; transform: none; filter: none; }
+  /* 올린 메뉴(.sub-hover)의 하위 메뉴만 펼쳐짐 */
+  .site-header.sub-open .gnb-sub.sub-hover .gnb-sub-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+  .site-header.sub-open .gnb-sub.sub-hover .gnb-sub-menu a { opacity: 0.9; transform: none; filter: none; }
   .site-header.sub-open .gnb > .gnb-sub.sub-hover > a { color: var(--ink); font-weight: 600; }
   .site-header.sub-open .gnb:has(> .gnb-sub:hover) > .gnb-sub:not(:hover):not(.sub-hover) > a { opacity: 0.5; }
 }
 @media (min-width: 901px) and (hover: hover) {
-  /* 메뉴판 칸은 상단 바 기준으로 자리 잡음 (위치·폭은 js/main.js가 계산) */
-  .site-header .gnb > .gnb-sub { position: static; }
-  .site-header .gnb-sub-menu { top: calc(100% + 26px); min-width: 0; }
+  /* 하위 메뉴는 그 메뉴 바로 아래 (글자 시작을 메뉴 글자에 맞춤) */
+  .site-header .gnb > .gnb-sub { position: relative; }
+  .site-header .gnb-sub-menu { top: calc(100% + 26px); left: -14px; min-width: 0; width: max-content; }
   .site-header .gnb-sub-menu::before { top: -40px; height: 40px; left: -12px; right: -12px; }
   .site-header .gnb-sub-menu a { white-space: nowrap; }
 }
