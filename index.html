@@ -34,7 +34,7 @@
   </header>
 
   <!-- 히어로 -->
-  <section class="hero snap-panel">
+  <section class="hero snap-panel" data-nav="처음">
     <!-- 토스 홈처럼: 둥근 무대에 사진 한 장, 아래에 핵심 문장 한 줄 -->
     <div class="hero-card">
       <img class="hero-photo" src="img/hero/campus.webp" srcset="img/hero/campus-900.webp 900w, img/hero/campus.webp 1536w" sizes="100vw" alt="" fetchpriority="high" decoding="async" />
@@ -47,7 +47,7 @@
   </section>
 
   <!-- 최신 소식 슬라이더 (슬라이더 노출 공지가 있을 때만 표시) -->
-  <section class="section snap-panel" style="padding-top: 0; display: none;" id="news-section">
+  <section class="section snap-panel" style="padding-top: 0; display: none;" id="news-section" data-nav="소식">
     <div class="container">
       <div class="section-head" style="margin-bottom: 24px;">
         <span class="eyebrow">Lab News</span>
@@ -64,7 +64,7 @@
   </section>
 
   <!-- 연구분야 요약 -->
-  <section class="section alt snap-panel home-research">
+  <section class="section alt snap-panel home-research" data-nav="연구">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Research</span>
@@ -83,7 +83,7 @@
   </section>
 
   <!-- 함께하는 사람들 -->
-  <section class="section snap-panel home-people">
+  <section class="section snap-panel home-people" data-nav="사람들">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">People</span>
@@ -103,7 +103,7 @@
   </section>
 
   <!-- 자주 묻는 질문 -->
-  <section class="section alt snap-panel home-faq" id="faq">
+  <section class="section alt snap-panel home-faq" id="faq" data-nav="질문">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">FAQ</span>
@@ -114,7 +114,7 @@
   </section>
 
   <!-- 먼저 이야기 나눠요 -->
-  <section class="section snap-panel home-contact" id="contact">
+  <section class="section snap-panel home-contact" id="contact" data-nav="연락">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Contact</span>
@@ -209,17 +209,20 @@
   </div>
 
   <!-- 푸터 -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <div class="f-brand">KOO Lab · 한신대학교 임상심리 연구실</div>
-        <p>경기도 오산시 한신대길 137 한신대학교 심리학과<br />지도교수 구훈정 · hoonjungkoo@gmail.com</p>
+  <footer class="site-footer tf">
+    <div class="tf-inner">
+      <div class="tf-top">
+        <p class="tf-say">임상가로의 성장은<br />KOO Lab에서.</p>
+        <nav class="tf-cols" aria-label="사이트 지도">
+          <div class="tf-col"><span class="tf-cap">연구실</span><a href="about.html">연구실 소개</a><a href="professor.html">지도교수</a><a href="members.html">구성원</a></div>
+          <div class="tf-col"><span class="tf-cap">연구</span><a href="research.html">연구 분야</a><a href="publications.html">연구 성과</a></div>
+          <div class="tf-col"><span class="tf-cap">소식</span><a href="notice.html">공지사항</a><a href="gallery.html">연구실 사진</a></div>
+          <div class="tf-col"><span class="tf-cap">함께하기</span><a href="index.html#contact">면담·커피챗</a><a href="login.html">멤버 로그인</a></div>
+        </nav>
       </div>
-      <div class="f-links">
-        <a href="research.html">연구</a>
-        <a href="publications.html">성과</a>
-        <a href="login.html">멤버 로그인</a>
-      </div>
+      <p class="tf-info">경기도 오산시 한신대길 137 한신대학교 심리학과<span aria-hidden="true">|</span>지도교수 구훈정<span aria-hidden="true">|</span>hoonjungkoo@gmail.com</p>
+      <div class="tf-mark" aria-hidden="true">KOO Lab</div>
+      <p class="tf-copy">© KOO Lab · 한신대학교 임상심리 연구실</p>
     </div>
   </footer>
 
@@ -227,6 +230,7 @@
   <script src="js/site-content.js"></script>
   <script src="js/main.js"></script>
   <script src="js/home-flow.js"></script>
+  <script src="js/section-nav.js"></script>
   <script src="js/hero-toss.js"></script>
   <script src="js/home-apply.js"></script>
   <script src="js/people-marquee.js"></script>

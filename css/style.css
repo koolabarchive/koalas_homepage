@@ -7687,3 +7687,139 @@ html.home-snap.home-flow .home-faq .section-head { width: 100%; }
 @media (min-width: 901px) {
   html.home-flow .home-research .rx-row > .rx-card { width: calc((100% - 32px) / 3); }
 }
+
+/* ================================================================
+   홈: 왼쪽 섹션 진행 표시 (토스 홈 참고, PC 전용) — js/section-nav.js
+   선 40px × scaleX(0.35) = 14px, 12px 간격. 지금 섹션만 진하게.
+   마우스를 올리면 가까운 선일수록 길어지고(--s), 오른쪽에 섹션 이름.
+   ================================================================ */
+.sec-nav { display: none; }
+@media (min-width: 1024px) and (hover: hover) {
+  .sec-nav {
+    --sn-on: var(--ink);
+    --sn-off: color-mix(in srgb, var(--ink) 18%, transparent);
+    display: block; position: fixed; left: 24px; top: 50%; z-index: 90;
+    transform: translateY(-50%);
+  }
+  /* 첫 화면 사진 위에서는 흰 선 */
+  .sec-nav.on-dark { --sn-on: #fff; --sn-off: rgba(255, 255, 255, 0.35); }
+  .sec-nav a { position: relative; display: block; width: 72px; height: 12px; outline: none; }
+  .sec-nav a i {
+    position: absolute; left: 0; top: 50%; width: 40px; height: 2px; margin-top: -1px;
+    background: var(--sn-off);
+    transform: scaleX(var(--s, 0.35)); transform-origin: left center;
+    transition: background 0.3s ease, transform 0.18s ease-out;
+  }
+  .sec-nav a[aria-current] i { background: var(--sn-on); }
+  .sec-nav a:focus-visible i { background: var(--sn-on); --s: 1; }
+  .sec-nav .sn-label {
+    position: absolute; left: 56px; top: 0;
+    color: var(--sn-on); font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: -0.02em;
+    white-space: nowrap; pointer-events: none;
+    opacity: 0; transform: translateY(-50%);
+    transition: opacity 0.18s ease, top 0.18s ease-out, color 0.3s ease;
+  }
+  .sec-nav.on-dark .sn-label { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35); }
+  .sec-nav .sn-label.show { opacity: 1; }
+  html.nav-open .sec-nav { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sec-nav a i, .sec-nav .sn-label { transition: none; }
+}
+
+/* ================================================================
+   휴대폰 메뉴: 토스식 유리판 (흰색 89% + 블러 30px), 큰 메뉴 24px/600
+   스프링으로 펼쳐지는 동작(js/main.js)은 그대로 둡니다.
+   ================================================================ */
+@media (max-width: 900px) {
+  .site-header .gnb.dm-show {
+    background: color-mix(in srgb, var(--surface) 89%, transparent);
+    backdrop-filter: blur(30px) saturate(1.4);
+    -webkit-backdrop-filter: blur(30px) saturate(1.4);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.16), 0 0 0 1px color-mix(in srgb, var(--line-soft) 70%, transparent);
+  }
+  .menu-dim { background: rgba(0, 0, 0, 0.16); }
+  .site-header .gnb.dm-show > a:not(.btn-login),
+  .site-header .gnb.dm-show > .gnb-sub > a {
+    min-height: 56px; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.4;
+  }
+  .site-header .gnb.dm-show .gnb-sub-menu a { font-size: 16px; font-weight: 600; opacity: 0.9; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media (max-width: 900px) { .site-header .gnb.dm-show { background: var(--surface); } }
+}
+
+/* ================================================================
+   토스 v2 반영 (_toss-ref/v2/REPORT.md)
+   ================================================================ */
+
+/* 1) PC 첫 화면: 아래로 내리기 시작하면 사진 무대가 화면 가득 커짐
+      (토스: 둥근 프레임 16px 여백 → 여백 0 · 모서리 0). 진행도 --hx는 js/hero-toss.js */
+@media (min-width: 901px) {
+  html.home-flow .hero:has(.hero-card) { padding: calc(8px * (1 - var(--hx, 0))) calc(12px * (1 - var(--hx, 0))) calc(12px * (1 - var(--hx, 0))) !important; }
+  html.home-flow .hero .hero-card { border-radius: calc(40px * (1 - var(--hx, 0))); }
+}
+
+/* 2) PC 하위 메뉴 패널: 단단한 막 대신 흰 빛이 크게 번져 페이지를 위에서부터 덮음
+      (토스: 흰 radial 그라데이션 #fff 38% → 투명, blur 90px) */
+@media (min-width: 901px) and (hover: hover) {
+  .site-header::after {
+    left: 50%; right: auto; top: -420px; width: 260vw;
+    height: calc(var(--header-h, 64px) + var(--sub-h, 0px) + 420px + 300px);
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse 50% 70% at 50% 50%, var(--bg) 55%, transparent 100%);
+    filter: blur(60px);
+  }
+  .site-header.sub-open::after { opacity: 1; }
+  /* 링크: 위에서 살짝 떨어지며 흐림 → 선명 (항목마다 28ms씩 늦게) */
+  .site-header .gnb-sub-menu a { font-size: 16px; font-weight: 600; color: #333d4b; opacity: 0; transform: translateY(-10px); filter: blur(10px); transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), filter 0.35s ease, color 0.15s ease; }
+  .site-header .gnb-sub-menu a:nth-child(2) { transition-delay: 0.028s; }
+  .site-header .gnb-sub-menu a:nth-child(3) { transition-delay: 0.056s; }
+  .site-header .gnb-sub-menu a:nth-child(n + 4) { transition-delay: 0.084s; }
+  .site-header .gnb-sub:hover .gnb-sub-menu a, .site-header .gnb-sub:focus-within .gnb-sub-menu a { opacity: 0.9; transform: none; filter: none; }
+  .site-header .gnb-sub-menu a:hover { opacity: 1; }
+  html[data-theme="dark"] .site-header .gnb-sub-menu a { color: #d1d6db; }
+  /* 3) 메뉴에 올리면 나머지 메뉴는 흐리게 (토스: opacity .5, .2s) */
+  .site-header .gnb > a:not(.btn-login), .site-header .gnb > .gnb-sub > a { transition: color 0.2s ease, opacity 0.2s ease; }
+  .site-header .gnb:has(> a:not(.btn-login):hover, > .gnb-sub:hover) > a:not(.btn-login):not(:hover),
+  .site-header .gnb:has(> a:not(.btn-login):hover, > .gnb-sub:hover) > .gnb-sub:not(:hover) > a { opacity: 0.5; }
+}
+@media (min-width: 901px) and (hover: hover) and (prefers-color-scheme: dark) { html:not([data-theme="light"]) .site-header .gnb-sub-menu a { color: #d1d6db; } }
+@media (prefers-reduced-motion: reduce) { .site-header .gnb-sub-menu a { transition: none !important; transform: none !important; filter: none !important; } }
+
+/* 영문 라벨: 토스처럼 16px 고정폭, 짙은 회색 */
+html.home-snap.home-flow .snap-panel:not(.hero) .section-head .eyebrow { font-size: 16px; color: #4e535c; }
+html[data-theme="dark"].home-flow .snap-panel:not(.hero) .section-head .eyebrow { color: #8b95a1; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]).home-flow .snap-panel:not(.hero) .section-head .eyebrow { color: #8b95a1; } }
+
+/* 4) 푸터 (PC): 토스처럼 짙은 남색 그라데이션 위에 큰 문장 · 4열 링크 · 크게 깔린 반투명 이름
+      모바일은 지금처럼 숨김 */
+.site-footer.tf { border-top: 0; margin-top: 0; padding: 0; background: none; }
+@media (min-width: 761px) {
+  .site-footer.tf {
+    position: relative; overflow: hidden; color: rgba(255, 255, 255, 0.89);
+    padding: 240px 0 40px;
+    background:
+      radial-gradient(60% 50% at 30% 60%, rgba(176, 140, 170, 0.55), transparent 70%),
+      radial-gradient(55% 45% at 80% 35%, rgba(120, 140, 190, 0.5), transparent 70%),
+      linear-gradient(180deg, var(--bg) 0, #4b5d86 28%, #6c6f93 55%, #2d3a5c 100%);
+  }
+  .tf-inner { position: relative; max-width: 1376px; margin: 0 auto; padding: 0 32px; }
+  .tf-top { display: flex; justify-content: space-between; gap: 24px; }
+  .tf-say { margin: 0; font-size: 28px; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: rgba(255, 255, 255, 0.89); }
+  .tf-cols { display: grid; grid-template-columns: repeat(4, 142px); gap: 40px 30px; }
+  .tf-col { display: flex; flex-direction: column; gap: 12px; }
+  .tf-cap { margin-bottom: 8px; font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, 0.6); }
+  .tf-col a { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; color: rgba(255, 255, 255, 0.75); text-decoration: none; transition: color 0.15s ease; }
+  .tf-col a:hover { color: #fff; }
+  .tf-info { margin: 72px 0 0 auto; width: fit-content; max-width: 100%; font-size: 14px; font-weight: 500; line-height: 1.6; color: rgba(255, 255, 255, 0.6); }
+  .tf-info span { margin: 0 10px; opacity: 0.6; }
+  .tf-mark { margin-top: 64px; font-size: clamp(120px, 16vw, 240px); font-weight: 700; line-height: 0.9; letter-spacing: -0.04em; color: rgba(255, 255, 255, 0.12); white-space: nowrap; user-select: none; }
+  .tf-copy { margin: 24px 0 0; font-size: 14px; color: rgba(255, 255, 255, 0.6); }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .tf-top { flex-direction: column; gap: 56px; }
+  .tf-info { margin-left: 0; }
+}
+html[data-theme="dark"] .site-footer.tf { background: radial-gradient(60% 50% at 30% 60%, rgba(120, 90, 130, 0.45), transparent 70%), radial-gradient(55% 45% at 80% 35%, rgba(70, 90, 150, 0.45), transparent 70%), linear-gradient(180deg, var(--bg) 0, #1d2742 30%, #2a2c45 60%, #111827 100%); }
+@media (min-width: 761px) and (prefers-color-scheme: dark) { html:not([data-theme="light"]) .site-footer.tf { background: radial-gradient(60% 50% at 30% 60%, rgba(120, 90, 130, 0.45), transparent 70%), radial-gradient(55% 45% at 80% 35%, rgba(70, 90, 150, 0.45), transparent 70%), linear-gradient(180deg, var(--bg) 0, #1d2742 30%, #2a2c45 60%, #111827 100%); } }
