@@ -7851,3 +7851,10 @@ html, body { overflow-x: clip; }
 @media (min-width: 901px) {
   html.home-flow.has-dock .hero:has(.hero-card) { padding-bottom: calc(24px * (1 - var(--hx, 0))) !important; }
 }
+
+/* 하위 페이지도 넓은 폭 (PC): 본문 시작 위치를 상단 바 로고와 맞춤
+   1440 화면에서 둘 다 왼쪽 108px, 더 넓은 화면은 1440 폭 안에서 가운데 */
+@media (min-width: 901px) {
+  .site-header .container.header-inner { max-width: 1440px; margin-left: auto; margin-right: auto; }
+  html:not(.home-flow) .container:not(.header-inner) { max-width: 1440px; padding-left: clamp(24px, 7.5vw, 108px); padding-right: clamp(24px, 7.5vw, 108px); }
+}
