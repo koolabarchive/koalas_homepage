@@ -23,6 +23,8 @@
   // ---------- 스크롤: 제목은 위로 흩어지고 무대는 살짝 작아짐 ----------
   if (reduce) return;
   var inner = hero.querySelector(".hero-inner"), photo = hero.querySelector(".hero-photo");
+  var section = hero.closest(".hero") || hero;
+  var pc = window.matchMedia("(min-width: 901px)");
   var raf = 0;
   function onScroll() {
     if (raf) return;
@@ -30,11 +32,14 @@
       raf = 0;
       var h = hero.offsetHeight || window.innerHeight;
       var k = Math.max(0, Math.min(1, window.scrollY / (h * 0.55)));
+      // PC: 무대가 화면 가득 커짐 (토스 첫 스크롤) / 휴대폰: 지금처럼 살짝 작아짐
+      var wide = pc.matches;
+      section.style.setProperty("--hx", wide ? Math.min(1, window.scrollY / (h * 0.3)).toFixed(3) : "0");
       if (k <= 0.001) { inner.style.cssText = ""; if (photo) photo.style.transform = ""; hero.style.transform = ""; return; }
       inner.style.opacity = (1 - k).toFixed(3);
       inner.style.transform = "translateY(" + (-40 * k).toFixed(1) + "px)";
       if (photo) photo.style.transform = "scale(" + (1 + 0.06 * k).toFixed(4) + ")";
-      hero.style.transform = "scale(" + (1 - 0.04 * k).toFixed(4) + ")";
+      hero.style.transform = wide ? "" : "scale(" + (1 - 0.04 * k).toFixed(4) + ")";
     });
   }
   window.addEventListener("scroll", onScroll, { passive: true });

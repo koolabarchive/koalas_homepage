@@ -64,7 +64,10 @@
     // 사진 위(첫 화면)에서는 흰 선
     var hero = visible[0] && visible[0].classList.contains("hero") ? visible[0] : null;
     var onPhoto = !!hero && idx === 0 && hero.getBoundingClientRect().bottom > window.innerHeight * 0.55;
-    nav.classList.toggle("on-dark", onPhoto);
+    // 짙은 푸터 위에서도 흰 선
+    var foot = document.querySelector(".site-footer.tf"), mid = window.innerHeight / 2;
+    var onFoot = !!foot && getComputedStyle(foot).display !== "none" && foot.getBoundingClientRect().top + 240 < mid;
+    nav.classList.toggle("on-dark", onPhoto || onFoot);
   }
   var queue = function () { if (!raf) raf = requestAnimationFrame(update); };
   window.addEventListener("scroll", queue, { passive: true });
