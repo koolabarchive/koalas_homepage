@@ -7825,3 +7825,29 @@ html[data-theme="dark"].home-flow .snap-panel:not(.hero) .section-head .eyebrow 
 }
 html[data-theme="dark"] .site-footer.tf { background: radial-gradient(60% 50% at 30% 60%, rgba(120, 90, 130, 0.45), transparent 70%), radial-gradient(55% 45% at 80% 35%, rgba(70, 90, 150, 0.45), transparent 70%), linear-gradient(180deg, var(--bg) 0, #1d2742 30%, #2a2c45 60%, #111827 100%); }
 @media (min-width: 761px) and (prefers-color-scheme: dark) { html:not([data-theme="light"]) .site-footer.tf { background: radial-gradient(60% 50% at 30% 60%, rgba(120, 90, 130, 0.45), transparent 70%), radial-gradient(55% 45% at 80% 35%, rgba(70, 90, 150, 0.45), transparent 70%), linear-gradient(180deg, var(--bg) 0, #1d2742 30%, #2a2c45 60%, #111827 100%); } }
+
+/* ================================================================
+   토스 실측에 맞춘 첫 화면 문장 · 넓은 화면 폭 (_toss-ref/v2 sections.json)
+   ================================================================ */
+/* 첫 화면 문장: 토스는 자간을 줄이지 않음(normal) */
+html .hero .hero-card h1.hero-line, html .hero .hero-card h1.hero-line span { letter-spacing: 0; }
+@media (min-width: 901px) {
+  /* 무대: 상단 바 바로 아래에서 시작, 좌우 16 · 아래 24, 모서리 32 (토스 1440: 16/64/1408×812) */
+  html.home-flow .hero:has(.hero-card) { padding: 0 calc(16px * (1 - var(--hx, 0))) calc(24px * (1 - var(--hx, 0))) !important; }
+  html.home-flow .hero .hero-card { border-radius: calc(32px * (1 - var(--hx, 0))); }
+  /* 문장: 80px / 700 / 줄높이 1.2, 구절 사이 1em, 카드 아래에서 약 48px 위 */
+  html .hero .hero-card h1.hero-line { font-size: clamp(48px, 5.56vw, 80px); line-height: 1.2; column-gap: 1em; }
+  .hero-card:has(.hero-photo) .hero-inner { padding: 0 56px 40px; }
+  html.home-flow.has-dock .hero-card:has(.hero-photo) .hero-inner { padding-bottom: 40px; }
+
+  /* 넓은 폭: 상단 바는 좌우 108px(1440 기준), 홈 섹션은 최대 1344px + 좌우 48px */
+  .site-header .container.header-inner { max-width: none; padding-left: clamp(24px, 7.5vw, 108px); padding-right: clamp(24px, 7.5vw, 108px); }
+  html.home-flow .snap-panel:not(.hero) > .container { max-width: 1440px; padding-left: 48px; padding-right: 48px; }
+  html.home-flow .home-contact .contact-cards { max-width: 960px; }
+  html.home-flow .home-faq .faq-list { max-width: 960px; }
+}
+/* 메뉴 패널의 큰 흰 빛(::after)이 화면 밖으로 퍼져 가로 스크롤이 생기지 않게 (상단 바 고정은 유지) */
+html, body { overflow-x: clip; }
+@media (min-width: 901px) {
+  html.home-flow.has-dock .hero:has(.hero-card) { padding-bottom: calc(24px * (1 - var(--hx, 0))) !important; }
+}
