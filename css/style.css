@@ -7676,3 +7676,14 @@ html[data-theme="dark"].home-flow .home-research .rx-more { color: #b0b8c1; }
 @media (prefers-color-scheme: dark) { html:not([data-theme="light"]).home-flow .home-research .rx-more { color: #b0b8c1; } }
 html.home-flow #home-people-count .pc-line { display: block; }
 html.home-flow #home-people-count .pc-line svg { display: inline-block; vertical-align: -3px; margin-right: 7px; }
+
+/* PC 홈 정렬 바로잡기
+   - 인원 문장·버튼: 가운데 / 자주 묻는 질문: 예전 한 화면 배치(가로 flex) 해제 → PC 폭으로
+   - 연구 카드: PC에서는 한 줄에 3장이 꽉 차게 */
+html.home-flow #home-people-count, html.home-flow .home-people .people-actions { width: 100%; max-width: none; margin-left: auto; margin-right: auto; justify-content: center; text-align: center; }
+html.home-snap.home-flow .home-faq > .container { display: block; }
+html.home-flow .home-faq .faq-list { width: 100%; max-width: 800px; margin-left: auto; margin-right: auto; }
+html.home-snap.home-flow .home-faq .section-head { width: 100%; }
+@media (min-width: 901px) {
+  html.home-flow .home-research .rx-row > .rx-card { width: calc((100% - 32px) / 3); }
+}
