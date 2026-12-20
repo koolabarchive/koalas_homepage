@@ -7694,7 +7694,7 @@ html.home-snap.home-flow .home-faq .section-head { width: 100%; }
    마우스를 올리면 가까운 선일수록 길어지고(--s), 오른쪽에 섹션 이름.
    ================================================================ */
 .sec-nav { display: none; }
-@media (min-width: 1024px) and (hover: hover) {
+@media (min-width: 1280px) and (hover: hover) {
   .sec-nav {
     --sn-on: var(--ink);
     --sn-off: color-mix(in srgb, var(--ink) 18%, transparent);
@@ -7722,6 +7722,8 @@ html.home-snap.home-flow .home-faq .section-head { width: 100%; }
   .sec-nav.on-dark .sn-label { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35); }
   .sec-nav .sn-label.show { opacity: 1; }
   html.nav-open .sec-nav { visibility: hidden; }
+  .sec-nav { transition: opacity 0.25s ease, visibility 0.25s; }
+  .sec-nav.sn-hide { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sec-nav a i, .sec-nav .sn-label { transition: none; }
