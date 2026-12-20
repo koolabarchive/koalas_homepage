@@ -4,7 +4,7 @@
 //   · 책장 6장이 책등(세로축)에서 부채처럼 열림. 책등 쪽은 앞으로 들렸다가 바깥으로 갈수록 평평
 //   · 진주 새틴 색(라벤더 → 하늘, 바깥 아래 옅은 살구), 반투명으로 겹침이 비침, 넓고 부드러운 빛
 // - 상단 바 로고(img.brand-mark): SVG를 먼저 보여 주고 WebGL이 되면 캔버스로 바꿈.
-//   책장이 천천히 숨 쉬듯 살짝 여닫힘 (화면에 보일 때만, 탭이 숨으면 멈춤)
+//   책장이 천천히 숨 쉬듯 살짝 여닫히고, 진주빛 그라데이션이 책장을 따라 흐름 (화면에 보일 때만, 탭이 숨으면 멈춤)
 // - PC 푸터(.tf-logo): 큰 로고도 같은 방식
 // - WebGL이 없거나 '동작 줄이기' 설정이면 SVG 그대로
 (function () {
@@ -21,12 +21,17 @@
     "void main(){ vec4 w = W * vec4(p,1.0); vp = w.xyz; vn = mat3(W) * n; vuv = uv; gl_Position = P * V * w; }";
   // uv.x: 책등 0 → 바깥 1, uv.y: 아래 0 → 위 1
   var FS = "precision highp float; varying vec3 vn; varying vec3 vp; varying vec2 vuv;" +
-    "uniform vec3 cam; uniform vec3 cA; uniform vec3 cB; uniform float alpha;" +
+    "uniform vec3 cam; uniform vec3 cA; uniform vec3 cB; uniform float alpha; uniform float time; uniform float pid;" +
     "void main(){" +
     " vec3 N = normalize(vn); vec3 Vd = normalize(cam - vp); if (dot(N, Vd) < 0.0) N = -N;" +
     " vec3 L = normalize(vec3(-0.55, 0.75, 0.65));" +
     " float d = max(dot(N, L), 0.0); float nv = max(dot(N, Vd), 0.0);" +
-    " vec3 base = mix(cA, cB, clamp(vuv.x * 0.6 + (1.0 - vuv.y) * 0.55, 0.0, 1.0));" +
+    // 흐르는 그라데이션: 색이 책장을 따라 천천히 밀려가고, 라벤더 → 하늘 → 살구 물결이 지나감
+    " float flow = vuv.x * 0.6 + (1.0 - vuv.y) * 0.55 + 0.28 * sin(time * 0.7 + vuv.x * 2.4 + vuv.y * 1.6 + pid * 0.9);" +
+    " vec3 base = mix(cA, cB, clamp(flow, 0.0, 1.0));" +
+    " float w = 0.5 + 0.5 * sin(6.2832 * (vuv.x * 0.55 + vuv.y * 0.35) - time * 0.9 + pid * 0.5);" +
+    " vec3 tint = mix(vec3(0.80, 0.72, 1.0), vec3(1.0, 0.84, 0.78), smoothstep(0.35, 1.0, w));" +
+    " base = mix(base, base * tint * 1.12, 0.35 * smoothstep(0.2, 1.0, w));" +
     " base = mix(base, vec3(1.0, 0.84, 0.76), smoothstep(0.55, 1.0, vuv.x) * smoothstep(0.6, 0.0, vuv.y) * 0.45);" +   // 바깥 아래 살구빛
     " base *= mix(0.86, 1.0, smoothstep(0.0, 0.45, vuv.x));" +                                                           // 책등 쪽 옅은 그늘
     " vec3 col = base * (0.9 + 0.14 * d);" +
@@ -91,6 +96,7 @@
     gl.uniformMatrix4fv(gl.getUniformLocation(pr, "V"), false, tr(0, 0.05, -camZ));
     gl.uniform3f(gl.getUniformLocation(pr, "cam"), 0, 0, camZ);
     var uW = gl.getUniformLocation(pr, "W"), uA = gl.getUniformLocation(pr, "cA"), uB = gl.getUniformLocation(pr, "cB"), uAl = gl.getUniformLocation(pr, "alpha");
+    var uT = gl.getUniformLocation(pr, "time"), uP = gl.getUniformLocation(pr, "pid");
     function put(buf, data, el) { gl.bindBuffer(el ? gl.ELEMENT_ARRAY_BUFFER : gl.ARRAY_BUFFER, buf); gl.bufferData(el ? gl.ELEMENT_ARRAY_BUFFER : gl.ARRAY_BUFFER, el ? new Uint16Array(data) : new Float32Array(data), gl.DYNAMIC_DRAW); }
     function draw(t) {
       gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
@@ -102,7 +108,7 @@
         var m = pageMesh(pg, breathe), b = bufs[k];
         put(b.p, m.pos); put(b.n, m.nor); put(b.uv, m.uv); put(b.i, m.idx, true); b.count = m.idx.length;
         [[b.p, loc.p, 3], [b.n, loc.n, 3], [b.uv, loc.uv, 2]].forEach(function (x) { gl.bindBuffer(gl.ARRAY_BUFFER, x[0]); gl.enableVertexAttribArray(x[1]); gl.vertexAttribPointer(x[1], x[2], gl.FLOAT, false, 0, 0); });
-        gl.uniform3fv(uA, pg.cA); gl.uniform3fv(uB, pg.cB); gl.uniform1f(uAl, pg.a);
+        gl.uniform3fv(uA, pg.cA); gl.uniform3fv(uB, pg.cB); gl.uniform1f(uAl, pg.a); gl.uniform1f(uT, t); gl.uniform1f(uP, k);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b.i);
         gl.drawElements(gl.TRIANGLES, b.count, gl.UNSIGNED_SHORT, 0);
       });
