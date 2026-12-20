@@ -42,6 +42,7 @@ if (window.ContentStore && document.getElementById("menu-editor")) {
   async function persist(okText) {
     const saved = ContentStore.load();
     saved.nav2 = nav2;
+    saved.navVersion = ContentStore.NAV_VERSION || 2;
     saved.pages = pages;
     saved.loginLabel = $("menu-login-label").value.trim() || "멤버 로그인";
     ContentStore.save(saved);
@@ -49,7 +50,7 @@ if (window.ContentStore && document.getElementById("menu-editor")) {
     if (FB) {
       try {
         await FB.setDoc(FB.doc(FB.db, "siteConfig", "main"),
-          { nav2, pages, loginLabel: saved.loginLabel }, { merge: true });
+          { nav2, navVersion: saved.navVersion, pages, loginLabel: saved.loginLabel }, { merge: true });
       } catch (err) {
         msg("서버 반영 실패: " + err.message, "error");
         return false;

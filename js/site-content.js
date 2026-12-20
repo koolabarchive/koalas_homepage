@@ -29,8 +29,12 @@
     const norm = (p) => {
       const [base, q] = p.split("#")[0].split("?");
       const key = (base.replace(/\.html$/, "") || "index");
-      return key === "page" && q ? key + "?" + q : key;
+      const k = key === "page" && q ? key + "?" + q : key;
+      // 페이지 안 위치로 가는 링크(예: index.html#faq)는 그 페이지 자체와 구분
+      return p.includes("#") ? k + "#" + p.split("#")[1] : k;
     };
+    // 묶음 설명 (저장본에 없으면 기본 문구)
+    const CAPTIONS = { "연구실": "우리를 소개해요", "연구": "무엇을 연구하나요", "소식": "새 소식을 전해요", "함께하기": "함께 성장해요" };
     const current = norm((location.pathname.split("/").pop() || "index.html") + location.search);
 
     let navItems;
@@ -69,7 +73,7 @@
           `<a href="${esc(c.href)}">${esc(c.label)}</a>`).join("");
         return `<div class="gnb-sub${childActive ? " active-group" : ""}">
           <a href="${esc(item.href)}"${childActive ? ' class="active"' : ""}>${esc(item.label)}<svg class="gnb-caret" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg></a>
-          <div class="gnb-sub-menu">${links}</div>
+          <div class="gnb-sub-menu">${(item.caption || CAPTIONS[item.label]) ? `<span class="gnb-cap">${esc(item.caption || CAPTIONS[item.label])}</span>` : ""}${links}</div>
         </div>`;
       }
       const active = norm(item.href) === current ? ' class="active"' : "";

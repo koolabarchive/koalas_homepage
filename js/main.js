@@ -634,21 +634,40 @@
   var mq = window.matchMedia("(min-width: 901px) and (hover: hover)");
   var current = null;
   function close() {
+    if (current) current.classList.remove("sub-hover");
     current = null;
     header.classList.remove("sub-open");
     header.style.setProperty("--sub-h", "0px");
   }
+  // 토스처럼: 어느 메뉴에 올려도 네 묶음이 한 판에 함께 펼쳐짐 (높이는 가장 긴 묶음에 맞춤)
   function open(sub) {
-    var menu = sub && sub.querySelector(".gnb-sub-menu");
-    if (!menu || !mq.matches) { close(); return; }
+    var menus = header.querySelectorAll(".gnb-sub-menu");
+    if (!sub || !menus.length || !mq.matches) { close(); return; }
+    if (current) current.classList.remove("sub-hover");
     current = sub;
-    header.style.setProperty("--sub-h", (menu.offsetHeight + 64) + "px");
+    sub.classList.add("sub-hover");
+    // 네 묶음을 한 줄의 칸으로: 칸 폭 190 · 사이 24, 오른쪽 끝을 상단 바 오른쪽 끝에 맞춤 (토스 메뉴판)
+    var inner = header.querySelector(".header-inner");
+    if (inner) {
+      var ir = inner.getBoundingClientRect(), cs = getComputedStyle(inner);
+      var colW = 190, gap = 24, n = menus.length;
+      var right = ir.right - parseFloat(cs.paddingRight || 0);
+      var start = Math.max(ir.left + parseFloat(cs.paddingLeft || 0), right - (n * colW + (n - 1) * gap));
+      Array.prototype.forEach.call(menus, function (m, i) {
+        m.style.left = (start - ir.left + i * (colW + gap)) + "px";
+        m.style.width = colW + "px";
+      });
+    }
+    var h = 0;
+    Array.prototype.forEach.call(menus, function (m) { h = Math.max(h, m.offsetHeight); });
+    header.style.setProperty("--sub-h", (h + 64) + "px");
     header.classList.add("sub-open");
   }
   header.addEventListener("mouseover", function (e) {
     var sub = e.target.closest(".gnb-sub");
     if (sub && sub !== current) open(sub);
-    else if (!sub && current) close();
+    // 하위 메뉴가 없는 맨 위 메뉴·로고·버튼에 올리면 닫힘 (펼친 판 안의 빈 곳은 그대로)
+    else if (!sub && current && e.target.closest(".gnb > a, .brand, .gnb-tools, .btn-login, .gnb-member")) close();
   });
   header.addEventListener("mouseleave", close);
   header.addEventListener("focusin", function (e) {
