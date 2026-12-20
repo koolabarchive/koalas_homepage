@@ -7920,3 +7920,59 @@ canvas.logo-gl { display: block; flex: none; }
   .site-header .gnb-sub-menu a { padding: 6px 14px; margin-bottom: 0; line-height: 1.6; }
   .site-header .gnb-sub-menu .gnb-cap { margin-bottom: 10px; }
 }
+
+/* ================================================================
+   홈: 연구 분야 무대 (js/home-areas.js) — 토스 '자산 관리' 섹션 방식
+   PC: 부모 높이 = 탭 수 × 70vh + 한 화면, 무대는 화면에 고정(sticky)
+   ================================================================ */
+.home-areas .ra-track { display: none; }
+.home-areas .ra-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.ra-card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 26px 24px 24px; border-radius: 32px; background: var(--toss-card, #f2f4f6); }
+.ra-card::before { content: ""; position: absolute; right: -30%; top: -40%; width: 90%; height: 90%; border-radius: 50%; background: radial-gradient(closest-side, var(--tint), transparent); opacity: 0.55; pointer-events: none; }
+.ra-card > * { position: relative; }
+.ra-chip { align-self: flex-start; padding: 5px 11px; border-radius: 999px; background: rgba(49, 130, 246, 0.1); color: #1b64da; font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+.ra-title { font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: var(--ink); }
+.ra-desc { margin: 0; font-size: 15px; line-height: 1.6; color: #6b7684; }
+.ra-pubs { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; padding: 16px 18px; border-radius: 20px; background: var(--surface, #fff); box-shadow: 0 0 1px rgba(0, 0, 0, 0.06), 0 12px 32px -14px rgba(3, 31, 63, 0.14); }
+.ra-pubs-head { font-size: 13px; font-weight: 600; color: #8b95a1; }
+.ra-pubs-head b { color: #3182f6; font-weight: 700; }
+.ra-pub { display: block; font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ra-pub em { font-style: normal; color: #8b95a1; margin-right: 8px; font-variant-numeric: tabular-nums; }
+.ra-empty { font-size: 14px; color: #8b95a1; }
+html[data-theme="dark"] .ra-desc { color: #b0b8c1; }
+html[data-theme="dark"] .ra-chip { background: rgba(100, 168, 255, 0.16); color: #8fc2ff; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .ra-desc { color: #b0b8c1; } html:not([data-theme="light"]) .ra-chip { background: rgba(100, 168, 255, 0.16); color: #8fc2ff; } }
+
+@media (min-width: 901px) {
+  html.home-flow .home-areas.snap-panel { padding-top: 0 !important; padding-bottom: 0 !important; }
+  .home-areas .ra-mobile { display: none; }
+  .home-areas .ra-track { display: block; position: relative; height: calc(var(--ra-n, 6) * 60vh + 100vh); }
+  .home-areas .ra-stage { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; overflow: hidden; }
+  .home-areas .ra-inner { width: 100%; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 520px); justify-content: center; gap: 72px; align-items: center; }
+  .home-areas .ra-head { text-align: left !important; margin: 0 0 28px !important; max-width: none !important; }
+  .home-areas .ra-head h2 { font-size: 48px !important; line-height: 1.28; }
+  .home-areas .ra-tabs { display: flex; flex-direction: column; }
+  .ra-tab { display: block; width: 100%; padding: 18px 0; border: 0; border-top: 1px solid var(--line-soft, rgba(0, 0, 0, 0.06)); background: none; text-align: left; cursor: pointer; font: inherit; color: var(--ink); }
+  .ra-tab:last-child { border-bottom: 1px solid var(--line-soft, rgba(0, 0, 0, 0.06)); }
+  .ra-tab-title { display: block; font-size: 20px; font-weight: 700; line-height: 1.48; letter-spacing: -0.02em; opacity: 0.22; transition: opacity 0.3s ease; }
+  .ra-tab:hover .ra-tab-title { opacity: 0.5; }
+  .ra-tab.on .ra-tab-title { opacity: 1; }
+  /* 지금 탭만 설명이 펼쳐짐 (토스: padding-bottom .5s) */
+  .ra-tab-desc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+  .ra-tab-desc > span { overflow: hidden; font-size: 16px; line-height: 1.6; color: #6b7684; }
+  .ra-tab.on .ra-tab-desc { grid-template-rows: 1fr; }
+  .ra-tab.on .ra-tab-desc > span { padding-top: 6px; }
+  html[data-theme="dark"] .ra-tab-desc > span { color: #b0b8c1; }
+  /* 오른쪽 카드: 겹쳐 두고 지금 것만 부드럽게 */
+  .home-areas .ra-board { position: relative; height: 560px; }
+  .ra-panel { position: absolute; inset: 0; opacity: 0; transform: translateY(24px) scale(0.98); transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; }
+  .ra-panel.on { opacity: 1; transform: none; pointer-events: auto; }
+  .ra-panel .ra-card { height: 100%; justify-content: flex-end; padding: 40px; border-radius: 48px; gap: 14px; }
+  .ra-panel .ra-card::before { right: -20%; top: -30%; width: 110%; height: 110%; opacity: 0.7; }
+  .ra-panel .ra-chip { font-size: 14px; }
+  .ra-panel .ra-title { font-size: 28px; line-height: 1.36; }
+  .ra-panel .ra-desc { font-size: 16px; }
+  .ra-panel .ra-pubs { padding: 20px 22px; border-radius: 24px; }
+  .ra-panel .ra-pub { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .ra-panel, .ra-tab-desc, .ra-tab-title { transition: none !important; } }
