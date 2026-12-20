@@ -520,8 +520,8 @@ if (isConfigured) {
         const IC_CAP = ic('<path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6.5 11.6V16c0 1.2 2.5 2.8 5.5 2.8s5.5-1.6 5.5-2.8v-4.4"/><path d="M22 9.5v5"/>');
         try { document.dispatchEvent(new CustomEvent("lab:people", { detail: { now, alumni, faces: people.filter((p) => p.group !== "alumni").slice(0, 4).map(face) } })); } catch (_) {}
         if (cnt) cnt.innerHTML = now
-          ? `<span class="pc-line">${IC_PEOPLE}지금 ${now}명이 함께 연구하고 있어요.</span>` +
-            (alumni ? `<span class="pc-line">${IC_CAP}${alumni}명의 졸업생이 이 연구실을 거쳐 갔어요.</span>` : "")
+          ? `<span class="pc-line">${IC_PEOPLE}지금 <b>${now}명</b>이 함께 연구하고 있어요.</span>` +
+            (alumni ? `<span class="pc-line">${IC_CAP}<b>${alumni}명</b>의 졸업생이 이 연구실을 거쳐 갔어요.</span>` : "")
           : "";
       } catch (_) {
         homePeople.innerHTML = "";
